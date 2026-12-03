@@ -1,0 +1,46 @@
+{
+  "id": "automatic-waterer",
+  "title": "自动喂水器/乳牛饮水槽",
+  "category": "力学与运动",
+  "description": "容器水位变化与浮子/阀门配合控制补水。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "vessel",
+      "type": "vessel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "valve2",
+      "type": "valve",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "ball3",
+      "type": "ball",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "自动喂水器/乳牛饮水槽",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "optics-bench-experiment",
+  "title": "凸透镜光具座实验",
+  "category": "实验操作",
+  "description": "蜡烛、凸透镜与光屏沿同一光轴布置。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "object-arrow",
+      "type": "object-arrow",
+      "placement": {
+        "relativeTo": "lens2",
+        "relation": "leftOf",
+        "gap": 230,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "lens2",
+      "type": "lens",
+      "placement": {
+        "relativeTo": "object-arrow",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "screen3",
+      "type": "screen",
+      "placement": {
+        "relativeTo": "lens2",
+        "relation": "rightOf",
+        "gap": 210,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "image",
+      "type": "object-arrow",
+      "height": 42,
+      "label": "像",
+      "placement": {
+        "relativeTo": "lens2",
+        "relation": "rightOf",
+        "gap": 200,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "凸透镜光具座实验",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "optics": [
+    {
+      "id": "thin-lens-rays",
+      "type": "convex-lens",
+      "lens": "lens2",
+      "object": "object-arrow",
+      "image": "image",
+      "focalLength": 70,
+      "rays": [
+        "parallel",
+        "center"
+      ]
+    }
+  ]
+}

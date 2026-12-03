@@ -1,0 +1,46 @@
+{
+  "id": "ultrasound-cleaner",
+  "title": "超声波清洗与碎石",
+  "category": "光、热与声",
+  "description": "高频振动使液体产生强烈扰动，或用于医疗碎石。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "vessel",
+      "type": "vessel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "wave2",
+      "type": "wave",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "speaker3",
+      "type": "speaker",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "超声波清洗与碎石",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

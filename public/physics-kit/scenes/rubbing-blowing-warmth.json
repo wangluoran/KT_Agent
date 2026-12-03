@@ -1,0 +1,46 @@
+{
+  "id": "rubbing-blowing-warmth",
+  "title": "搓手做功与哈气取暖",
+  "category": "光、热与声",
+  "description": "摩擦做功与热传递是改变内能的两种方式。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "person",
+      "type": "person",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "flame2",
+      "type": "flame",
+      "placement": {
+        "relativeTo": "person",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "steam3",
+      "type": "steam",
+      "placement": {
+        "relativeTo": "person",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "搓手做功与哈气取暖",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

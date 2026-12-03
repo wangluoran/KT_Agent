@@ -1,0 +1,4170 @@
+{
+  "name": "physics-kit",
+  "version": "1.1.0",
+  "coordinateSystem": "SVG: origin top-left; x rightward; y downward; angles in degrees",
+  "units": {
+    "distance": "SVG user units (normally interpreted as px)",
+    "angle": "degrees",
+    "mass": "display-only unless a scene solver uses it"
+  },
+  "components": [
+    {
+      "id": "ground",
+      "category": "environment",
+      "label": "地面",
+      "params": {
+        "length": {
+          "type": "number",
+          "default": 720,
+          "min": 80,
+          "max": 1600
+        },
+        "hatch": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom"
+      ],
+      "defaultSize": [
+        720,
+        24
+      ],
+      "z": 2,
+      "render": "drawGround"
+    },
+    {
+      "id": "ceiling",
+      "category": "environment",
+      "label": "天花板/支架",
+      "params": {
+        "length": {
+          "type": "number",
+          "default": 620,
+          "min": 80,
+          "max": 1600
+        },
+        "thickness": {
+          "type": "number",
+          "default": 8,
+          "min": 2,
+          "max": 30
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "pointAt"
+      ],
+      "defaultSize": [
+        620,
+        8
+      ],
+      "z": 2,
+      "render": "drawCeiling"
+    },
+    {
+      "id": "wall",
+      "category": "environment",
+      "label": "墙",
+      "params": {
+        "height": {
+          "type": "number",
+          "default": 360,
+          "min": 50,
+          "max": 1200
+        },
+        "thickness": {
+          "type": "number",
+          "default": 10,
+          "min": 2,
+          "max": 40
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom"
+      ],
+      "defaultSize": [
+        10,
+        360
+      ],
+      "z": 2,
+      "render": "drawWall"
+    },
+    {
+      "id": "incline",
+      "category": "mechanics",
+      "label": "斜面",
+      "params": {
+        "length": {
+          "type": "number",
+          "default": 470,
+          "min": 80,
+          "max": 1000
+        },
+        "angle": {
+          "type": "number",
+          "default": 28,
+          "min": 0,
+          "max": 70
+        },
+        "thickness": {
+          "type": "number",
+          "default": 24,
+          "min": 4,
+          "max": 80
+        }
+      },
+      "anchors": [
+        "base",
+        "top",
+        "center",
+        "left",
+        "right",
+        "bottom",
+        "surfaceAt"
+      ],
+      "defaultSize": [
+        470,
+        230
+      ],
+      "z": 10,
+      "render": "drawIncline"
+    },
+    {
+      "id": "block",
+      "category": "mechanics",
+      "label": "物块",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 64,
+          "min": 16,
+          "max": 180
+        },
+        "height": {
+          "type": "number",
+          "default": 48,
+          "min": 16,
+          "max": 160
+        },
+        "mass": {
+          "type": "number",
+          "default": 2,
+          "min": 0,
+          "max": 1000
+        },
+        "angle": {
+          "type": "number",
+          "default": 0,
+          "min": -90,
+          "max": 90
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "topLeft",
+        "topRight",
+        "bottomLeft",
+        "bottomRight"
+      ],
+      "defaultSize": [
+        64,
+        48
+      ],
+      "z": 30,
+      "render": "drawBlock"
+    },
+    {
+      "id": "ball",
+      "category": "mechanics",
+      "label": "小球",
+      "params": {
+        "radius": {
+          "type": "number",
+          "default": 22,
+          "min": 6,
+          "max": 80
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom"
+      ],
+      "defaultSize": [
+        44,
+        44
+      ],
+      "z": 30,
+      "render": "drawBall"
+    },
+    {
+      "id": "pulley",
+      "category": "mechanics",
+      "label": "滑轮",
+      "params": {
+        "radius": {
+          "type": "number",
+          "default": 40,
+          "min": 10,
+          "max": 80
+        },
+        "fixed": {
+          "type": "boolean",
+          "default": true
+        },
+        "rimWidth": {
+          "type": "number",
+          "default": 5,
+          "min": 1,
+          "max": 12
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "axle",
+        "mount",
+        "topTangent",
+        "bottomTangent",
+        "leftTangent",
+        "rightTangent"
+      ],
+      "defaultSize": [
+        80,
+        80
+      ],
+      "z": 24,
+      "render": "drawPulley"
+    },
+    {
+      "id": "rope",
+      "category": "mechanics",
+      "label": "绳子",
+      "params": {
+        "strokeWidth": {
+          "type": "number",
+          "default": 3,
+          "min": 1,
+          "max": 8
+        },
+        "color": {
+          "type": "string",
+          "default": "#384b61"
+        }
+      },
+      "anchors": [
+        "start",
+        "end"
+      ],
+      "defaultSize": [
+        100,
+        2
+      ],
+      "z": 8,
+      "render": "drawRope"
+    },
+    {
+      "id": "spring",
+      "category": "mechanics",
+      "label": "弹簧",
+      "params": {
+        "length": {
+          "type": "number",
+          "default": 100,
+          "min": 30,
+          "max": 280
+        },
+        "coils": {
+          "type": "number",
+          "default": 8,
+          "min": 3,
+          "max": 20
+        },
+        "amplitude": {
+          "type": "number",
+          "default": 10,
+          "min": 3,
+          "max": 24
+        },
+        "orientation": {
+          "type": "string",
+          "default": "vertical"
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "start",
+        "end"
+      ],
+      "defaultSize": [
+        24,
+        100
+      ],
+      "z": 12,
+      "render": "drawSpring"
+    },
+    {
+      "id": "force-arrow",
+      "category": "annotation",
+      "label": "力箭头",
+      "params": {
+        "dx": {
+          "type": "number",
+          "default": 0,
+          "min": -300,
+          "max": 300
+        },
+        "dy": {
+          "type": "number",
+          "default": -70,
+          "min": -300,
+          "max": 300
+        },
+        "label": {
+          "type": "string",
+          "default": "F"
+        },
+        "color": {
+          "type": "string",
+          "default": "#d94c4c"
+        }
+      },
+      "anchors": [
+        "start",
+        "end",
+        "center"
+      ],
+      "defaultSize": [
+        10,
+        70
+      ],
+      "z": 45,
+      "render": "drawForceArrow"
+    },
+    {
+      "id": "dimension",
+      "category": "annotation",
+      "label": "尺寸标注",
+      "params": {
+        "dx": {
+          "type": "number",
+          "default": 120,
+          "min": -600,
+          "max": 600
+        },
+        "dy": {
+          "type": "number",
+          "default": 0,
+          "min": -600,
+          "max": 600
+        },
+        "label": {
+          "type": "string",
+          "default": "d"
+        }
+      },
+      "anchors": [
+        "start",
+        "end",
+        "center"
+      ],
+      "defaultSize": [
+        120,
+        20
+      ],
+      "z": 44,
+      "render": "drawDimension"
+    },
+    {
+      "id": "angle-arc",
+      "category": "annotation",
+      "label": "角度弧",
+      "params": {
+        "radius": {
+          "type": "number",
+          "default": 34,
+          "min": 8,
+          "max": 100
+        },
+        "startAngle": {
+          "type": "number",
+          "default": 0,
+          "min": -360,
+          "max": 360
+        },
+        "endAngle": {
+          "type": "number",
+          "default": 30,
+          "min": -360,
+          "max": 360
+        },
+        "label": {
+          "type": "string",
+          "default": "θ"
+        }
+      },
+      "anchors": [
+        "center",
+        "start",
+        "end"
+      ],
+      "defaultSize": [
+        70,
+        70
+      ],
+      "z": 44,
+      "render": "drawAngleArc"
+    },
+    {
+      "id": "battery",
+      "category": "electricity",
+      "label": "电池",
+      "params": {
+        "length": {
+          "type": "number",
+          "default": 54,
+          "min": 24,
+          "max": 120
+        },
+        "orientation": {
+          "type": "string",
+          "default": "vertical"
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "positive",
+        "negative",
+        "terminal1",
+        "terminal2"
+      ],
+      "defaultSize": [
+        26,
+        54
+      ],
+      "z": 30,
+      "render": "drawBattery"
+    },
+    {
+      "id": "resistor",
+      "category": "electricity",
+      "label": "电阻",
+      "params": {
+        "length": {
+          "type": "number",
+          "default": 64,
+          "min": 28,
+          "max": 140
+        },
+        "height": {
+          "type": "number",
+          "default": 22,
+          "min": 10,
+          "max": 45
+        },
+        "orientation": {
+          "type": "string",
+          "default": "horizontal"
+        },
+        "label": {
+          "type": "string",
+          "default": "R"
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "terminal1",
+        "terminal2"
+      ],
+      "defaultSize": [
+        64,
+        22
+      ],
+      "z": 30,
+      "render": "drawResistor"
+    },
+    {
+      "id": "lamp",
+      "category": "electricity",
+      "label": "小灯泡",
+      "params": {
+        "radius": {
+          "type": "number",
+          "default": 20,
+          "min": 8,
+          "max": 45
+        },
+        "orientation": {
+          "type": "string",
+          "default": "horizontal"
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "terminal1",
+        "terminal2"
+      ],
+      "defaultSize": [
+        40,
+        40
+      ],
+      "z": 30,
+      "render": "drawLamp"
+    },
+    {
+      "id": "switch",
+      "category": "electricity",
+      "label": "开关",
+      "params": {
+        "length": {
+          "type": "number",
+          "default": 52,
+          "min": 24,
+          "max": 110
+        },
+        "closed": {
+          "type": "boolean",
+          "default": false
+        },
+        "orientation": {
+          "type": "string",
+          "default": "horizontal"
+        },
+        "label": {
+          "type": "string",
+          "default": "S"
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "terminal1",
+        "terminal2"
+      ],
+      "defaultSize": [
+        52,
+        24
+      ],
+      "z": 30,
+      "render": "drawSwitch"
+    },
+    {
+      "id": "lens",
+      "category": "optics",
+      "label": "凸透镜",
+      "params": {
+        "height": {
+          "type": "number",
+          "default": 150,
+          "min": 45,
+          "max": 280
+        },
+        "bulge": {
+          "type": "number",
+          "default": 24,
+          "min": 8,
+          "max": 55
+        },
+        "focalLength": {
+          "type": "number",
+          "default": 70,
+          "min": 20,
+          "max": 240
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "focusLeft",
+        "focusRight",
+        "opticalCenter"
+      ],
+      "defaultSize": [
+        48,
+        150
+      ],
+      "z": 25,
+      "render": "drawLens"
+    },
+    {
+      "id": "mirror",
+      "category": "optics",
+      "label": "平面镜",
+      "params": {
+        "height": {
+          "type": "number",
+          "default": 140,
+          "min": 40,
+          "max": 280
+        },
+        "hatchSide": {
+          "type": "string",
+          "default": "right"
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom"
+      ],
+      "defaultSize": [
+        12,
+        140
+      ],
+      "z": 25,
+      "render": "drawMirror"
+    },
+    {
+      "id": "ray",
+      "category": "optics",
+      "label": "光线",
+      "params": {
+        "x2": {
+          "type": "number",
+          "default": 100,
+          "min": -1000,
+          "max": 1000
+        },
+        "y2": {
+          "type": "number",
+          "default": 0,
+          "min": -1000,
+          "max": 1000
+        },
+        "color": {
+          "type": "string",
+          "default": "#de7b36"
+        },
+        "dashed": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "anchors": [
+        "start",
+        "end",
+        "center"
+      ],
+      "defaultSize": [
+        100,
+        2
+      ],
+      "z": 6,
+      "render": "drawRay"
+    },
+    {
+      "id": "text",
+      "category": "annotation",
+      "label": "文字",
+      "params": {
+        "text": {
+          "type": "string",
+          "default": "标签"
+        },
+        "fontSize": {
+          "type": "number",
+          "default": 18,
+          "min": 8,
+          "max": 48
+        },
+        "color": {
+          "type": "string",
+          "default": "#243247"
+        },
+        "anchor": {
+          "type": "string",
+          "default": "middle"
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom"
+      ],
+      "defaultSize": [
+        80,
+        24
+      ],
+      "z": 50,
+      "render": "drawText"
+    },
+    {
+      "id": "object-arrow",
+      "category": "optics",
+      "label": "物/像箭头",
+      "params": {
+        "height": {
+          "type": "number",
+          "default": 80,
+          "min": 15,
+          "max": 180
+        },
+        "inverted": {
+          "type": "boolean",
+          "default": false
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        },
+        "color": {
+          "type": "string",
+          "default": "#2f73c8"
+        }
+      },
+      "anchors": [
+        "base",
+        "tip",
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom"
+      ],
+      "defaultSize": [
+        4,
+        80
+      ],
+      "z": 30,
+      "render": "drawObjectArrow"
+    },
+    {
+      "id": "screen",
+      "category": "optics",
+      "label": "光屏",
+      "params": {
+        "height": {
+          "type": "number",
+          "default": 130,
+          "min": 40,
+          "max": 260
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom"
+      ],
+      "defaultSize": [
+        8,
+        130
+      ],
+      "z": 24,
+      "render": "drawScreen"
+    },
+    {
+      "id": "lever",
+      "category": "mechanics",
+      "label": "杠杆/杆",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 260,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 24,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        },
+        "length": {
+          "type": "number",
+          "default": 240,
+          "min": 40,
+          "max": 500
+        },
+        "thickness": {
+          "type": "number",
+          "default": 10,
+          "min": 3,
+          "max": 35
+        },
+        "angle": {
+          "type": "number",
+          "default": 0,
+          "min": -90,
+          "max": 90
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "leftEnd",
+        "rightEnd",
+        "midpoint"
+      ],
+      "defaultSize": [
+        260,
+        24
+      ],
+      "z": 28,
+      "render": "drawLever"
+    },
+    {
+      "id": "pivot",
+      "category": "mechanics",
+      "label": "支点/支架",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 52,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 48,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "apex",
+        "baseLeft",
+        "baseRight"
+      ],
+      "defaultSize": [
+        52,
+        48
+      ],
+      "z": 28,
+      "render": "drawPivot"
+    },
+    {
+      "id": "person",
+      "category": "mechanics",
+      "label": "人体模型",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 86,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 138,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        },
+        "pose": {
+          "type": "string",
+          "default": "standing",
+          "enum": [
+            "standing",
+            "walk",
+            "sit-up",
+            "head-tilt"
+          ]
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "head",
+        "shoulder",
+        "hip",
+        "hand",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "defaultSize": [
+        86,
+        138
+      ],
+      "z": 28,
+      "render": "drawPerson"
+    },
+    {
+      "id": "wheel",
+      "category": "mechanics",
+      "label": "轮/轮轴",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 92,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 92,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "axle",
+        "rimLeft",
+        "rimRight"
+      ],
+      "defaultSize": [
+        92,
+        92
+      ],
+      "z": 28,
+      "render": "drawWheel"
+    },
+    {
+      "id": "car",
+      "category": "mechanics",
+      "label": "汽车/车辆",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 156,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 78,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "front",
+        "rear",
+        "wheelFront",
+        "wheelRear"
+      ],
+      "defaultSize": [
+        156,
+        78
+      ],
+      "z": 28,
+      "render": "drawCar"
+    },
+    {
+      "id": "boat",
+      "category": "mechanics",
+      "label": "船/轮船",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 170,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 94,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "bow",
+        "stern",
+        "waterline"
+      ],
+      "defaultSize": [
+        170,
+        94
+      ],
+      "z": 28,
+      "render": "drawBoat"
+    },
+    {
+      "id": "balloon",
+      "category": "mechanics",
+      "label": "热气球/飞艇",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 110,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 160,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "envelope",
+        "basket"
+      ],
+      "defaultSize": [
+        110,
+        160
+      ],
+      "z": 28,
+      "render": "drawBalloon"
+    },
+    {
+      "id": "submarine",
+      "category": "mechanics",
+      "label": "潜水艇",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 170,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 78,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "bow",
+        "stern",
+        "top"
+      ],
+      "defaultSize": [
+        170,
+        78
+      ],
+      "z": 28,
+      "render": "drawSubmarine"
+    },
+    {
+      "id": "vessel",
+      "category": "fluids",
+      "label": "液体容器",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 110,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 136,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        },
+        "level": {
+          "type": "number",
+          "default": 0.55,
+          "min": 0,
+          "max": 1
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "rimLeft",
+        "rimRight",
+        "liquidSurface",
+        "bottom"
+      ],
+      "defaultSize": [
+        110,
+        136
+      ],
+      "z": 28,
+      "render": "drawVessel"
+    },
+    {
+      "id": "u-tube",
+      "category": "fluids",
+      "label": "U 形管/连通器",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 150,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 130,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        },
+        "level": {
+          "type": "number",
+          "default": 0.55,
+          "min": 0,
+          "max": 1
+        },
+        "diff": {
+          "type": "number",
+          "default": 0,
+          "min": -80,
+          "max": 80
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "leftMouth",
+        "rightMouth",
+        "leftLevel",
+        "rightLevel",
+        "bottom"
+      ],
+      "defaultSize": [
+        150,
+        130
+      ],
+      "z": 28,
+      "render": "drawUTube"
+    },
+    {
+      "id": "teapot",
+      "category": "fluids",
+      "label": "茶壶/虹吸杯",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 150,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 105,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        },
+        "level": {
+          "type": "number",
+          "default": 0.55,
+          "min": 0,
+          "max": 1
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "spout",
+        "mouth",
+        "liquidSurface"
+      ],
+      "defaultSize": [
+        150,
+        105
+      ],
+      "z": 28,
+      "render": "drawTeapot"
+    },
+    {
+      "id": "pipe",
+      "category": "fluids",
+      "label": "管道/水路",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 170,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 38,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "inlet",
+        "outlet"
+      ],
+      "defaultSize": [
+        170,
+        38
+      ],
+      "z": 28,
+      "render": "drawPipe"
+    },
+    {
+      "id": "valve",
+      "category": "fluids",
+      "label": "阀门",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 90,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 58,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "inlet",
+        "outlet",
+        "handle"
+      ],
+      "defaultSize": [
+        90,
+        58
+      ],
+      "z": 28,
+      "render": "drawValve"
+    },
+    {
+      "id": "piston",
+      "category": "fluids",
+      "label": "活塞/气缸",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 110,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 130,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "rodTop",
+        "pistonHead",
+        "chamber"
+      ],
+      "defaultSize": [
+        110,
+        130
+      ],
+      "z": 28,
+      "render": "drawPiston"
+    },
+    {
+      "id": "pump",
+      "category": "fluids",
+      "label": "抽水机",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 120,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 150,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "handle",
+        "inlet",
+        "outlet"
+      ],
+      "defaultSize": [
+        120,
+        150
+      ],
+      "z": 28,
+      "render": "drawPump"
+    },
+    {
+      "id": "suction-cup",
+      "category": "fluids",
+      "label": "吸盘挂钩",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 100,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 110,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "wallContact",
+        "hook"
+      ],
+      "defaultSize": [
+        100,
+        110
+      ],
+      "z": 28,
+      "render": "drawSuctionCup"
+    },
+    {
+      "id": "manometer",
+      "category": "fluids",
+      "label": "U 形压强计",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 130,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 132,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        },
+        "level": {
+          "type": "number",
+          "default": 0.55,
+          "min": 0,
+          "max": 1
+        },
+        "diff": {
+          "type": "number",
+          "default": 14,
+          "min": -80,
+          "max": 80
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "probe",
+        "leftLevel",
+        "rightLevel"
+      ],
+      "defaultSize": [
+        130,
+        132
+      ],
+      "z": 28,
+      "render": "drawManometer"
+    },
+    {
+      "id": "hydrometer",
+      "category": "fluids",
+      "label": "密度计",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 76,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 140,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "tip",
+        "bulb",
+        "stemTop"
+      ],
+      "defaultSize": [
+        76,
+        140
+      ],
+      "z": 28,
+      "render": "drawHydrometer"
+    },
+    {
+      "id": "meter",
+      "category": "electricity",
+      "label": "指针仪表",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 88,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 88,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "terminal1",
+        "terminal2",
+        "needleTip"
+      ],
+      "defaultSize": [
+        88,
+        88
+      ],
+      "z": 28,
+      "render": "drawMeter"
+    },
+    {
+      "id": "rheostat",
+      "category": "electricity",
+      "label": "滑动变阻器",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 150,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 62,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "terminal1",
+        "terminal2",
+        "slider"
+      ],
+      "defaultSize": [
+        150,
+        62
+      ],
+      "z": 28,
+      "render": "drawRheostat"
+    },
+    {
+      "id": "relay",
+      "category": "electricity",
+      "label": "电磁继电器",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 150,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 100,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "coil1",
+        "coil2",
+        "contact1",
+        "contact2"
+      ],
+      "defaultSize": [
+        150,
+        100
+      ],
+      "z": 28,
+      "render": "drawRelay"
+    },
+    {
+      "id": "electromagnet",
+      "category": "electricity",
+      "label": "电磁铁",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 132,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 84,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "north",
+        "south",
+        "terminal1",
+        "terminal2"
+      ],
+      "defaultSize": [
+        132,
+        84
+      ],
+      "z": 28,
+      "render": "drawElectromagnet"
+    },
+    {
+      "id": "magnet",
+      "category": "electricity",
+      "label": "磁体/N-S 极",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 128,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 62,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "north",
+        "south"
+      ],
+      "defaultSize": [
+        128,
+        62
+      ],
+      "z": 28,
+      "render": "drawMagnet"
+    },
+    {
+      "id": "motor",
+      "category": "electricity",
+      "label": "电动机",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 110,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 100,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "terminal1",
+        "terminal2",
+        "shaft"
+      ],
+      "defaultSize": [
+        110,
+        100
+      ],
+      "z": 28,
+      "render": "drawMotor"
+    },
+    {
+      "id": "generator",
+      "category": "electricity",
+      "label": "发电机",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 116,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 112,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "terminal1",
+        "terminal2",
+        "shaft"
+      ],
+      "defaultSize": [
+        116,
+        112
+      ],
+      "z": 28,
+      "render": "drawGenerator"
+    },
+    {
+      "id": "speaker",
+      "category": "electricity",
+      "label": "扬声器",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 124,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 96,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "coil",
+        "cone"
+      ],
+      "defaultSize": [
+        124,
+        96
+      ],
+      "z": 28,
+      "render": "drawSpeaker"
+    },
+    {
+      "id": "microphone",
+      "category": "electricity",
+      "label": "动圈式话筒",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 94,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 116,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "diaphragm",
+        "coil"
+      ],
+      "defaultSize": [
+        94,
+        116
+      ],
+      "z": 28,
+      "render": "drawMicrophone"
+    },
+    {
+      "id": "bell",
+      "category": "electricity",
+      "label": "电铃",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 112,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 90,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "coil",
+        "striker"
+      ],
+      "defaultSize": [
+        112,
+        90
+      ],
+      "z": 28,
+      "render": "drawBell"
+    },
+    {
+      "id": "outlet",
+      "category": "electricity",
+      "label": "三孔插座",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 90,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 100,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "live",
+        "neutral",
+        "earth"
+      ],
+      "defaultSize": [
+        90,
+        100
+      ],
+      "z": 28,
+      "render": "drawOutlet"
+    },
+    {
+      "id": "breaker",
+      "category": "electricity",
+      "label": "空气开关/漏保",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 112,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 92,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        },
+        "state": {
+          "type": "string",
+          "default": "normal"
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "input",
+        "output",
+        "toggle"
+      ],
+      "defaultSize": [
+        112,
+        92
+      ],
+      "z": 28,
+      "render": "drawBreaker"
+    },
+    {
+      "id": "plug",
+      "category": "electricity",
+      "label": "三脚插头",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 92,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 100,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "live",
+        "neutral",
+        "earth",
+        "cable"
+      ],
+      "defaultSize": [
+        92,
+        100
+      ],
+      "z": 28,
+      "render": "drawPlug"
+    },
+    {
+      "id": "eye",
+      "category": "optics",
+      "label": "眼睛",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 128,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 76,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "opticalCenter",
+        "retina",
+        "front"
+      ],
+      "defaultSize": [
+        128,
+        76
+      ],
+      "z": 28,
+      "render": "drawEye"
+    },
+    {
+      "id": "prism",
+      "category": "optics",
+      "label": "三棱镜",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 108,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 92,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "apex",
+        "leftBase",
+        "rightBase"
+      ],
+      "defaultSize": [
+        108,
+        92
+      ],
+      "z": 28,
+      "render": "drawPrism"
+    },
+    {
+      "id": "aperture",
+      "category": "optics",
+      "label": "小孔/光阑",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 90,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 130,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "hole",
+        "leftFace",
+        "rightFace"
+      ],
+      "defaultSize": [
+        90,
+        130
+      ],
+      "z": 28,
+      "render": "drawAperture"
+    },
+    {
+      "id": "camera",
+      "category": "optics",
+      "label": "照相机/投影仪",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 142,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 98,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "lens",
+        "imagePlane",
+        "objectSide"
+      ],
+      "defaultSize": [
+        142,
+        98
+      ],
+      "z": 28,
+      "render": "drawCamera"
+    },
+    {
+      "id": "thermometer",
+      "category": "thermal",
+      "label": "温度计",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 52,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 142,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "bulb",
+        "top",
+        "mercuryTop"
+      ],
+      "defaultSize": [
+        52,
+        142
+      ],
+      "z": 28,
+      "render": "drawThermometer"
+    },
+    {
+      "id": "beaker",
+      "category": "lab",
+      "label": "烧杯",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 100,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 120,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        },
+        "level": {
+          "type": "number",
+          "default": 0.55,
+          "min": 0,
+          "max": 1
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "rimLeft",
+        "rimRight",
+        "liquidSurface",
+        "bottom"
+      ],
+      "defaultSize": [
+        100,
+        120
+      ],
+      "z": 28,
+      "render": "drawBeaker"
+    },
+    {
+      "id": "burner",
+      "category": "lab",
+      "label": "酒精灯/加热器",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 82,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 116,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "flameTip",
+        "wick",
+        "base"
+      ],
+      "defaultSize": [
+        82,
+        116
+      ],
+      "z": 28,
+      "render": "drawBurner"
+    },
+    {
+      "id": "ice",
+      "category": "thermal",
+      "label": "冰块",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 84,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 76,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "top",
+        "bottom"
+      ],
+      "defaultSize": [
+        84,
+        76
+      ],
+      "z": 28,
+      "render": "drawIce"
+    },
+    {
+      "id": "steam",
+      "category": "thermal",
+      "label": "蒸汽/白气",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 96,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 95,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "source",
+        "top"
+      ],
+      "defaultSize": [
+        96,
+        95
+      ],
+      "z": 28,
+      "render": "drawSteam"
+    },
+    {
+      "id": "flame",
+      "category": "thermal",
+      "label": "火焰",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 66,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 94,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "tip",
+        "base"
+      ],
+      "defaultSize": [
+        66,
+        94
+      ],
+      "z": 28,
+      "render": "drawFlame"
+    },
+    {
+      "id": "waveform",
+      "category": "sound",
+      "label": "示波器波形",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 190,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 112,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        },
+        "amplitude": {
+          "type": "number",
+          "default": 22,
+          "min": 2,
+          "max": 50
+        },
+        "frequency": {
+          "type": "number",
+          "default": 2,
+          "min": 1,
+          "max": 8
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "origin",
+        "peak",
+        "trough"
+      ],
+      "defaultSize": [
+        190,
+        112
+      ],
+      "z": 28,
+      "render": "drawWaveform"
+    },
+    {
+      "id": "wave",
+      "category": "sound",
+      "label": "声波/波形",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 180,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 78,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        },
+        "amplitude": {
+          "type": "number",
+          "default": 22,
+          "min": 2,
+          "max": 50
+        },
+        "frequency": {
+          "type": "number",
+          "default": 2,
+          "min": 1,
+          "max": 8
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "start",
+        "end",
+        "crest"
+      ],
+      "defaultSize": [
+        180,
+        78
+      ],
+      "z": 28,
+      "render": "drawWave"
+    },
+    {
+      "id": "ruler",
+      "category": "lab",
+      "label": "刻度尺",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 190,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 44,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "start",
+        "end",
+        "midpoint"
+      ],
+      "defaultSize": [
+        190,
+        44
+      ],
+      "z": 28,
+      "render": "drawRuler"
+    },
+    {
+      "id": "stopwatch",
+      "category": "lab",
+      "label": "秒表",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 90,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 100,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "button",
+        "center"
+      ],
+      "defaultSize": [
+        90,
+        100
+      ],
+      "z": 28,
+      "render": "drawStopwatch"
+    },
+    {
+      "id": "balance",
+      "category": "lab",
+      "label": "托盘天平",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 160,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 126,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "beamCenter",
+        "leftPan",
+        "rightPan"
+      ],
+      "defaultSize": [
+        160,
+        126
+      ],
+      "z": 28,
+      "render": "drawBalance"
+    },
+    {
+      "id": "spring-scale",
+      "category": "lab",
+      "label": "弹簧测力计",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 76,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 150,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "hook",
+        "topRing",
+        "pointer"
+      ],
+      "defaultSize": [
+        76,
+        150
+      ],
+      "z": 28,
+      "render": "drawSpringScale"
+    },
+    {
+      "id": "tripod",
+      "category": "lab",
+      "label": "铁架台/支架",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 112,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 150,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "base",
+        "rodTop",
+        "clamp"
+      ],
+      "defaultSize": [
+        112,
+        150
+      ],
+      "z": 28,
+      "render": "drawTripod"
+    },
+    {
+      "id": "graduated-cylinder",
+      "category": "lab",
+      "label": "量筒",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 72,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 144,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        },
+        "level": {
+          "type": "number",
+          "default": 0.55,
+          "min": 0,
+          "max": 1
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "rim",
+        "liquidSurface",
+        "bottom"
+      ],
+      "defaultSize": [
+        72,
+        144
+      ],
+      "z": 28,
+      "render": "drawGraduatedCylinder"
+    },
+    {
+      "id": "calorimeter",
+      "category": "lab",
+      "label": "量热杯/保温杯",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 100,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 124,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        },
+        "level": {
+          "type": "number",
+          "default": 0.55,
+          "min": 0,
+          "max": 1
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "rim",
+        "liquidSurface",
+        "bottom"
+      ],
+      "defaultSize": [
+        100,
+        124
+      ],
+      "z": 28,
+      "render": "drawCalorimeter"
+    },
+    {
+      "id": "engine-cylinder",
+      "category": "thermal",
+      "label": "内燃机气缸",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 104,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 136,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        },
+        "state": {
+          "type": "string",
+          "default": "normal"
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "piston",
+        "sparkPlug",
+        "chamber"
+      ],
+      "defaultSize": [
+        104,
+        136
+      ],
+      "z": 28,
+      "render": "drawEngineCylinder"
+    },
+    {
+      "id": "turbine",
+      "category": "energy",
+      "label": "涡轮/叶轮",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 118,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 118,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "shaft",
+        "rim"
+      ],
+      "defaultSize": [
+        118,
+        118
+      ],
+      "z": 28,
+      "render": "drawTurbine"
+    },
+    {
+      "id": "solar-panel",
+      "category": "energy",
+      "label": "太阳能板",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 148,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 92,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "terminal1",
+        "terminal2",
+        "center"
+      ],
+      "defaultSize": [
+        148,
+        92
+      ],
+      "z": 28,
+      "render": "drawSolarPanel"
+    },
+    {
+      "id": "water-wheel",
+      "category": "energy",
+      "label": "水车",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 124,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 124,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "axle",
+        "rim",
+        "paddleTop"
+      ],
+      "defaultSize": [
+        124,
+        124
+      ],
+      "z": 28,
+      "render": "drawWaterWheel"
+    },
+    {
+      "id": "gear",
+      "category": "mechanics",
+      "label": "齿轮",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 112,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 112,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "axle",
+        "toothTop"
+      ],
+      "defaultSize": [
+        112,
+        112
+      ],
+      "z": 28,
+      "render": "drawGear"
+    },
+    {
+      "id": "flow-box",
+      "category": "energy",
+      "label": "能量转化模块",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 130,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 72,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "input",
+        "output"
+      ],
+      "defaultSize": [
+        130,
+        72
+      ],
+      "z": 28,
+      "render": "drawFlowBox"
+    },
+    {
+      "id": "wind-turbine",
+      "category": "energy",
+      "label": "风力发电机",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 120,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 154,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "hub",
+        "base"
+      ],
+      "defaultSize": [
+        120,
+        154
+      ],
+      "z": 28,
+      "render": "drawWindTurbine"
+    },
+    {
+      "id": "safety-belt",
+      "category": "mechanics",
+      "label": "安全带/座椅",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 118,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 138,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "shoulder",
+        "hip",
+        "anchor"
+      ],
+      "defaultSize": [
+        118,
+        138
+      ],
+      "z": 28,
+      "render": "drawSafetyBelt"
+    },
+    {
+      "id": "retort-stand",
+      "category": "lab",
+      "label": "铁架台夹具",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 108,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 160,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "clamp",
+        "base",
+        "rodTop"
+      ],
+      "defaultSize": [
+        108,
+        160
+      ],
+      "z": 28,
+      "render": "drawRetortStand"
+    },
+    {
+      "id": "spring-block",
+      "category": "mechanics",
+      "label": "弹簧连接物块",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 142,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 98,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "springEnd",
+        "blockCenter"
+      ],
+      "defaultSize": [
+        142,
+        98
+      ],
+      "z": 28,
+      "render": "drawSpringBlock"
+    },
+    {
+      "id": "fan",
+      "category": "energy",
+      "label": "风扇/螺旋桨",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 110,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 110,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "hub",
+        "bladeTip"
+      ],
+      "defaultSize": [
+        110,
+        110
+      ],
+      "z": 28,
+      "render": "drawFan"
+    },
+    {
+      "id": "headrest",
+      "category": "mechanics",
+      "label": "汽车头枕",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 92,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 110,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "contact",
+        "mount"
+      ],
+      "defaultSize": [
+        92,
+        110
+      ],
+      "z": 28,
+      "render": "drawHeadrest"
+    },
+    {
+      "id": "lamp-house",
+      "category": "electricity",
+      "label": "灯泡实物结构",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 90,
+          "min": 18,
+          "max": 420
+        },
+        "height": {
+          "type": "number",
+          "default": 100,
+          "min": 18,
+          "max": 420
+        },
+        "label": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "anchors": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "terminal1",
+        "terminal2",
+        "filament"
+      ],
+      "defaultSize": [
+        90,
+        100
+      ],
+      "z": 28,
+      "render": "drawLampHouse"
+    }
+  ],
+  "sceneCount": 128,
+  "categories": [
+    "力学与运动",
+    "电与磁",
+    "光、热与声",
+    "实验操作",
+    "能量与工程实践"
+  ],
+  "scenes": [
+    {
+      "id": "fixed-pulley",
+      "title": "定滑轮：两端悬挂物块",
+      "category": "力学与运动",
+      "file": "scenes/fixed-pulley.json"
+    },
+    {
+      "id": "movable-pulley",
+      "title": "动滑轮：承重与自由端",
+      "category": "力学与运动",
+      "file": "scenes/movable-pulley.json"
+    },
+    {
+      "id": "incline-block",
+      "title": "斜面物块：接触约束与受力",
+      "category": "力学与运动",
+      "file": "scenes/incline-block.json"
+    },
+    {
+      "id": "series-circuit",
+      "title": "串联电路：语义布局与自动接线",
+      "category": "电与磁",
+      "file": "scenes/series-circuit.json"
+    },
+    {
+      "id": "convex-lens",
+      "title": "凸透镜成像：薄透镜公式自动布局",
+      "category": "光、热与声",
+      "file": "scenes/convex-lens.json"
+    },
+    {
+      "id": "lever-principle",
+      "title": "杠杆原理与力臂",
+      "category": "力学与运动",
+      "file": "scenes/lever-principle.json"
+    },
+    {
+      "id": "bottle-opener",
+      "title": "开瓶器：省力杠杆",
+      "category": "力学与运动",
+      "file": "scenes/bottle-opener.json"
+    },
+    {
+      "id": "fishing-rod",
+      "title": "钓鱼竿：费力杠杆",
+      "category": "力学与运动",
+      "file": "scenes/fishing-rod.json"
+    },
+    {
+      "id": "wheelbarrow",
+      "title": "独轮车：省力杠杆",
+      "category": "力学与运动",
+      "file": "scenes/wheelbarrow.json"
+    },
+    {
+      "id": "guillotine",
+      "title": "大铡刀：杠杆应用",
+      "category": "力学与运动",
+      "file": "scenes/guillotine.json"
+    },
+    {
+      "id": "pedal-bin",
+      "title": "垃圾桶脚踏板",
+      "category": "力学与运动",
+      "file": "scenes/pedal-bin.json"
+    },
+    {
+      "id": "sit-up-lever",
+      "title": "仰卧起坐：人体杠杆",
+      "category": "力学与运动",
+      "file": "scenes/sit-up-lever.json"
+    },
+    {
+      "id": "walking-foot-pivot",
+      "title": "行走：脚掌前端支点",
+      "category": "力学与运动",
+      "file": "scenes/walking-foot-pivot.json"
+    },
+    {
+      "id": "head-tilt-lever",
+      "title": "抬头：颈关节杠杆",
+      "category": "力学与运动",
+      "file": "scenes/head-tilt-lever.json"
+    },
+    {
+      "id": "tower-crane",
+      "title": "塔式起重机与配重",
+      "category": "力学与运动",
+      "file": "scenes/tower-crane.json"
+    },
+    {
+      "id": "mobile-crane",
+      "title": "汽车吊伸缩臂与滑轮组",
+      "category": "力学与运动",
+      "file": "scenes/mobile-crane.json"
+    },
+    {
+      "id": "flagpole-pulley",
+      "title": "旗杆顶部定滑轮",
+      "category": "力学与运动",
+      "file": "scenes/flagpole-pulley.json"
+    },
+    {
+      "id": "communicating-vessels",
+      "title": "U 形管：静止液面相平",
+      "category": "力学与运动",
+      "file": "scenes/communicating-vessels.json"
+    },
+    {
+      "id": "teapot-vessels",
+      "title": "茶壶：壶身与壶嘴连通",
+      "category": "力学与运动",
+      "file": "scenes/teapot-vessels.json"
+    },
+    {
+      "id": "ship-lock",
+      "title": "船闸：分级调节水位",
+      "category": "力学与运动",
+      "file": "scenes/ship-lock.json"
+    },
+    {
+      "id": "boiler-level-gauge",
+      "title": "锅炉水位计",
+      "category": "力学与运动",
+      "file": "scenes/boiler-level-gauge.json"
+    },
+    {
+      "id": "sewer-trap",
+      "title": "下水道回水弯（水封）",
+      "category": "力学与运动",
+      "file": "scenes/sewer-trap.json"
+    },
+    {
+      "id": "automatic-waterer",
+      "title": "自动喂水器/乳牛饮水槽",
+      "category": "力学与运动",
+      "file": "scenes/automatic-waterer.json"
+    },
+    {
+      "id": "level-tool",
+      "title": "液体找平器",
+      "category": "力学与运动",
+      "file": "scenes/level-tool.json"
+    },
+    {
+      "id": "torricelli-experiment",
+      "title": "托里拆利实验",
+      "category": "力学与运动",
+      "file": "scenes/torricelli-experiment.json"
+    },
+    {
+      "id": "inverted-cup",
+      "title": "覆杯实验",
+      "category": "力学与运动",
+      "file": "scenes/inverted-cup.json"
+    },
+    {
+      "id": "suction-hook",
+      "title": "吸盘挂钩：大气压力与重力",
+      "category": "力学与运动",
+      "file": "scenes/suction-hook.json"
+    },
+    {
+      "id": "piston-pump",
+      "title": "活塞式抽水机",
+      "category": "力学与运动",
+      "file": "scenes/piston-pump.json"
+    },
+    {
+      "id": "centrifugal-pump",
+      "title": "离心式抽水机",
+      "category": "力学与运动",
+      "file": "scenes/centrifugal-pump.json"
+    },
+    {
+      "id": "drinking-straw",
+      "title": "吸管喝饮料",
+      "category": "力学与运动",
+      "file": "scenes/drinking-straw.json"
+    },
+    {
+      "id": "infusion-bottle",
+      "title": "吊瓶输液",
+      "category": "力学与运动",
+      "file": "scenes/infusion-bottle.json"
+    },
+    {
+      "id": "pressure-cooker",
+      "title": "高压锅：气压与沸点",
+      "category": "力学与运动",
+      "file": "scenes/pressure-cooker.json"
+    },
+    {
+      "id": "sudden-braking",
+      "title": "汽车急刹：惯性前倾",
+      "category": "力学与运动",
+      "file": "scenes/sudden-braking.json"
+    },
+    {
+      "id": "seatbelt-principle",
+      "title": "安全带：减缓乘员前冲",
+      "category": "力学与运动",
+      "file": "scenes/seatbelt-principle.json"
+    },
+    {
+      "id": "airbag-headrest",
+      "title": "安全气囊与头枕",
+      "category": "力学与运动",
+      "file": "scenes/airbag-headrest.json"
+    },
+    {
+      "id": "long-jump-inertia",
+      "title": "跳远助跑与惯性",
+      "category": "力学与运动",
+      "file": "scenes/long-jump-inertia.json"
+    },
+    {
+      "id": "hammer-head-fit",
+      "title": "锤头套紧：撞击与惯性",
+      "category": "力学与运动",
+      "file": "scenes/hammer-head-fit.json"
+    },
+    {
+      "id": "float-sink-conditions",
+      "title": "漂浮、悬浮与沉底",
+      "category": "力学与运动",
+      "file": "scenes/float-sink-conditions.json"
+    },
+    {
+      "id": "hot-air-balloon",
+      "title": "热气球/飞艇浮沉",
+      "category": "力学与运动",
+      "file": "scenes/hot-air-balloon.json"
+    },
+    {
+      "id": "floating-object",
+      "title": "漂浮：浮力等于重力",
+      "category": "力学与运动",
+      "file": "scenes/floating-object.json"
+    },
+    {
+      "id": "suspended-object",
+      "title": "悬浮：浮力等于重力",
+      "category": "力学与运动",
+      "file": "scenes/suspended-object.json"
+    },
+    {
+      "id": "sinking-object",
+      "title": "下沉：重力大于浮力",
+      "category": "力学与运动",
+      "file": "scenes/sinking-object.json"
+    },
+    {
+      "id": "submarine-ballast",
+      "title": "潜水艇水舱调节",
+      "category": "力学与运动",
+      "file": "scenes/submarine-ballast.json"
+    },
+    {
+      "id": "ship-buoyancy",
+      "title": "轮船：空心法增大排水体积",
+      "category": "力学与运动",
+      "file": "scenes/ship-buoyancy.json"
+    },
+    {
+      "id": "hydrometer-principle",
+      "title": "密度计与液体密度",
+      "category": "力学与运动",
+      "file": "scenes/hydrometer-principle.json"
+    },
+    {
+      "id": "mountain-road",
+      "title": "盘山公路：斜面省力",
+      "category": "力学与运动",
+      "file": "scenes/mountain-road.json"
+    },
+    {
+      "id": "screw-thread",
+      "title": "螺丝钉螺纹：绕斜面",
+      "category": "力学与运动",
+      "file": "scenes/screw-thread.json"
+    },
+    {
+      "id": "wheelchair-ramp",
+      "title": "无障碍坡道",
+      "category": "力学与运动",
+      "file": "scenes/wheelchair-ramp.json"
+    },
+    {
+      "id": "wheel-and-axle",
+      "title": "轮轴模型",
+      "category": "力学与运动",
+      "file": "scenes/wheel-and-axle.json"
+    },
+    {
+      "id": "steering-wheel",
+      "title": "汽车方向盘",
+      "category": "力学与运动",
+      "file": "scenes/steering-wheel.json"
+    },
+    {
+      "id": "door-handle",
+      "title": "门把手与转轴",
+      "category": "力学与运动",
+      "file": "scenes/door-handle.json"
+    },
+    {
+      "id": "wrench-torque",
+      "title": "扳手与力矩",
+      "category": "力学与运动",
+      "file": "scenes/wrench-torque.json"
+    },
+    {
+      "id": "winch-drum",
+      "title": "卷扬机：轮轴与滑轮",
+      "category": "力学与运动",
+      "file": "scenes/winch-drum.json"
+    },
+    {
+      "id": "solid-pressure-block",
+      "title": "柱体/立方体对地面的压强",
+      "category": "力学与运动",
+      "file": "scenes/solid-pressure-block.json"
+    },
+    {
+      "id": "backpack-straps",
+      "title": "书包宽背带",
+      "category": "力学与运动",
+      "file": "scenes/backpack-straps.json"
+    },
+    {
+      "id": "knife-edge",
+      "title": "菜刀磨刃：减小受力面积",
+      "category": "力学与运动",
+      "file": "scenes/knife-edge.json"
+    },
+    {
+      "id": "railway-sleepers",
+      "title": "铁轨下铺枕木",
+      "category": "力学与运动",
+      "file": "scenes/railway-sleepers.json"
+    },
+    {
+      "id": "thumbtack",
+      "title": "图钉尖端与按帽",
+      "category": "力学与运动",
+      "file": "scenes/thumbtack.json"
+    },
+    {
+      "id": "parallel-circuit",
+      "title": "并联电路",
+      "category": "电与磁",
+      "file": "scenes/parallel-circuit.json"
+    },
+    {
+      "id": "flashlight-circuit",
+      "title": "手电筒内部电路",
+      "category": "电与磁",
+      "file": "scenes/flashlight-circuit.json"
+    },
+    {
+      "id": "fuel-gauge",
+      "title": "水量表/油量表：浮子变阻",
+      "category": "电与磁",
+      "file": "scenes/fuel-gauge.json"
+    },
+    {
+      "id": "resistor-box",
+      "title": "电阻箱内部结构",
+      "category": "电与磁",
+      "file": "scenes/resistor-box.json"
+    },
+    {
+      "id": "ammeter-voltmeter",
+      "title": "电流表串联、电压表并联",
+      "category": "电与磁",
+      "file": "scenes/ammeter-voltmeter.json"
+    },
+    {
+      "id": "household-wiring",
+      "title": "家庭电路：火线、零线、地线",
+      "category": "电与磁",
+      "file": "scenes/household-wiring.json"
+    },
+    {
+      "id": "lamp-holder",
+      "title": "螺口灯泡的安全接法",
+      "category": "电与磁",
+      "file": "scenes/lamp-holder.json"
+    },
+    {
+      "id": "leakage-breaker",
+      "title": "漏电保护器动作原理",
+      "category": "电与磁",
+      "file": "scenes/leakage-breaker.json"
+    },
+    {
+      "id": "overload-breaker",
+      "title": "空气开关：过载与短路",
+      "category": "电与磁",
+      "file": "scenes/overload-breaker.json"
+    },
+    {
+      "id": "three-pin-plug",
+      "title": "三脚插头内部连接",
+      "category": "电与磁",
+      "file": "scenes/three-pin-plug.json"
+    },
+    {
+      "id": "relay-control",
+      "title": "电磁继电器：控制电路与工作电路",
+      "category": "电与磁",
+      "file": "scenes/relay-control.json"
+    },
+    {
+      "id": "water-level-alarm",
+      "title": "水位自动报警器",
+      "category": "电与磁",
+      "file": "scenes/water-level-alarm.json"
+    },
+    {
+      "id": "greenhouse-alarm",
+      "title": "温度自动报警器",
+      "category": "电与磁",
+      "file": "scenes/greenhouse-alarm.json"
+    },
+    {
+      "id": "burglar-alarm",
+      "title": "防盗报警：踏板触发",
+      "category": "电与磁",
+      "file": "scenes/burglar-alarm.json"
+    },
+    {
+      "id": "electric-bell-cycle",
+      "title": "电铃的反复振动",
+      "category": "电与磁",
+      "file": "scenes/electric-bell-cycle.json"
+    },
+    {
+      "id": "motor-force",
+      "title": "通电导体在磁场中受力",
+      "category": "电与磁",
+      "file": "scenes/motor-force.json"
+    },
+    {
+      "id": "motor-commutator",
+      "title": "直流电动机与换向器",
+      "category": "电与磁",
+      "file": "scenes/motor-commutator.json"
+    },
+    {
+      "id": "loudspeaker-principle",
+      "title": "扬声器：电信号转声音",
+      "category": "电与磁",
+      "file": "scenes/loudspeaker-principle.json"
+    },
+    {
+      "id": "dynamic-microphone",
+      "title": "动圈式话筒：声转电",
+      "category": "电与磁",
+      "file": "scenes/dynamic-microphone.json"
+    },
+    {
+      "id": "induction-rod",
+      "title": "导体棒切割磁感线",
+      "category": "电与磁",
+      "file": "scenes/induction-rod.json"
+    },
+    {
+      "id": "hand-crank-generator",
+      "title": "手摇发电机",
+      "category": "电与磁",
+      "file": "scenes/hand-crank-generator.json"
+    },
+    {
+      "id": "jogging-light",
+      "title": "节能夜跑灯",
+      "category": "电与磁",
+      "file": "scenes/jogging-light.json"
+    },
+    {
+      "id": "pinhole-camera",
+      "title": "小孔成像：倒立实像",
+      "category": "光、热与声",
+      "file": "scenes/pinhole-camera.json"
+    },
+    {
+      "id": "plane-mirror-image",
+      "title": "平面镜成像：等大虚像",
+      "category": "光、热与声",
+      "file": "scenes/plane-mirror-image.json"
+    },
+    {
+      "id": "reflection-refraction",
+      "title": "光的反射与折射",
+      "category": "光、热与声",
+      "file": "scenes/reflection-refraction.json"
+    },
+    {
+      "id": "lens-three-rays",
+      "title": "凸透镜三条特殊光线",
+      "category": "光、热与声",
+      "file": "scenes/lens-three-rays.json"
+    },
+    {
+      "id": "tree-shadow-pinhole",
+      "title": "树荫下圆形光斑",
+      "category": "光、热与声",
+      "file": "scenes/tree-shadow-pinhole.json"
+    },
+    {
+      "id": "eye-glasses",
+      "title": "眼睛与近视/远视矫正",
+      "category": "光、热与声",
+      "file": "scenes/eye-glasses.json"
+    },
+    {
+      "id": "camera-projector",
+      "title": "照相机/投影仪/放大镜",
+      "category": "光、热与声",
+      "file": "scenes/camera-projector.json"
+    },
+    {
+      "id": "fiber-optics",
+      "title": "光纤通信：全反射",
+      "category": "光、热与声",
+      "file": "scenes/fiber-optics.json"
+    },
+    {
+      "id": "melting-curve",
+      "title": "晶体熔化/凝固温度曲线",
+      "category": "光、热与声",
+      "file": "scenes/melting-curve.json"
+    },
+    {
+      "id": "boiling-curve",
+      "title": "水沸腾实验温度曲线",
+      "category": "光、热与声",
+      "file": "scenes/boiling-curve.json"
+    },
+    {
+      "id": "molecular-motion",
+      "title": "分子热运动",
+      "category": "光、热与声",
+      "file": "scenes/molecular-motion.json"
+    },
+    {
+      "id": "white-vapor",
+      "title": "白气现象：液化小水滴",
+      "category": "光、热与声",
+      "file": "scenes/white-vapor.json"
+    },
+    {
+      "id": "fridge-cycle",
+      "title": "冰箱制冷循环",
+      "category": "光、热与声",
+      "file": "scenes/fridge-cycle.json"
+    },
+    {
+      "id": "rubbing-blowing-warmth",
+      "title": "搓手做功与哈气取暖",
+      "category": "光、热与声",
+      "file": "scenes/rubbing-blowing-warmth.json"
+    },
+    {
+      "id": "four-stroke-engine",
+      "title": "四冲程内燃机",
+      "category": "光、热与声",
+      "file": "scenes/four-stroke-engine.json"
+    },
+    {
+      "id": "engine-energy-flow",
+      "title": "热机效率与能量流向",
+      "category": "光、热与声",
+      "file": "scenes/engine-energy-flow.json"
+    },
+    {
+      "id": "steam-turbine",
+      "title": "蒸汽轮机推动叶片",
+      "category": "光、热与声",
+      "file": "scenes/steam-turbine.json"
+    },
+    {
+      "id": "reentry-heating",
+      "title": "火箭/返回舱摩擦生热",
+      "category": "光、热与声",
+      "file": "scenes/reentry-heating.json"
+    },
+    {
+      "id": "oscilloscope-tones",
+      "title": "音调、响度、音色波形对比",
+      "category": "光、热与声",
+      "file": "scenes/oscilloscope-tones.json"
+    },
+    {
+      "id": "sound-wave-medium",
+      "title": "声波在介质中传播",
+      "category": "光、热与声",
+      "file": "scenes/sound-wave-medium.json"
+    },
+    {
+      "id": "sonar-ranging",
+      "title": "回声测距/声呐/倒车雷达",
+      "category": "光、热与声",
+      "file": "scenes/sonar-ranging.json"
+    },
+    {
+      "id": "ultrasound-cleaner",
+      "title": "超声波清洗与碎石",
+      "category": "光、热与声",
+      "file": "scenes/ultrasound-cleaner.json"
+    },
+    {
+      "id": "string-pitch",
+      "title": "弦乐器：弦长与张力影响音调",
+      "category": "光、热与声",
+      "file": "scenes/string-pitch.json"
+    },
+    {
+      "id": "lab-balance",
+      "title": "托盘天平：调平与称量",
+      "category": "实验操作",
+      "file": "scenes/lab-balance.json"
+    },
+    {
+      "id": "measuring-cylinder",
+      "title": "量筒：读取液体体积",
+      "category": "实验操作",
+      "file": "scenes/measuring-cylinder.json"
+    },
+    {
+      "id": "thermometer-types",
+      "title": "实验室温度计与体温计",
+      "category": "实验操作",
+      "file": "scenes/thermometer-types.json"
+    },
+    {
+      "id": "ruler-reading",
+      "title": "刻度尺估读",
+      "category": "实验操作",
+      "file": "scenes/ruler-reading.json"
+    },
+    {
+      "id": "stopwatch-reading",
+      "title": "秒表计时",
+      "category": "实验操作",
+      "file": "scenes/stopwatch-reading.json"
+    },
+    {
+      "id": "spring-scale-reading",
+      "title": "弹簧测力计调零与读数",
+      "category": "实验操作",
+      "file": "scenes/spring-scale-reading.json"
+    },
+    {
+      "id": "electrical-meter-reading",
+      "title": "电流表与电压表量程接线",
+      "category": "实验操作",
+      "file": "scenes/electrical-meter-reading.json"
+    },
+    {
+      "id": "boiling-experiment-apparatus",
+      "title": "水沸腾实验装置",
+      "category": "实验操作",
+      "file": "scenes/boiling-experiment-apparatus.json"
+    },
+    {
+      "id": "friction-experiment",
+      "title": "滑动摩擦力探究",
+      "category": "实验操作",
+      "file": "scenes/friction-experiment.json"
+    },
+    {
+      "id": "liquid-pressure-probe",
+      "title": "液体压强探究",
+      "category": "实验操作",
+      "file": "scenes/liquid-pressure-probe.json"
+    },
+    {
+      "id": "buoyancy-weighing",
+      "title": "称重法测浮力",
+      "category": "实验操作",
+      "file": "scenes/buoyancy-weighing.json"
+    },
+    {
+      "id": "lever-balance-experiment",
+      "title": "杠杆平衡条件探究",
+      "category": "实验操作",
+      "file": "scenes/lever-balance-experiment.json"
+    },
+    {
+      "id": "optics-bench-experiment",
+      "title": "凸透镜光具座实验",
+      "category": "实验操作",
+      "file": "scenes/optics-bench-experiment.json"
+    },
+    {
+      "id": "ohm-law-experiment",
+      "title": "伏安法测电阻/欧姆定律",
+      "category": "实验操作",
+      "file": "scenes/ohm-law-experiment.json"
+    },
+    {
+      "id": "bulb-power-experiment",
+      "title": "测量小灯泡电功率",
+      "category": "实验操作",
+      "file": "scenes/bulb-power-experiment.json"
+    },
+    {
+      "id": "voltage-resistance-inquiry",
+      "title": "探究电流与电压、电阻关系",
+      "category": "实验操作",
+      "file": "scenes/voltage-resistance-inquiry.json"
+    },
+    {
+      "id": "energy-flow-diagram",
+      "title": "能量流向：有用功与损失",
+      "category": "能量与工程实践",
+      "file": "scenes/energy-flow-diagram.json"
+    },
+    {
+      "id": "nuclear-fusion",
+      "title": "链式反应与核聚变示意",
+      "category": "能量与工程实践",
+      "file": "scenes/nuclear-fusion.json"
+    },
+    {
+      "id": "solar-hat",
+      "title": "太阳能凉帽：光伏驱动风扇",
+      "category": "能量与工程实践",
+      "file": "scenes/solar-hat.json"
+    },
+    {
+      "id": "hydropower-station",
+      "title": "水电站：水能转化为电能",
+      "category": "能量与工程实践",
+      "file": "scenes/hydropower-station.json"
+    },
+    {
+      "id": "electric-car-energy",
+      "title": "电动汽车与能量回收",
+      "category": "能量与工程实践",
+      "file": "scenes/electric-car-energy.json"
+    },
+    {
+      "id": "dragon-bone-waterwheel",
+      "title": "龙骨水车：链传动与杠杆",
+      "category": "能量与工程实践",
+      "file": "scenes/dragon-bone-waterwheel.json"
+    },
+    {
+      "id": "piston-pump-engineering",
+      "title": "简易活塞式抽水机工程模型",
+      "category": "能量与工程实践",
+      "file": "scenes/piston-pump-engineering.json"
+    },
+    {
+      "id": "siphon-cup",
+      "title": "虹吸现象：公道杯/鱼菜共生",
+      "category": "能量与工程实践",
+      "file": "scenes/siphon-cup.json"
+    },
+    {
+      "id": "night-running-light-engineering",
+      "title": "节能夜跑灯综合模型",
+      "category": "能量与工程实践",
+      "file": "scenes/night-running-light-engineering.json"
+    }
+  ],
+  "generated": {
+    "components": 85,
+    "scenes": 128,
+    "renderedSvgDirectory": "rendered-scenes/"
+  }
+}

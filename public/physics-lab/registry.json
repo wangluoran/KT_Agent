@@ -1,0 +1,6102 @@
+{
+  "schema": "kt-physics-lab/1",
+  "generated_at": "2026-12-02T05:56:45.037Z",
+  "count": 71,
+  "expected_count": 71,
+  "missing": [],
+  "extra": [],
+  "by_category": {
+    "光学": 5,
+    "力学": 23,
+    "波与声": 4,
+    "热学": 6,
+    "电与磁": 20,
+    "近代物理": 13
+  },
+  "experiments": [
+    {
+      "id": "bending-light",
+      "title": "光的折射",
+      "english_title": "Bending Light",
+      "category": "光学",
+      "topics": [
+        "折射",
+        "斯涅尔定律",
+        "全反射",
+        "临界角",
+        "菲涅耳反射"
+      ],
+      "task": "拖动改变入射角，比较入射角与折射角；把下方介质换成水、玻璃或钻石，找出光不再进入下方介质的临界角。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/bending-light"
+      },
+      "url": "/physics-lab/bending-light/index.html",
+      "entry": "public/physics-lab/bending-light/index.html",
+      "params": [
+        {
+          "key": "angle",
+          "label": "入射角 i",
+          "kind": "range",
+          "min": 0,
+          "max": 89,
+          "step": 1,
+          "unit": "°"
+        },
+        {
+          "key": "n1",
+          "label": "上方介质",
+          "kind": "select",
+          "unit": ""
+        },
+        {
+          "key": "n2",
+          "label": "下方介质",
+          "kind": "select",
+          "unit": ""
+        },
+        {
+          "key": "showReflect",
+          "label": "显示反射光",
+          "kind": "toggle",
+          "unit": ""
+        }
+      ],
+      "tools": [
+        "protractor"
+      ],
+      "plot": false,
+      "relation": true,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 138,
+        "key_files": [
+          "src/edu/colorado/phet/bendinglight/BendingLightApplication.java",
+          "src/edu/colorado/phet/bendinglight/BendingLightSimSharing.java",
+          "src/edu/colorado/phet/bendinglight/BendingLightStrings.java",
+          "src/edu/colorado/phet/bendinglight/model/BendingLightModel.java",
+          "src/edu/colorado/phet/bendinglight/model/DispersionFunction.java",
+          "src/edu/colorado/phet/bendinglight/model/IntensityMeter.java",
+          "src/edu/colorado/phet/bendinglight/model/Laser.java",
+          "src/edu/colorado/phet/bendinglight/model/LightRay.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "斯涅尔定律 r=28.90°",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "optical-tweezers",
+      "title": "光镊",
+      "english_title": "Optical Tweezers",
+      "category": "光学",
+      "topics": [
+        "光镊",
+        "光阱刚度",
+        "布朗运动",
+        "朗之万方程",
+        "斯托克斯阻力"
+      ],
+      "task": "改变激光功率、微球半径与温度，观察微球被光阱束缚的抖动幅度；解释功率越大、温度越低时抖动为什么变小。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/optical-tweezers"
+      },
+      "url": "/physics-lab/optical-tweezers/index.html",
+      "entry": "public/physics-lab/optical-tweezers/index.html",
+      "params": [
+        {
+          "key": "power",
+          "label": "激光功率",
+          "kind": "range",
+          "min": 5,
+          "max": 200,
+          "step": 5,
+          "unit": " mW"
+        },
+        {
+          "key": "radius",
+          "label": "微球半径",
+          "kind": "range",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "unit": " μm"
+        },
+        {
+          "key": "visc",
+          "label": "介质黏度 η",
+          "kind": "range",
+          "min": 0.5,
+          "max": 4,
+          "step": 0.1,
+          "unit": " mPa·s"
+        },
+        {
+          "key": "temp",
+          "label": "温度 T",
+          "kind": "range",
+          "min": 270,
+          "max": 330,
+          "step": 1,
+          "unit": " K"
+        }
+      ],
+      "tools": [
+        "ruler"
+      ],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 200,
+        "key_files": [
+          "src/edu/colorado/phet/opticaltweezers/MolecularMotorsApplication.java",
+          "src/edu/colorado/phet/opticaltweezers/OpticalTweezersApplication.java",
+          "src/edu/colorado/phet/opticaltweezers/OTAbstractApplication.java",
+          "src/edu/colorado/phet/opticaltweezers/OTConstants.java",
+          "src/edu/colorado/phet/opticaltweezers/OTResources.java",
+          "src/edu/colorado/phet/opticaltweezers/StretchingDNAApplication.java",
+          "src/edu/colorado/phet/opticaltweezers/charts/PositionHistogramPanel.java",
+          "src/edu/colorado/phet/opticaltweezers/charts/PositionHistogramPlot.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "geometric-optics",
+      "title": "几何光学",
+      "english_title": "Geometric Optics",
+      "category": "光学",
+      "topics": [
+        "凸透镜",
+        "薄透镜公式",
+        "实像",
+        "虚像",
+        "放大率"
+      ],
+      "task": "移动物体和透镜，找出像距与物距的关系；把物体放到焦点以内，观察虚像与放大率的变化。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/geometric-optics"
+      },
+      "url": "/physics-lab/geometric-optics/index.html",
+      "entry": "public/physics-lab/geometric-optics/index.html",
+      "params": [
+        {
+          "key": "do",
+          "label": "物距 u",
+          "kind": "range",
+          "min": 5,
+          "max": 90,
+          "step": 1,
+          "unit": " cm"
+        },
+        {
+          "key": "f",
+          "label": "焦距 f",
+          "kind": "range",
+          "min": 10,
+          "max": 40,
+          "step": 1,
+          "unit": " cm"
+        },
+        {
+          "key": "h",
+          "label": "物高",
+          "kind": "range",
+          "min": 2,
+          "max": 12,
+          "step": 0.5,
+          "unit": " cm"
+        }
+      ],
+      "tools": [
+        "ruler"
+      ],
+      "plot": false,
+      "relation": true,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 63,
+        "key_files": [
+          "src/Image.as",
+          "src/Internationalizer.as",
+          "src/Lens.as",
+          "src/LightSource.as",
+          "src/ObjectOfLens.as",
+          "data/geometric-optics/localization/geometric-optics-strings_ar.xml",
+          "data/geometric-optics/localization/geometric-optics-strings_be.xml",
+          "data/geometric-optics/localization/geometric-optics-strings_bg.xml"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "薄透镜成像",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 5,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "lasers",
+      "title": "激光",
+      "english_title": "Lasers",
+      "category": "光学",
+      "topics": [
+        "受激辐射",
+        "粒子数反转",
+        "阈值",
+        "三能级",
+        "谐振腔"
+      ],
+      "task": "提高泵浦强度，观察上下能级粒子数如何反转；找出激光起振的阈值，并说明阈值以下为什么只有荧光。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/lasers"
+      },
+      "url": "/physics-lab/lasers/index.html",
+      "entry": "public/physics-lab/lasers/index.html",
+      "params": [
+        {
+          "key": "pump",
+          "label": "泵浦速率 W",
+          "kind": "range",
+          "min": 0,
+          "max": 4,
+          "step": 0.05,
+          "unit": " /s"
+        },
+        {
+          "key": "life",
+          "label": "上能级寿命 τ",
+          "kind": "range",
+          "min": 0.3,
+          "max": 4,
+          "step": 0.1,
+          "unit": " s"
+        },
+        {
+          "key": "loss",
+          "label": "腔损耗 γ",
+          "kind": "range",
+          "min": 0.1,
+          "max": 1.2,
+          "step": 0.05,
+          "unit": " /s"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": true,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 184,
+        "key_files": [
+          "src/edu/colorado/phet/lasers/LasersApplication.java",
+          "src/edu/colorado/phet/lasers/LasersConfig.java",
+          "src/edu/colorado/phet/lasers/LasersResources.java",
+          "src/edu/colorado/phet/lasers/OptionsDialog.java",
+          "src/edu/colorado/phet/lasers/ShowActualButton.java",
+          "src/edu/colorado/phet/lasers/controller/BeamControl.java",
+          "src/edu/colorado/phet/lasers/controller/HighLevelEmissionControlPanel.java",
+          "src/edu/colorado/phet/lasers/controller/Kaboom.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "color-vision",
+      "title": "色觉与光的颜色",
+      "english_title": "Color Vision",
+      "category": "光学",
+      "topics": [
+        "三原色",
+        "加色混合",
+        "视锥细胞",
+        "单色光",
+        "互补色"
+      ],
+      "task": "分别调节红、绿、蓝三束光的强度，观察叠加后的颜色；再切换单色光模式，比较不同波长引起的三色响应。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/color-vision"
+      },
+      "url": "/physics-lab/color-vision/index.html",
+      "entry": "public/physics-lab/color-vision/index.html",
+      "params": [
+        {
+          "key": "mode",
+          "label": "光源模式",
+          "kind": "select",
+          "unit": ""
+        },
+        {
+          "key": "r",
+          "label": "红光强度",
+          "kind": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": ""
+        },
+        {
+          "key": "gg",
+          "label": "绿光强度",
+          "kind": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": ""
+        },
+        {
+          "key": "b",
+          "label": "蓝光强度",
+          "kind": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": ""
+        },
+        {
+          "key": "lambda",
+          "label": "单色光波长",
+          "kind": "range",
+          "min": 380,
+          "max": 720,
+          "step": 1,
+          "unit": " nm"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 109,
+        "key_files": [
+          "src/edu/colorado/phet/colorvision/ColorVisionApplication.java",
+          "src/edu/colorado/phet/colorvision/ColorVisionConstants.java",
+          "src/edu/colorado/phet/colorvision/ColorVisionResources.java",
+          "src/edu/colorado/phet/colorvision/ColorVisionStrings.java",
+          "src/edu/colorado/phet/colorvision/RgbBulbsModule.java",
+          "src/edu/colorado/phet/colorvision/SingleBulbModule.java",
+          "src/edu/colorado/phet/colorvision/control/ColorIntensitySlider.java",
+          "src/edu/colorado/phet/colorvision/control/RgbBulbsControlPanel.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 5,
+        "browser_painted": 327
+      }
+    },
+    {
+      "id": "forces-1d",
+      "title": "一维力与运动",
+      "english_title": "Forces in 1 Dimension",
+      "category": "力学",
+      "topics": [
+        "牛顿第二定律",
+        "摩擦力",
+        "合力",
+        "加速度"
+      ],
+      "task": "改变推力方向与大小，观察合力、加速度和速度的关系；打开摩擦，找出物体保持静止所需的最小推力。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/forces-1d"
+      },
+      "url": "/physics-lab/forces-1d/index.html",
+      "entry": "public/physics-lab/forces-1d/index.html",
+      "params": [
+        {
+          "key": "force",
+          "label": "推力 F",
+          "kind": "range",
+          "min": -40,
+          "max": 40,
+          "step": 1,
+          "unit": " N"
+        },
+        {
+          "key": "mass",
+          "label": "质量 m",
+          "kind": "range",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "unit": " kg"
+        },
+        {
+          "key": "fric",
+          "label": "有摩擦",
+          "kind": "toggle",
+          "unit": ""
+        },
+        {
+          "key": "mu",
+          "label": "动摩擦因数 μ",
+          "kind": "range",
+          "min": 0,
+          "max": 0.8,
+          "step": 0.05,
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 198,
+        "key_files": [
+          "src/edu/colorado/phet/forces1d/BarrierCheckBox.java",
+          "src/edu/colorado/phet/forces1d/CrashAudioPlayer.java",
+          "src/edu/colorado/phet/forces1d/FBDButton.java",
+          "src/edu/colorado/phet/forces1d/Force1DResources.java",
+          "src/edu/colorado/phet/forces1d/Force1DUtil.java",
+          "src/edu/colorado/phet/forces1d/Forces1DApplication.java",
+          "src/edu/colorado/phet/forces1d/Forces1DControlPanel.java",
+          "src/edu/colorado/phet/forces1d/Forces1DModule.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 7,
+        "browser_painted": 433
+      }
+    },
+    {
+      "id": "motion-2d",
+      "title": "二维运动",
+      "english_title": "Motion in 2D",
+      "category": "力学",
+      "topics": [
+        "矢量",
+        "加速度分量",
+        "速度分解",
+        "轨迹"
+      ],
+      "task": "分别设定水平与竖直加速度，观察速度矢量和轨迹如何偏转；试着让对象沿直线运动，加速度需要满足什么条件？",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/motion-2d"
+      },
+      "url": "/physics-lab/motion-2d/index.html",
+      "entry": "public/physics-lab/motion-2d/index.html",
+      "params": [
+        {
+          "key": "ax",
+          "label": "水平加速度 ax",
+          "kind": "range",
+          "min": -6,
+          "max": 6,
+          "step": 0.2,
+          "unit": " m/s²"
+        },
+        {
+          "key": "ay",
+          "label": "竖直加速度 ay",
+          "kind": "range",
+          "min": -6,
+          "max": 6,
+          "step": 0.2,
+          "unit": " m/s²"
+        },
+        {
+          "key": "v0x",
+          "label": "初速度 vx₀",
+          "kind": "range",
+          "min": -8,
+          "max": 8,
+          "step": 0.5,
+          "unit": " m/s"
+        },
+        {
+          "key": "v0y",
+          "label": "初速度 vy₀",
+          "kind": "range",
+          "min": -8,
+          "max": 8,
+          "step": 0.5,
+          "unit": " m/s"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 68,
+        "key_files": [
+          "src/edu/colorado/phet/motion2d/Motion2DApplication.java",
+          "src/edu/colorado/phet/motion2d/Motion2DArrow.java",
+          "src/edu/colorado/phet/motion2d/Motion2DControlFrame.java",
+          "src/edu/colorado/phet/motion2d/Motion2DModel.java",
+          "src/edu/colorado/phet/motion2d/Motion2DPanel.java",
+          "src/edu/colorado/phet/motion2d/Motion2DResources.java",
+          "src/edu/colorado/phet/motion2d/Motion2DSimulationPanel.java",
+          "src/edu/colorado/phet/motion2d/MotionPanel.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "forces-and-motion-basics",
+      "title": "力与运动：基础",
+      "english_title": "Forces and Motion: Basics",
+      "category": "力学",
+      "topics": [
+        "合力",
+        "摩擦",
+        "加速度",
+        "质量"
+      ],
+      "task": "让两个人推同一辆小车，比较合力与小车运动；改变质量与摩擦，观察加速度怎样变化。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/forces-and-motion-basics"
+      },
+      "url": "/physics-lab/forces-and-motion-basics/index.html",
+      "entry": "public/physics-lab/forces-and-motion-basics/index.html",
+      "params": [
+        {
+          "key": "left",
+          "label": "左侧推力",
+          "kind": "range",
+          "min": 0,
+          "max": 200,
+          "step": 10,
+          "unit": " N"
+        },
+        {
+          "key": "right",
+          "label": "右侧推力",
+          "kind": "range",
+          "min": 0,
+          "max": 200,
+          "step": 10,
+          "unit": " N"
+        },
+        {
+          "key": "mass",
+          "label": "小车质量",
+          "kind": "range",
+          "min": 20,
+          "max": 300,
+          "step": 10,
+          "unit": " kg"
+        },
+        {
+          "key": "fric",
+          "label": "有摩擦",
+          "kind": "toggle",
+          "unit": ""
+        },
+        {
+          "key": "mu",
+          "label": "摩擦因数 μ",
+          "kind": "range",
+          "min": 0,
+          "max": 0.6,
+          "step": 0.05,
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 157,
+        "key_files": [
+          "src/edu/colorado/phet/forcesandmotionbasics/ForcesAndMotionBasicsApplication.java",
+          "src/edu/colorado/phet/forcesandmotionbasics/ForcesAndMotionBasicsResources.java",
+          "src/edu/colorado/phet/forcesandmotionbasics/ForcesAndMotionBasicsSimSharing.java",
+          "src/edu/colorado/phet/forcesandmotionbasics/common/AbstractForcesAndMotionBasicsCanvas.java",
+          "src/edu/colorado/phet/forcesandmotionbasics/common/ForceArrowNode.java",
+          "src/edu/colorado/phet/forcesandmotionbasics/common/TextLocation.java",
+          "src/edu/colorado/phet/forcesandmotionbasics/motion/AccelerometerNode.java",
+          "src/edu/colorado/phet/forcesandmotionbasics/motion/AppliedForceSliderControl.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "work-energy",
+      "title": "功与能",
+      "english_title": "The Ramp / Work & Energy",
+      "category": "力学",
+      "topics": [
+        "功",
+        "动能",
+        "势能",
+        "摩擦生热",
+        "能量守恒"
+      ],
+      "task": "用恒力把物体沿斜面推上去，比较推力做的功、重力势能增加与摩擦生热，验证能量守恒。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/work-energy"
+      },
+      "url": "/physics-lab/work-energy/index.html",
+      "entry": "public/physics-lab/work-energy/index.html",
+      "params": [
+        {
+          "key": "angle",
+          "label": "斜面倾角 θ",
+          "kind": "range",
+          "min": 0,
+          "max": 45,
+          "step": 1,
+          "unit": "°"
+        },
+        {
+          "key": "mass",
+          "label": "质量 m",
+          "kind": "range",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "unit": " kg"
+        },
+        {
+          "key": "force",
+          "label": "沿斜面推力 F",
+          "kind": "range",
+          "min": 0,
+          "max": 400,
+          "step": 5,
+          "unit": " N"
+        },
+        {
+          "key": "mu",
+          "label": "摩擦因数 μ",
+          "kind": "range",
+          "min": 0,
+          "max": 0.6,
+          "step": 0.02,
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 36,
+        "key_files": [
+          "src/edu/colorado/phet/workenergy/WorkEnergyApplication.java",
+          "src/edu/colorado/phet/workenergy/WorkEnergyResources.java",
+          "src/edu/colorado/phet/workenergy/controlpanel/WorkEnergyControlPanel.java",
+          "src/edu/colorado/phet/workenergy/model/DoubleProperty.java",
+          "src/edu/colorado/phet/workenergy/model/MutableList.java",
+          "src/edu/colorado/phet/workenergy/model/MutableVector2D.java",
+          "src/edu/colorado/phet/workenergy/model/Snapshot.java",
+          "src/edu/colorado/phet/workenergy/model/WorkEnergyModel.java"
+        ],
+        "has_zh_cn": false
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "功能关系 W-Q=ΔE",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 9,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "pendulum-lab",
+      "title": "单摆实验室",
+      "english_title": "Pendulum Lab",
+      "category": "力学",
+      "topics": [
+        "单摆",
+        "周期",
+        "简谐近似",
+        "阻尼",
+        "能量"
+      ],
+      "task": "改变摆长、重力与起始角度，测量周期并比较 2π√(L/g)；把角度调大，观察小角近似的偏差。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/pendulum-lab"
+      },
+      "url": "/physics-lab/pendulum-lab/index.html",
+      "entry": "public/physics-lab/pendulum-lab/index.html",
+      "params": [
+        {
+          "key": "len",
+          "label": "摆长 L",
+          "kind": "range",
+          "min": 0.4,
+          "max": 3,
+          "step": 0.05,
+          "unit": " m"
+        },
+        {
+          "key": "grav",
+          "label": "重力加速度 g",
+          "kind": "range",
+          "min": 1.6,
+          "max": 24.8,
+          "step": 0.1,
+          "unit": " m/s²"
+        },
+        {
+          "key": "amp",
+          "label": "起始角度 θ₀",
+          "kind": "range",
+          "min": 5,
+          "max": 80,
+          "step": 1,
+          "unit": "°"
+        },
+        {
+          "key": "damp",
+          "label": "阻尼系数 b",
+          "kind": "range",
+          "min": 0,
+          "max": 0.6,
+          "step": 0.02,
+          "unit": ""
+        }
+      ],
+      "tools": [
+        "timer",
+        "protractor"
+      ],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 71,
+        "key_files": [
+          "src/ControlPanel.as",
+          "src/EnergyGraph.as",
+          "src/Internationalizer.as",
+          "src/Pendulum.as",
+          "src/PendulumLabAccessibility.as",
+          "src/PendulumTabEntry.as",
+          "src/Protractor.as",
+          "src/Util.as"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "单摆周期 2π√(L/g)",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "density-and-buoyancy",
+      "title": "密度与浮力",
+      "english_title": "Density and Buoyancy",
+      "category": "力学",
+      "topics": [
+        "密度",
+        "浮力",
+        "阿基米德原理",
+        "漂浮",
+        "浸没"
+      ],
+      "task": "改变物块与液体密度，比较重力与浮力；找出物块漂浮时浸入体积与密度之比的关系。",
+      "source": {
+        "platform": "Flex",
+        "path": "simulations-flex/simulations/density-and-buoyancy"
+      },
+      "url": "/physics-lab/density-and-buoyancy/index.html",
+      "entry": "public/physics-lab/density-and-buoyancy/index.html",
+      "params": [
+        {
+          "key": "rhoB",
+          "label": "物块密度",
+          "kind": "range",
+          "min": 100,
+          "max": 3000,
+          "step": 50,
+          "unit": " kg/m³"
+        },
+        {
+          "key": "rhoF",
+          "label": "液体密度",
+          "kind": "range",
+          "min": 700,
+          "max": 2000,
+          "step": 50,
+          "unit": " kg/m³"
+        },
+        {
+          "key": "vol",
+          "label": "物块体积",
+          "kind": "range",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.1,
+          "unit": " L"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 165,
+        "key_files": [
+          "data/density-and-buoyancy/localization/density-and-buoyancy-strings_af.xml",
+          "data/density-and-buoyancy/localization/density-and-buoyancy-strings_ar_SA.xml",
+          "data/density-and-buoyancy/localization/density-and-buoyancy-strings_ar.xml",
+          "data/density-and-buoyancy/localization/density-and-buoyancy-strings_bg.xml",
+          "data/density-and-buoyancy/localization/density-and-buoyancy-strings_bs.xml",
+          "data/density-and-buoyancy/localization/density-and-buoyancy-strings_ca.xml",
+          "data/density-and-buoyancy/localization/density-and-buoyancy-strings_cs.xml",
+          "data/density-and-buoyancy/localization/density-and-buoyancy-strings_da.xml"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "漂浮浸没比 = ρ物/ρ液",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 7,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "balance-and-torque",
+      "title": "平衡与力矩",
+      "english_title": "Balancing Act",
+      "category": "力学",
+      "topics": [
+        "力矩",
+        "杠杆",
+        "质心",
+        "平衡条件"
+      ],
+      "task": "改变两侧物块的质量与位置，让跷跷板水平平衡；总结平衡时两个力矩需要满足什么条件。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/balance-and-torque"
+      },
+      "url": "/physics-lab/balance-and-torque/index.html",
+      "entry": "public/physics-lab/balance-and-torque/index.html",
+      "params": [
+        {
+          "key": "m1",
+          "label": "左侧质量",
+          "kind": "range",
+          "min": 5,
+          "max": 60,
+          "step": 1,
+          "unit": " kg"
+        },
+        {
+          "key": "d1",
+          "label": "左侧力臂",
+          "kind": "range",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.05,
+          "unit": " m"
+        },
+        {
+          "key": "m2",
+          "label": "右侧质量",
+          "kind": "range",
+          "min": 5,
+          "max": 60,
+          "step": 1,
+          "unit": " kg"
+        },
+        {
+          "key": "d2",
+          "label": "右侧力臂",
+          "kind": "range",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.05,
+          "unit": " m"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 219,
+        "key_files": [
+          "src/edu/colorado/phet/balanceandtorque/BalanceAndTorqueResources.java",
+          "src/edu/colorado/phet/balanceandtorque/BalanceAndTorqueSimSharing.java",
+          "src/edu/colorado/phet/balanceandtorque/BalancingActApplication.java",
+          "src/edu/colorado/phet/balanceandtorque/balancelab/BalanceLabModule.java",
+          "src/edu/colorado/phet/balanceandtorque/common/BalanceAndTorqueSharedConstants.java",
+          "src/edu/colorado/phet/balanceandtorque/game/BalanceGameModule.java",
+          "src/edu/colorado/phet/balanceandtorque/intro/IntroModule.java",
+          "src/edu/colorado/phet/balanceandtorque/test/TestImageMassNodes.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "力矩平衡 Στ=0",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "gravity-and-orbits",
+      "title": "引力与轨道",
+      "english_title": "Gravity and Orbits",
+      "category": "力学",
+      "topics": [
+        "万有引力",
+        "圆轨道",
+        "椭圆轨道",
+        "机械能",
+        "宇宙速度"
+      ],
+      "task": "改变卫星初速度，观察轨道从椭圆到逃逸的变化；找出圆轨道速度，并解释为什么速度更大反而飞得更远。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/gravity-and-orbits"
+      },
+      "url": "/physics-lab/gravity-and-orbits/index.html",
+      "entry": "public/physics-lab/gravity-and-orbits/index.html",
+      "params": [
+        {
+          "key": "r0",
+          "label": "初始轨道半径",
+          "kind": "range",
+          "min": 8,
+          "max": 28,
+          "step": 0.5,
+          "unit": "×10⁶ m"
+        },
+        {
+          "key": "vfac",
+          "label": "初速度 / 圆轨道速度",
+          "kind": "range",
+          "min": 0.4,
+          "max": 1.7,
+          "step": 0.02,
+          "unit": ""
+        },
+        {
+          "key": "planet",
+          "label": "中心天体",
+          "kind": "select",
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 110,
+        "key_files": [
+          "src/edu/colorado/phet/gravityandorbits/GAOSimSharing.java",
+          "src/edu/colorado/phet/gravityandorbits/GAOStrings.java",
+          "src/edu/colorado/phet/gravityandorbits/GravityAndOrbitsApplication.java",
+          "src/edu/colorado/phet/gravityandorbits/controlpanel/BodyMassControl.java",
+          "src/edu/colorado/phet/gravityandorbits/controlpanel/GAOCheckBox.java",
+          "src/edu/colorado/phet/gravityandorbits/controlpanel/GAORadioButton.java",
+          "src/edu/colorado/phet/gravityandorbits/controlpanel/GravityAndOrbitsControlPanel.java",
+          "src/edu/colorado/phet/gravityandorbits/model/Body.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "圆轨道速度 √(GM/r)",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "force-law-lab",
+      "title": "引力定律实验室",
+      "english_title": "Gravity Force Lab",
+      "category": "力学",
+      "topics": [
+        "万有引力定律",
+        "平方反比",
+        "引力常数"
+      ],
+      "task": "改变两个球的质量和距离，验证 F = Gm₁m₂/r²；把距离加倍，观察引力变成几分之一。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/force-law-lab"
+      },
+      "url": "/physics-lab/force-law-lab/index.html",
+      "entry": "public/physics-lab/force-law-lab/index.html",
+      "params": [
+        {
+          "key": "m1",
+          "label": "球 1 质量",
+          "kind": "range",
+          "min": 10,
+          "max": 100,
+          "step": 5,
+          "unit": " kg"
+        },
+        {
+          "key": "m2",
+          "label": "球 2 质量",
+          "kind": "range",
+          "min": 10,
+          "max": 100,
+          "step": 5,
+          "unit": " kg"
+        },
+        {
+          "key": "r",
+          "label": "球心距离 r",
+          "kind": "range",
+          "min": 1,
+          "max": 10,
+          "step": 0.1,
+          "unit": " m"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": true,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 90,
+        "key_files": [
+          "scala-src/edu/colorado/phet/forcelawlab/ForceLawLabDefaults.scala",
+          "scala-src/edu/colorado/phet/forcelawlab/ForceLawLabResources.scala",
+          "scala-src/edu/colorado/phet/forcelawlab/ForceLawsModule.scala",
+          "scala-src/edu/colorado/phet/forcelawlab/GravityForceLabApplication.scala",
+          "scala-src/edu/colorado/phet/forcelawlab/model/ForceLawLabModel.scala",
+          "scala-src/edu/colorado/phet/forcelawlab/model/Mass.scala",
+          "scala-src/edu/colorado/phet/forcelawlab/view/CharacterNode.scala",
+          "scala-src/edu/colorado/phet/forcelawlab/view/DefaultCanvas.scala"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "F·r² = Gm₁m₂",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 5,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "my-solar-system",
+      "title": "我的太阳系",
+      "english_title": "My Solar System",
+      "category": "力学",
+      "topics": [
+        "开普勒定律",
+        "轨道",
+        "引力",
+        "周期"
+      ],
+      "task": "调整行星初始速度与距离，比较轨道周期；尝试找到一条接近正圆的轨道。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/my-solar-system"
+      },
+      "url": "/physics-lab/my-solar-system/index.html",
+      "entry": "public/physics-lab/my-solar-system/index.html",
+      "params": [
+        {
+          "key": "au",
+          "label": "轨道半径",
+          "kind": "range",
+          "min": 0.4,
+          "max": 5,
+          "step": 0.1,
+          "unit": " AU"
+        },
+        {
+          "key": "vk",
+          "label": "初速度",
+          "kind": "range",
+          "min": 2,
+          "max": 60,
+          "step": 0.5,
+          "unit": " km/s"
+        },
+        {
+          "key": "ms",
+          "label": "恒星质量",
+          "kind": "range",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.1,
+          "unit": " M☉"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 61,
+        "key_files": [
+          "src/Body.as",
+          "src/BodyClip.as",
+          "src/ControlPanelView.as",
+          "src/InitialView.as",
+          "src/Internationalizer.as",
+          "src/Model.as",
+          "src/Observable.as",
+          "src/TrajectoryView.as"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "开普勒第三定律 T²/a³=1",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "projectile-motion",
+      "title": "抛体运动",
+      "english_title": "Projectile Motion",
+      "category": "力学",
+      "topics": [
+        "抛体运动",
+        "射程",
+        "最大高度",
+        "空气阻力"
+      ],
+      "task": "改变初速度与发射角，比较射程与最大高度；打开空气阻力，观察轨迹为什么不再对称。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/projectile-motion"
+      },
+      "url": "/physics-lab/projectile-motion/index.html",
+      "entry": "public/physics-lab/projectile-motion/index.html",
+      "params": [
+        {
+          "key": "v0",
+          "label": "初速度 v₀",
+          "kind": "range",
+          "min": 5,
+          "max": 60,
+          "step": 1,
+          "unit": " m/s"
+        },
+        {
+          "key": "ang",
+          "label": "发射角 θ",
+          "kind": "range",
+          "min": 5,
+          "max": 85,
+          "step": 1,
+          "unit": "°"
+        },
+        {
+          "key": "grav",
+          "label": "重力加速度 g",
+          "kind": "range",
+          "min": 1.6,
+          "max": 24.8,
+          "step": 0.1,
+          "unit": " m/s²"
+        },
+        {
+          "key": "drag",
+          "label": "空气阻力",
+          "kind": "toggle",
+          "unit": ""
+        },
+        {
+          "key": "k",
+          "label": "阻力系数 b/m",
+          "kind": "range",
+          "min": 0,
+          "max": 0.06,
+          "step": 0.002,
+          "unit": " 1/m"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 58,
+        "key_files": [
+          "src/Internationalizer.as",
+          "src/ProjectileMotionAccessibility.as",
+          "data/projectile-motion/localization/projectile-motion-strings_ar_SA.xml",
+          "data/projectile-motion/localization/projectile-motion-strings_ar.xml",
+          "data/projectile-motion/localization/projectile-motion-strings_be.xml",
+          "data/projectile-motion/localization/projectile-motion-strings_bn.xml",
+          "data/projectile-motion/localization/projectile-motion-strings_bs.xml",
+          "data/projectile-motion/localization/projectile-motion-strings_cs.xml"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "无阻力射程 v²sin2θ/g",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 8,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "the-ramp",
+      "title": "斜面实验",
+      "english_title": "The Ramp",
+      "category": "力学",
+      "topics": [
+        "斜面",
+        "分力",
+        "摩擦",
+        "能量转化"
+      ],
+      "task": "改变倾角与摩擦，让物体从斜面顶端滑下；比较重力沿斜面分力 mgsinθ 与摩擦力的大小。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/the-ramp"
+      },
+      "url": "/physics-lab/the-ramp/index.html",
+      "entry": "public/physics-lab/the-ramp/index.html",
+      "params": [
+        {
+          "key": "angle",
+          "label": "倾角 θ",
+          "kind": "range",
+          "min": 5,
+          "max": 60,
+          "step": 1,
+          "unit": "°"
+        },
+        {
+          "key": "mu",
+          "label": "摩擦因数 μ",
+          "kind": "range",
+          "min": 0,
+          "max": 0.8,
+          "step": 0.02,
+          "unit": ""
+        },
+        {
+          "key": "mass",
+          "label": "质量 m",
+          "kind": "range",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "unit": " kg"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 264,
+        "key_files": [
+          "src/edu/colorado/phet/theramp/AdvancedRampControlPanel.java",
+          "src/edu/colorado/phet/theramp/AudioEnabledController.java",
+          "src/edu/colorado/phet/theramp/CollisionHandler.java",
+          "src/edu/colorado/phet/theramp/ObjectComboBox.java",
+          "src/edu/colorado/phet/theramp/ObjectSelectionPanel.java",
+          "src/edu/colorado/phet/theramp/PositionController.java",
+          "src/edu/colorado/phet/theramp/RampAngleController.java",
+          "src/edu/colorado/phet/theramp/RampControlPanel.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "斜面加速度 g(sinθ-μcosθ)",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 8,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "lunar-lander",
+      "title": "月球着陆器",
+      "english_title": "Lunar Lander",
+      "category": "力学",
+      "topics": [
+        "重力",
+        "推力",
+        "自由落体",
+        "软着陆"
+      ],
+      "task": "用推力抵消月球重力，把下降速度控制在安全范围；记录燃料消耗，说明推力大于重力时会发生什么。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/lunar-lander"
+      },
+      "url": "/physics-lab/lunar-lander/index.html",
+      "entry": "public/physics-lab/lunar-lander/index.html",
+      "params": [
+        {
+          "key": "thrust",
+          "label": "发动机推力",
+          "kind": "range",
+          "min": 0,
+          "max": 12000,
+          "step": 100,
+          "unit": " N"
+        },
+        {
+          "key": "mass",
+          "label": "着陆器质量",
+          "kind": "range",
+          "min": 400,
+          "max": 1600,
+          "step": 50,
+          "unit": " kg"
+        },
+        {
+          "key": "h0",
+          "label": "初始高度",
+          "kind": "range",
+          "min": 50,
+          "max": 400,
+          "step": 10,
+          "unit": " m"
+        },
+        {
+          "key": "v0",
+          "label": "初始下降速度",
+          "kind": "range",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "unit": " m/s"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 54,
+        "key_files": [
+          "src/Constants.as",
+          "src/ControlButton.as",
+          "src/Internationalizer.as",
+          "src/Lander.as",
+          "src/LanderModel.as",
+          "src/ScoreKeeper.as",
+          "src/SoundMaker.as",
+          "src/Util.as"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "fluid-pressure-and-flow",
+      "title": "流体压强与流动",
+      "english_title": "Fluid Pressure and Flow",
+      "category": "力学",
+      "topics": [
+        "液体压强",
+        "托里拆利定律",
+        "连续性方程",
+        "流量"
+      ],
+      "task": "改变水深与孔径，观察出口流速和射程；验证 p = ρgh 与 v = √(2gh)。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/fluid-pressure-and-flow"
+      },
+      "url": "/physics-lab/fluid-pressure-and-flow/index.html",
+      "entry": "public/physics-lab/fluid-pressure-and-flow/index.html",
+      "params": [
+        {
+          "key": "depth",
+          "label": "水深 h",
+          "kind": "range",
+          "min": 0.5,
+          "max": 4,
+          "step": 0.1,
+          "unit": " m"
+        },
+        {
+          "key": "hole",
+          "label": "孔直径 d",
+          "kind": "range",
+          "min": 0.02,
+          "max": 0.12,
+          "step": 0.01,
+          "unit": " m"
+        },
+        {
+          "key": "rho",
+          "label": "液体密度",
+          "kind": "range",
+          "min": 700,
+          "max": 1400,
+          "step": 50,
+          "unit": " kg/m³"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": true,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 183,
+        "key_files": [
+          "src/edu/colorado/phet/fluidpressureandflow/FluidPressureAndFlowApplication.java",
+          "src/edu/colorado/phet/fluidpressureandflow/FluidPressureAndFlowResources.java",
+          "src/edu/colorado/phet/fluidpressureandflow/FPAFSimSharing.java",
+          "src/edu/colorado/phet/underpressure/UnderPressureApplication.java",
+          "src/edu/colorado/phet/fluidpressureandflow/common/FluidPressureAndFlowModule.java",
+          "src/edu/colorado/phet/fluidpressureandflow/flow/FluidFlowModule.java",
+          "src/edu/colorado/phet/fluidpressureandflow/pressure/FluidPressureModule.java",
+          "src/edu/colorado/phet/fluidpressureandflow/watertower/WaterTowerModule.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "托里拆利 v=√(2gh)",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "ladybug-motion-2d",
+      "title": "瓢虫的二维运动",
+      "english_title": "Ladybug Motion 2D",
+      "category": "力学",
+      "topics": [
+        "圆周运动",
+        "向心加速度",
+        "切向加速度",
+        "速度方向"
+      ],
+      "task": "调大角速度，比较速度矢量与加速度矢量的方向；改变半径，观察向心加速度怎样变化。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/ladybug-motion-2d"
+      },
+      "url": "/physics-lab/ladybug-motion-2d/index.html",
+      "entry": "public/physics-lab/ladybug-motion-2d/index.html",
+      "params": [
+        {
+          "key": "rr",
+          "label": "半径 r",
+          "kind": "range",
+          "min": 1,
+          "max": 4,
+          "step": 0.1,
+          "unit": " m"
+        },
+        {
+          "key": "omega",
+          "label": "角速度 ω",
+          "kind": "range",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.1,
+          "unit": " rad/s"
+        },
+        {
+          "key": "alpha",
+          "label": "角加速度 α",
+          "kind": "range",
+          "min": -0.6,
+          "max": 0.6,
+          "step": 0.05,
+          "unit": " rad/s²"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 83,
+        "key_files": [
+          "scala-src/edu/colorado/phet/ladybugmotion2d/AphidMazeApplication.scala",
+          "scala-src/edu/colorado/phet/ladybugmotion2d/DevLauncher.scala",
+          "scala-src/edu/colorado/phet/ladybugmotion2d/LadybugColorSet.scala",
+          "scala-src/edu/colorado/phet/ladybugmotion2d/LadybugDefaults.scala",
+          "scala-src/edu/colorado/phet/ladybugmotion2d/LadybugModule.scala",
+          "scala-src/edu/colorado/phet/ladybugmotion2d/LadybugMotion2DApplication.scala",
+          "scala-src/edu/colorado/phet/ladybugmotion2d/LadybugMotion2DResources.scala",
+          "src/edu/colorado/phet/ladybugmotion2d/Motion2DModel.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "vector-addition",
+      "title": "矢量合成",
+      "english_title": "Vector Addition",
+      "category": "力学",
+      "topics": [
+        "矢量",
+        "分量",
+        "三角形法则",
+        "合力"
+      ],
+      "task": "调节两个矢量的大小与方向，用三角形法则作出合矢量；验证分量相加与矢量相加一致。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/vector-addition"
+      },
+      "url": "/physics-lab/vector-addition/index.html",
+      "entry": "public/physics-lab/vector-addition/index.html",
+      "params": [
+        {
+          "key": "a",
+          "label": "矢量 A 大小",
+          "kind": "range",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "unit": ""
+        },
+        {
+          "key": "aa",
+          "label": "矢量 A 方向",
+          "kind": "range",
+          "min": 0,
+          "max": 360,
+          "step": 5,
+          "unit": "°"
+        },
+        {
+          "key": "b",
+          "label": "矢量 B 大小",
+          "kind": "range",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "unit": ""
+        },
+        {
+          "key": "ba",
+          "label": "矢量 B 方向",
+          "kind": "range",
+          "min": 0,
+          "max": 360,
+          "step": 5,
+          "unit": "°"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 55,
+        "key_files": [
+          "src/Internationalizer.as",
+          "data/vector-addition/localization/vector-addition-strings_ar_SA.xml",
+          "data/vector-addition/localization/vector-addition-strings_ar.xml",
+          "data/vector-addition/localization/vector-addition-strings_bn.xml",
+          "data/vector-addition/localization/vector-addition-strings_bs.xml",
+          "data/vector-addition/localization/vector-addition-strings_ca.xml",
+          "data/vector-addition/localization/vector-addition-strings_cs.xml",
+          "data/vector-addition/localization/vector-addition-strings_da.xml"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "矢量合成 |A+B|",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "collision-lab",
+      "title": "碰撞实验室",
+      "english_title": "Collision Lab",
+      "category": "力学",
+      "topics": [
+        "碰撞",
+        "动量守恒",
+        "动能",
+        "恢复系数"
+      ],
+      "task": "改变两球质量、初速度与恢复系数，比较碰撞前后的动量与动能；说明什么时候动量守恒但动能不守恒。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/collision-lab"
+      },
+      "url": "/physics-lab/collision-lab/index.html",
+      "entry": "public/physics-lab/collision-lab/index.html",
+      "params": [
+        {
+          "key": "m1",
+          "label": "球 1 质量",
+          "kind": "range",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.5,
+          "unit": " kg"
+        },
+        {
+          "key": "m2",
+          "label": "球 2 质量",
+          "kind": "range",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.5,
+          "unit": " kg"
+        },
+        {
+          "key": "v1",
+          "label": "球 1 初速度",
+          "kind": "range",
+          "min": -5,
+          "max": 5,
+          "step": 0.2,
+          "unit": " m/s"
+        },
+        {
+          "key": "v2",
+          "label": "球 2 初速度",
+          "kind": "range",
+          "min": -5,
+          "max": 5,
+          "step": 0.2,
+          "unit": " m/s"
+        },
+        {
+          "key": "e",
+          "label": "恢复系数 e",
+          "kind": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 81,
+        "key_files": [
+          "data/collision-lab/localization/collision-lab-strings_ar.xml",
+          "data/collision-lab/localization/collision-lab-strings_be.xml",
+          "data/collision-lab/localization/collision-lab-strings_bs.xml",
+          "data/collision-lab/localization/collision-lab-strings_cs.xml",
+          "data/collision-lab/localization/collision-lab-strings_cy.xml",
+          "data/collision-lab/localization/collision-lab-strings_da.xml",
+          "data/collision-lab/localization/collision-lab-strings_de.xml",
+          "data/collision-lab/localization/collision-lab-strings_el.xml"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "碰撞前动量守恒",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 8,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "collision-lab-air",
+      "title": "空气中的碰撞",
+      "english_title": "Collision Lab: Air",
+      "category": "力学",
+      "topics": [
+        "碰撞",
+        "动量守恒",
+        "空气阻力",
+        "恢复系数"
+      ],
+      "task": "改变两球质量、初速度与恢复系数，比较碰撞前后的动量与动能；说明什么时候动量守恒但动能不守恒。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/collision-lab-air"
+      },
+      "url": "/physics-lab/collision-lab-air/index.html",
+      "entry": "public/physics-lab/collision-lab-air/index.html",
+      "params": [
+        {
+          "key": "m1",
+          "label": "球 1 质量",
+          "kind": "range",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.5,
+          "unit": " kg"
+        },
+        {
+          "key": "m2",
+          "label": "球 2 质量",
+          "kind": "range",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.5,
+          "unit": " kg"
+        },
+        {
+          "key": "v1",
+          "label": "球 1 初速度",
+          "kind": "range",
+          "min": -5,
+          "max": 5,
+          "step": 0.2,
+          "unit": " m/s"
+        },
+        {
+          "key": "v2",
+          "label": "球 2 初速度",
+          "kind": "range",
+          "min": -5,
+          "max": 5,
+          "step": 0.2,
+          "unit": " m/s"
+        },
+        {
+          "key": "e",
+          "label": "恢复系数 e",
+          "kind": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "unit": ""
+        },
+        {
+          "key": "drag",
+          "label": "空气阻力系数",
+          "kind": "range",
+          "min": 0,
+          "max": 0.8,
+          "step": 0.05,
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 72,
+        "key_files": [
+          "data/collision-lab/localization/collision-lab-strings_cy.xml",
+          "data/collision-lab/localization/collision-lab-strings_da.xml",
+          "data/collision-lab/localization/collision-lab-strings_de.xml",
+          "data/collision-lab/localization/collision-lab-strings_el.xml",
+          "data/collision-lab/localization/collision-lab-strings_en.xml",
+          "data/collision-lab/localization/collision-lab-strings_es.xml",
+          "data/collision-lab/localization/collision-lab-strings_et.xml",
+          "data/collision-lab/localization/collision-lab-strings_eu.xml"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 8,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "moving-man",
+      "title": "行走的人",
+      "english_title": "The Moving Man",
+      "category": "力学",
+      "topics": [
+        "位移—时间图像",
+        "速度—时间图像",
+        "匀速运动",
+        "加速度"
+      ],
+      "task": "设定初位置与速度，让人走起来，比较位移—时间与速度—时间图像；改变加速度，观察图像斜率的变化。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/moving-man"
+      },
+      "url": "/physics-lab/moving-man/index.html",
+      "entry": "public/physics-lab/moving-man/index.html",
+      "params": [
+        {
+          "key": "x0",
+          "label": "初始位置",
+          "kind": "range",
+          "min": -8,
+          "max": 8,
+          "step": 0.5,
+          "unit": " m"
+        },
+        {
+          "key": "v0",
+          "label": "初速度",
+          "kind": "range",
+          "min": -4,
+          "max": 4,
+          "step": 0.2,
+          "unit": " m/s"
+        },
+        {
+          "key": "acc",
+          "label": "加速度",
+          "kind": "range",
+          "min": -1.2,
+          "max": 1.2,
+          "step": 0.1,
+          "unit": " m/s²"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 95,
+        "key_files": [
+          "src/edu/colorado/phet/movingman/CrashSound.java",
+          "src/edu/colorado/phet/movingman/ExpressionDialog.java",
+          "src/edu/colorado/phet/movingman/LinearTransform.java",
+          "src/edu/colorado/phet/movingman/MovingManApplet.java",
+          "src/edu/colorado/phet/movingman/MovingManApplication.java",
+          "src/edu/colorado/phet/movingman/MovingManColorScheme.java",
+          "src/edu/colorado/phet/movingman/MovingManModule.java",
+          "src/edu/colorado/phet/movingman/MovingManResources.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "匀加速运动 a=const",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 5,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "mass-spring-lab",
+      "title": "质量与弹簧实验室",
+      "english_title": "Masses and Springs",
+      "category": "力学",
+      "topics": [
+        "胡克定律",
+        "简谐振动",
+        "周期",
+        "弹性势能"
+      ],
+      "task": "改变质量与劲度系数，测量振动周期并与 2π√(m/k) 比较；观察动能与弹性势能如何互相转化。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/mass-spring-lab"
+      },
+      "url": "/physics-lab/mass-spring-lab/index.html",
+      "entry": "public/physics-lab/mass-spring-lab/index.html",
+      "params": [
+        {
+          "key": "mass",
+          "label": "质量 m",
+          "kind": "range",
+          "min": 0.1,
+          "max": 2,
+          "step": 0.05,
+          "unit": " kg"
+        },
+        {
+          "key": "k",
+          "label": "劲度系数 k",
+          "kind": "range",
+          "min": 5,
+          "max": 80,
+          "step": 1,
+          "unit": " N/m"
+        },
+        {
+          "key": "amp",
+          "label": "初始振幅",
+          "kind": "range",
+          "min": 0.02,
+          "max": 0.3,
+          "step": 0.01,
+          "unit": " m"
+        },
+        {
+          "key": "damp",
+          "label": "阻尼",
+          "kind": "range",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "unit": ""
+        }
+      ],
+      "tools": [
+        "timer",
+        "ruler"
+      ],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 62,
+        "key_files": [
+          "src/Internationalizer.as",
+          "data/mass-spring-lab/localization/mass-spring-lab-strings_ar_SA.xml",
+          "data/mass-spring-lab/localization/mass-spring-lab-strings_ar.xml",
+          "data/mass-spring-lab/localization/mass-spring-lab-strings_be.xml",
+          "data/mass-spring-lab/localization/mass-spring-lab-strings_bs.xml",
+          "data/mass-spring-lab/localization/mass-spring-lab-strings_cs.xml",
+          "data/mass-spring-lab/localization/mass-spring-lab-strings_da.xml",
+          "data/mass-spring-lab/localization/mass-spring-lab-strings_de.xml"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "弹簧周期 2π√(m/k)",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 8,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "rotation",
+      "title": "转动",
+      "english_title": "Torque / Rotation",
+      "category": "力学",
+      "topics": [
+        "力矩",
+        "转动惯量",
+        "角加速度",
+        "角动量"
+      ],
+      "task": "改变外力矩、转盘质量与半径，观察角加速度；说明为什么质量分布越靠外越难转动。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/rotation"
+      },
+      "url": "/physics-lab/rotation/index.html",
+      "entry": "public/physics-lab/rotation/index.html",
+      "params": [
+        {
+          "key": "tau",
+          "label": "外力矩 τ",
+          "kind": "range",
+          "min": -20,
+          "max": 20,
+          "step": 0.5,
+          "unit": " N·m"
+        },
+        {
+          "key": "mass",
+          "label": "转盘质量",
+          "kind": "range",
+          "min": 0.5,
+          "max": 10,
+          "step": 0.5,
+          "unit": " kg"
+        },
+        {
+          "key": "rad",
+          "label": "转盘半径",
+          "kind": "range",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.05,
+          "unit": " m"
+        },
+        {
+          "key": "fric",
+          "label": "轴承摩擦矩",
+          "kind": "range",
+          "min": 0,
+          "max": 4,
+          "step": 0.1,
+          "unit": " N·m"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 197,
+        "key_files": [
+          "src/edu/colorado/phet/rotation/AbstractIntroSimulationPanel.java",
+          "src/edu/colorado/phet/rotation/AbstractRotationModule.java",
+          "src/edu/colorado/phet/rotation/LadybugRevolutionApplication.java",
+          "src/edu/colorado/phet/rotation/MyRepaintManager.java",
+          "src/edu/colorado/phet/rotation/RotationDefaults.java",
+          "src/edu/colorado/phet/rotation/RotationIntroControlPanel.java",
+          "src/edu/colorado/phet/rotation/RotationIntroModule.java",
+          "src/edu/colorado/phet/rotation/RotationIntroSimulationPanel.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "motion-series",
+      "title": "运动与受力",
+      "english_title": "Motion Series",
+      "category": "力学",
+      "topics": [
+        "力",
+        "加速度",
+        "速度",
+        "位移",
+        "图像"
+      ],
+      "task": "改变推力与质量，按“力→加速度→速度→位移”的顺序观察四个量如何依次响应；说明它们之间的因果链。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/motion-series"
+      },
+      "url": "/physics-lab/motion-series/index.html",
+      "entry": "public/physics-lab/motion-series/index.html",
+      "params": [
+        {
+          "key": "force",
+          "label": "推力 F",
+          "kind": "range",
+          "min": -50,
+          "max": 50,
+          "step": 1,
+          "unit": " N"
+        },
+        {
+          "key": "mass",
+          "label": "质量 m",
+          "kind": "range",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "unit": " kg"
+        },
+        {
+          "key": "mu",
+          "label": "摩擦因数 μ",
+          "kind": "range",
+          "min": 0,
+          "max": 0.5,
+          "step": 0.02,
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 219,
+        "key_files": [
+          "scala-src/edu/colorado/phet/motionseries/MotionSeriesDefaults.scala",
+          "scala-src/edu/colorado/phet/motionseries/MotionSeriesModule.scala",
+          "scala-src/edu/colorado/phet/motionseries/MotionSeriesResources.scala",
+          "scala-src/edu/colorado/phet/motionseries/MotionSeriesSimSharing.scala",
+          "scala-src/edu/colorado/phet/motionseries/charts/MotionSeriesControlChart.scala",
+          "scala-src/edu/colorado/phet/motionseries/charts/SeriesSelectionControl.scala",
+          "scala-src/edu/colorado/phet/motionseries/controls/AudioEnabledCheckBox.scala",
+          "scala-src/edu/colorado/phet/motionseries/controls/MotionSeriesControlPanel.scala"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 379
+      }
+    },
+    {
+      "id": "maze-game",
+      "title": "迷宫中的运动",
+      "english_title": "Maze Game",
+      "category": "力学",
+      "topics": [
+        "加速度",
+        "速度",
+        "碰撞",
+        "路径规划"
+      ],
+      "task": "按住鼠标给小球一个方向的加速度，把它推过迷宫；记录碰撞次数并解释墙壁对速度的影响。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/maze-game"
+      },
+      "url": "/physics-lab/maze-game/index.html",
+      "entry": "public/physics-lab/maze-game/index.html",
+      "params": [
+        {
+          "key": "accel",
+          "label": "加速度大小",
+          "kind": "range",
+          "min": 200,
+          "max": 1200,
+          "step": 20,
+          "unit": " px/s²"
+        },
+        {
+          "key": "fric",
+          "label": "摩擦减速",
+          "kind": "range",
+          "min": 0,
+          "max": 1.2,
+          "step": 0.05,
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 64,
+        "key_files": [
+          "src/edu/colorado/phet/mazegame/ArrowA.java",
+          "src/edu/colorado/phet/mazegame/BarrierList.java",
+          "src/edu/colorado/phet/mazegame/ClockPanel.java",
+          "src/edu/colorado/phet/mazegame/ControlBoxPanel.java",
+          "src/edu/colorado/phet/mazegame/MazeGameApplication.java",
+          "src/edu/colorado/phet/mazegame/MazeGameResources.java",
+          "src/edu/colorado/phet/mazegame/MazeGameSimulationPanel.java",
+          "src/edu/colorado/phet/mazegame/Particle.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 5,
+        "browser_painted": 52
+      }
+    },
+    {
+      "id": "fourier",
+      "title": "傅里叶合成波",
+      "english_title": "Fourier: Making Waves",
+      "category": "波与声",
+      "topics": [
+        "傅里叶级数",
+        "谐波",
+        "叠加原理",
+        "频谱"
+      ],
+      "task": "逐次加入谐波并调节幅度，观察合成波形怎样逼近方波；说明为什么高频分量决定波形的棱角。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/fourier"
+      },
+      "url": "/physics-lab/fourier/index.html",
+      "entry": "public/physics-lab/fourier/index.html",
+      "params": [
+        {
+          "key": "a1",
+          "label": "1 次谐波幅度",
+          "kind": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "unit": ""
+        },
+        {
+          "key": "a2",
+          "label": "3 次谐波幅度",
+          "kind": "range",
+          "min": 0,
+          "max": 0.6,
+          "step": 0.01,
+          "unit": ""
+        },
+        {
+          "key": "a3",
+          "label": "5 次谐波幅度",
+          "kind": "range",
+          "min": 0,
+          "max": 0.4,
+          "step": 0.01,
+          "unit": ""
+        },
+        {
+          "key": "a4",
+          "label": "7 次谐波幅度",
+          "kind": "range",
+          "min": 0,
+          "max": 0.3,
+          "step": 0.01,
+          "unit": ""
+        },
+        {
+          "key": "phase",
+          "label": "相位差 φ",
+          "kind": "range",
+          "min": 0,
+          "max": 180,
+          "step": 5,
+          "unit": "°"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 140,
+        "key_files": [
+          "src/edu/colorado/phet/fourier/FourierApplication.java",
+          "src/edu/colorado/phet/fourier/FourierConstants.java",
+          "src/edu/colorado/phet/fourier/FourierResources.java",
+          "src/edu/colorado/phet/fourier/MathStrings.java",
+          "src/edu/colorado/phet/fourier/charts/AbstractPointPlot.java",
+          "src/edu/colorado/phet/fourier/charts/AbstractWavePacketWidthPlot.java",
+          "src/edu/colorado/phet/fourier/charts/ClosedPathPlot.java",
+          "src/edu/colorado/phet/fourier/charts/FlattenedChart.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "sound",
+      "title": "声音实验",
+      "english_title": "Sound",
+      "category": "波与声",
+      "topics": [
+        "声波",
+        "频率",
+        "拍频",
+        "波长",
+        "振幅"
+      ],
+      "task": "让两个音叉同时发声，听（看）拍的现象；改变频率差，说明拍频与频率差的关系。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/sound"
+      },
+      "url": "/physics-lab/sound/index.html",
+      "entry": "public/physics-lab/sound/index.html",
+      "params": [
+        {
+          "key": "f1",
+          "label": "音叉 1 频率",
+          "kind": "range",
+          "min": 200,
+          "max": 800,
+          "step": 1,
+          "unit": " Hz"
+        },
+        {
+          "key": "f2",
+          "label": "音叉 2 频率",
+          "kind": "range",
+          "min": 200,
+          "max": 800,
+          "step": 1,
+          "unit": " Hz"
+        },
+        {
+          "key": "amp",
+          "label": "振幅",
+          "kind": "range",
+          "min": 0.1,
+          "max": 1,
+          "step": 0.05,
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 179,
+        "key_files": [
+          "src/javasound/MyOscillatorPlayer.java",
+          "src/javasound/Oscillator.java",
+          "src/javasound/OscillatorPlayer.java",
+          "src/javasound/SrrOscillatorPlayer.java",
+          "src/jass/contact/ARContactForce.java",
+          "src/jass/contact/BangForce.java",
+          "src/jass/contact/ContactForce.java",
+          "src/jass/contact/ContactForce2.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "拍频 |f₁-f₂|",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "wave-interference",
+      "title": "波的干涉",
+      "english_title": "Wave Interference",
+      "category": "波与声",
+      "topics": [
+        "干涉",
+        "相位差",
+        "波程差",
+        "相长与相消"
+      ],
+      "task": "拖动探测点，找出振幅最大与最小的位置；用波程差解释这些位置差多少个波长。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/wave-interference"
+      },
+      "url": "/physics-lab/wave-interference/index.html",
+      "entry": "public/physics-lab/wave-interference/index.html",
+      "params": [
+        {
+          "key": "lambda",
+          "label": "波长 λ",
+          "kind": "range",
+          "min": 20,
+          "max": 120,
+          "step": 2,
+          "unit": " px"
+        },
+        {
+          "key": "sep",
+          "label": "双源间距 d",
+          "kind": "range",
+          "min": 40,
+          "max": 300,
+          "step": 5,
+          "unit": " px"
+        },
+        {
+          "key": "showLines",
+          "label": "显示干涉线",
+          "kind": "toggle",
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 302,
+        "key_files": [
+          "src/edu/colorado/phet/waveinterference/AbstractVectorViewGraphic.java",
+          "src/edu/colorado/phet/waveinterference/AddWallPotentialButton.java",
+          "src/edu/colorado/phet/waveinterference/BarrierSideView.java",
+          "src/edu/colorado/phet/waveinterference/BFieldGraphic.java",
+          "src/edu/colorado/phet/waveinterference/ClearWaveControl.java",
+          "src/edu/colorado/phet/waveinterference/ColorizeCheckBoxMenuItem.java",
+          "src/edu/colorado/phet/waveinterference/DarkWave.java",
+          "src/edu/colorado/phet/waveinterference/EBFieldGraphic.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 5,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "wave-on-a-string",
+      "title": "绳上的波",
+      "english_title": "Wave on a String",
+      "category": "波与声",
+      "topics": [
+        "波速",
+        "驻波",
+        "张力",
+        "线密度",
+        "谐频"
+      ],
+      "task": "改变张力与线密度，观察波速与波长；调节频率找到驻波，数一数有几个波腹。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/wave-on-a-string"
+      },
+      "url": "/physics-lab/wave-on-a-string/index.html",
+      "entry": "public/physics-lab/wave-on-a-string/index.html",
+      "params": [
+        {
+          "key": "tension",
+          "label": "张力 T",
+          "kind": "range",
+          "min": 1,
+          "max": 50,
+          "step": 0.5,
+          "unit": " N"
+        },
+        {
+          "key": "mu",
+          "label": "线密度 μ",
+          "kind": "range",
+          "min": 0.002,
+          "max": 0.05,
+          "step": 0.001,
+          "unit": " kg/m"
+        },
+        {
+          "key": "freq",
+          "label": "驱动频率 f",
+          "kind": "range",
+          "min": 1,
+          "max": 60,
+          "step": 0.5,
+          "unit": " Hz"
+        },
+        {
+          "key": "amp",
+          "label": "振幅",
+          "kind": "range",
+          "min": 2,
+          "max": 30,
+          "step": 1,
+          "unit": " px"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 57,
+        "key_files": [
+          "src/Internationalizer.as",
+          "data/wave-on-a-string/localization/wave-on-a-string-strings_ar_SA.xml",
+          "data/wave-on-a-string/localization/wave-on-a-string-strings_ar.xml",
+          "data/wave-on-a-string/localization/wave-on-a-string-strings_be.xml",
+          "data/wave-on-a-string/localization/wave-on-a-string-strings_bs.xml",
+          "data/wave-on-a-string/localization/wave-on-a-string-strings_cs.xml",
+          "data/wave-on-a-string/localization/wave-on-a-string-strings_da.xml",
+          "data/wave-on-a-string/localization/wave-on-a-string-strings_de.xml"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "弦波速 √(T/μ)",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 7,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "microwaves",
+      "title": "微波与物质",
+      "english_title": "Microwaves",
+      "category": "热学",
+      "topics": [
+        "微波加热",
+        "极性分子",
+        "比热容",
+        "能量吸收"
+      ],
+      "task": "改变微波功率与水量，测量水温上升；用 Q = mcΔT 反推吸收功率，说明为什么少量水升温更快。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/microwaves"
+      },
+      "url": "/physics-lab/microwaves/index.html",
+      "entry": "public/physics-lab/microwaves/index.html",
+      "params": [
+        {
+          "key": "power",
+          "label": "微波功率",
+          "kind": "range",
+          "min": 200,
+          "max": 1200,
+          "step": 50,
+          "unit": " W"
+        },
+        {
+          "key": "mass",
+          "label": "水的质量",
+          "kind": "range",
+          "min": 0.1,
+          "max": 1.5,
+          "step": 0.05,
+          "unit": " kg"
+        },
+        {
+          "key": "absorb",
+          "label": "吸收率",
+          "kind": "range",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.05,
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 119,
+        "key_files": [
+          "src/edu/colorado/phet/microwaves/CoffeeModule.java",
+          "src/edu/colorado/phet/microwaves/ManyMoleculesModule.java",
+          "src/edu/colorado/phet/microwaves/MicrowaveModule.java",
+          "src/edu/colorado/phet/microwaves/MicrowavesApplication.java",
+          "src/edu/colorado/phet/microwaves/MicrowavesConfig.java",
+          "src/edu/colorado/phet/microwaves/MicrowavesResources.java",
+          "src/edu/colorado/phet/microwaves/OneMoleculeModule.java",
+          "src/edu/colorado/phet/microwaves/SingleLineOfMoleculesModule2.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "friction",
+      "title": "摩擦生热",
+      "english_title": "Friction",
+      "category": "热学",
+      "topics": [
+        "摩擦",
+        "生热",
+        "能量转化",
+        "温升"
+      ],
+      "task": "让物块以不同初速度滑行，比较摩擦生热与温升；说明机械能怎样转化为内能。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/friction"
+      },
+      "url": "/physics-lab/friction/index.html",
+      "entry": "public/physics-lab/friction/index.html",
+      "params": [
+        {
+          "key": "mu",
+          "label": "摩擦因数 μ",
+          "kind": "range",
+          "min": 0.05,
+          "max": 0.8,
+          "step": 0.05,
+          "unit": ""
+        },
+        {
+          "key": "mass",
+          "label": "质量 m",
+          "kind": "range",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "unit": " kg"
+        },
+        {
+          "key": "v0",
+          "label": "初速度 v₀",
+          "kind": "range",
+          "min": 1,
+          "max": 12,
+          "step": 0.5,
+          "unit": " m/s"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 57,
+        "key_files": [
+          "src/Internationalizer.as",
+          "data/friction/localization/friction-strings_ar_SA.xml",
+          "data/friction/localization/friction-strings_ar.xml",
+          "data/friction/localization/friction-strings_be.xml",
+          "data/friction/localization/friction-strings_bs.xml",
+          "data/friction/localization/friction-strings_cs.xml",
+          "data/friction/localization/friction-strings_da.xml",
+          "data/friction/localization/friction-strings_de.xml"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 7,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "greenhouse",
+      "title": "温室效应",
+      "english_title": "The Greenhouse Effect",
+      "category": "热学",
+      "topics": [
+        "辐射平衡",
+        "温室气体",
+        "反照率",
+        "平衡温度"
+      ],
+      "task": "改变温室气体浓度与反照率，观察地表平衡温度；用辐射收支解释温度为什么升高。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/greenhouse"
+      },
+      "url": "/physics-lab/greenhouse/index.html",
+      "entry": "public/physics-lab/greenhouse/index.html",
+      "params": [
+        {
+          "key": "solar",
+          "label": "太阳辐射强度",
+          "kind": "range",
+          "min": 800,
+          "max": 1600,
+          "step": 20,
+          "unit": " W/m²"
+        },
+        {
+          "key": "albedo",
+          "label": "反照率 α",
+          "kind": "range",
+          "min": 0.05,
+          "max": 0.6,
+          "step": 0.01,
+          "unit": ""
+        },
+        {
+          "key": "ghg",
+          "label": "温室气体浓度",
+          "kind": "range",
+          "min": 0,
+          "max": 1,
+          "step": 0.02,
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": true,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 145,
+        "key_files": [
+          "src/edu/colorado/phet/greenhouse/BaseGreenhouseModule.java",
+          "src/edu/colorado/phet/greenhouse/ClockDelaySlider.java",
+          "src/edu/colorado/phet/greenhouse/GlassPaneControlPanel.java",
+          "src/edu/colorado/phet/greenhouse/GlassPaneModule.java",
+          "src/edu/colorado/phet/greenhouse/GreenhouseApplication.java",
+          "src/edu/colorado/phet/greenhouse/GreenhouseConfig.java",
+          "src/edu/colorado/phet/greenhouse/GreenhouseControlPanel.java",
+          "src/edu/colorado/phet/greenhouse/GreenhouseDefaults.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "states-of-matter",
+      "title": "物质状态",
+      "english_title": "States of Matter",
+      "category": "热学",
+      "topics": [
+        "物态变化",
+        "相图",
+        "分子运动",
+        "熔点与沸点"
+      ],
+      "task": "改变温度与压强，找出物质的固、液、气三态；比较不同状态下分子排列与运动。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/states-of-matter"
+      },
+      "url": "/physics-lab/states-of-matter/index.html",
+      "entry": "public/physics-lab/states-of-matter/index.html",
+      "params": [
+        {
+          "key": "temp",
+          "label": "温度 T",
+          "kind": "range",
+          "min": 150,
+          "max": 500,
+          "step": 5,
+          "unit": " K"
+        },
+        {
+          "key": "press",
+          "label": "压强 p",
+          "kind": "range",
+          "min": 0.2,
+          "max": 5,
+          "step": 0.1,
+          "unit": " atm"
+        },
+        {
+          "key": "sub",
+          "label": "物质",
+          "kind": "select",
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 177,
+        "key_files": [
+          "src/edu/colorado/phet/statesofmatter/AtomicInteractionsApplication.java",
+          "src/edu/colorado/phet/statesofmatter/StatesOfMatterApplication.java",
+          "src/edu/colorado/phet/statesofmatter/StatesOfMatterBasicsApplication.java",
+          "src/edu/colorado/phet/statesofmatter/StatesOfMatterConstants.java",
+          "src/edu/colorado/phet/statesofmatter/StatesOfMatterGlobalState.java",
+          "src/edu/colorado/phet/statesofmatter/StatesOfMatterResources.java",
+          "src/edu/colorado/phet/statesofmatter/StatesOfMatterSimSharing.java",
+          "src/edu/colorado/phet/statesofmatter/StatesOfMatterStrings.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "均方根速率 √(3RT/M)",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "ideal-gas",
+      "title": "理想气体",
+      "english_title": "Gas Properties",
+      "category": "热学",
+      "topics": [
+        "理想气体状态方程",
+        "压强",
+        "温度",
+        "分子动理论"
+      ],
+      "task": "改变粒子数、温度与体积，记录压强变化；验证 pV = NkT。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/ideal-gas"
+      },
+      "url": "/physics-lab/ideal-gas/index.html",
+      "entry": "public/physics-lab/ideal-gas/index.html",
+      "params": [
+        {
+          "key": "n",
+          "label": "粒子数 N",
+          "kind": "range",
+          "min": 50,
+          "max": 600,
+          "step": 10,
+          "unit": ""
+        },
+        {
+          "key": "temp",
+          "label": "温度 T",
+          "kind": "range",
+          "min": 100,
+          "max": 800,
+          "step": 10,
+          "unit": " K"
+        },
+        {
+          "key": "vol",
+          "label": "体积 V",
+          "kind": "range",
+          "min": 1,
+          "max": 4,
+          "step": 0.1,
+          "unit": " L"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 429,
+        "key_files": [
+          "src/edu/colorado/phet/idealgas/BalloonsAndBuoyancyApplication.java",
+          "src/edu/colorado/phet/idealgas/GasPropertiesApplication.java",
+          "src/edu/colorado/phet/idealgas/IdealGasConfig.java",
+          "src/edu/colorado/phet/idealgas/IdealGasLookAndFeel.java",
+          "src/edu/colorado/phet/idealgas/IdealGasResources.java",
+          "src/edu/colorado/phet/idealgas/ReversibleReactionsApplication.java",
+          "src/edu/colorado/phet/idealgas/collision/CollidableBody.java",
+          "src/edu/colorado/phet/idealgas/collision/Collision.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "pV=NkT（比例=1）",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 8,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "energy-forms-and-changes",
+      "title": "能量的形式与转化",
+      "english_title": "Energy Forms and Changes",
+      "category": "热学",
+      "topics": [
+        "能量转化",
+        "效率",
+        "热传递",
+        "能量守恒"
+      ],
+      "task": "用不同装置把电能转化为光、热与动能，比较输出与损失；说明总能量为什么保持不变。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/energy-forms-and-changes"
+      },
+      "url": "/physics-lab/energy-forms-and-changes/index.html",
+      "entry": "public/physics-lab/energy-forms-and-changes/index.html",
+      "params": [
+        {
+          "key": "input",
+          "label": "输入电功率",
+          "kind": "range",
+          "min": 10,
+          "max": 200,
+          "step": 5,
+          "unit": " W"
+        },
+        {
+          "key": "eff",
+          "label": "转化效率",
+          "kind": "range",
+          "min": 0.1,
+          "max": 0.95,
+          "step": 0.05,
+          "unit": ""
+        },
+        {
+          "key": "dev",
+          "label": "装置",
+          "kind": "select",
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 266,
+        "key_files": [
+          "src/edu/colorado/phet/energyformsandchanges/EnergyFormsAndChangesApplication.java",
+          "src/edu/colorado/phet/energyformsandchanges/EnergyFormsAndChangesResources.java",
+          "src/edu/colorado/phet/energyformsandchanges/EnergyFormsAndChangesSimSharing.java",
+          "src/edu/colorado/phet/energyformsandchanges/common/EFACConstants.java",
+          "src/edu/colorado/phet/energyformsandchanges/energysystems/EnergySystemsModule.java",
+          "src/edu/colorado/phet/energyformsandchanges/intro/EFACIntroModule.java",
+          "src/edu/colorado/phet/energyformsandchanges/test/TestEnergyChunkDistribution.java",
+          "src/edu/colorado/phet/energyformsandchanges/common/model/Beaker.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 8,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "travoltage",
+      "title": "人体静电",
+      "english_title": "John Travoltage",
+      "category": "电与磁",
+      "topics": [
+        "静电",
+        "电荷转移",
+        "放电",
+        "电势差"
+      ],
+      "task": "拖动脚在地毯上摩擦，积累电荷后用手指靠近门把手，观察放电；解释电荷从哪里来、到哪里去。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/travoltage"
+      },
+      "url": "/physics-lab/travoltage/index.html",
+      "entry": "public/physics-lab/travoltage/index.html",
+      "params": [
+        {
+          "key": "rub",
+          "label": "摩擦次数",
+          "kind": "range",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "unit": ""
+        },
+        {
+          "key": "humidity",
+          "label": "空气湿度",
+          "kind": "range",
+          "min": 0.1,
+          "max": 0.9,
+          "step": 0.05,
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 151,
+        "key_files": [
+          "src/edu/colorado/phet/travoltage/ArmNode.java",
+          "src/edu/colorado/phet/travoltage/DefaultLocationMap.java",
+          "src/edu/colorado/phet/travoltage/DoorknobNode.java",
+          "src/edu/colorado/phet/travoltage/ElectronSetNode.java",
+          "src/edu/colorado/phet/travoltage/HighlightNode.java",
+          "src/edu/colorado/phet/travoltage/JadeElectron.java",
+          "src/edu/colorado/phet/travoltage/JadeElectronNode.java",
+          "src/edu/colorado/phet/travoltage/JadeElectronSet.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "静电势 V=Q/C 有限",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "semiconductor",
+      "title": "半导体",
+      "english_title": "Semiconductors",
+      "category": "电与磁",
+      "topics": [
+        "能带",
+        "掺杂",
+        "PN 结",
+        "二极管伏安特性"
+      ],
+      "task": "改变掺杂浓度与温度，观察载流子与电流变化；说明 PN 结为什么只让电流单向通过。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/semiconductor"
+      },
+      "url": "/physics-lab/semiconductor/index.html",
+      "entry": "public/physics-lab/semiconductor/index.html",
+      "params": [
+        {
+          "key": "dope",
+          "label": "掺杂浓度",
+          "kind": "range",
+          "min": 1000000000000000,
+          "max": 1000000000000000000,
+          "step": 1000000000000000,
+          "unit": " cm⁻³"
+        },
+        {
+          "key": "temp",
+          "label": "温度",
+          "kind": "range",
+          "min": 200,
+          "max": 500,
+          "step": 5,
+          "unit": " K"
+        },
+        {
+          "key": "bias",
+          "label": "外加电压",
+          "kind": "range",
+          "min": -1,
+          "max": 0.8,
+          "step": 0.02,
+          "unit": " V"
+        },
+        {
+          "key": "type",
+          "label": "掺杂类型",
+          "kind": "select",
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 203,
+        "key_files": [
+          "src/edu/colorado/phet/semiconductor/SemiconductorApplication.java",
+          "src/edu/colorado/phet/semiconductor/SemiconductorResources.java",
+          "src/edu/colorado/phet/semiconductor/common/BorderGraphic.java",
+          "src/edu/colorado/phet/semiconductor/common/ClipGraphic.java",
+          "src/edu/colorado/phet/semiconductor/common/EnergySpaceRegion.java",
+          "src/edu/colorado/phet/semiconductor/common/ModelLocation.java",
+          "src/edu/colorado/phet/semiconductor/common/Particle.java",
+          "src/edu/colorado/phet/semiconductor/common/ParticleGraphic.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "conductivity",
+      "title": "导电性",
+      "english_title": "Conductivity",
+      "category": "电与磁",
+      "topics": [
+        "电导率",
+        "电阻率",
+        "温度系数",
+        "导体与绝缘体"
+      ],
+      "task": "比较不同材料的电阻率，改变温度观察电阻变化；说明金属与半导体温度系数的差别。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/conductivity"
+      },
+      "url": "/physics-lab/conductivity/index.html",
+      "entry": "public/physics-lab/conductivity/index.html",
+      "params": [
+        {
+          "key": "mat",
+          "label": "材料",
+          "kind": "select",
+          "unit": ""
+        },
+        {
+          "key": "temp",
+          "label": "温度",
+          "kind": "range",
+          "min": 200,
+          "max": 600,
+          "step": 5,
+          "unit": " K"
+        },
+        {
+          "key": "len",
+          "label": "长度",
+          "kind": "range",
+          "min": 0.1,
+          "max": 2,
+          "step": 0.05,
+          "unit": " m"
+        },
+        {
+          "key": "area",
+          "label": "横截面积",
+          "kind": "range",
+          "min": 0.1,
+          "max": 5,
+          "step": 0.1,
+          "unit": " mm²"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": true,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 118,
+        "key_files": [
+          "src/edu/colorado/phet/conductivity/ConductivityApplication.java",
+          "src/edu/colorado/phet/conductivity/ConductivityResources.java",
+          "src/edu/colorado/phet/conductivity/Flashlight.java",
+          "src/edu/colorado/phet/conductivity/FlashlightGraphic.java",
+          "src/edu/colorado/phet/conductivity/Photon.java",
+          "src/edu/colorado/phet/conductivity/PhotonArrowGraphic.java",
+          "src/edu/colorado/phet/conductivity/common/ArrowShape.java",
+          "src/edu/colorado/phet/conductivity/common/ClipGraphic.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 5,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "resistance-in-a-wire",
+      "title": "导线电阻",
+      "english_title": "Resistance in a Wire",
+      "category": "电与磁",
+      "topics": [
+        "电阻定律",
+        "电阻率",
+        "长度与截面积"
+      ],
+      "task": "改变导线长度、粗细与材料，记录电阻；验证 R = ρL/A。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/resistance-in-a-wire"
+      },
+      "url": "/physics-lab/resistance-in-a-wire/index.html",
+      "entry": "public/physics-lab/resistance-in-a-wire/index.html",
+      "params": [
+        {
+          "key": "rho",
+          "label": "电阻率 ρ",
+          "kind": "range",
+          "min": 1e-8,
+          "max": 0.000001,
+          "step": 1e-8,
+          "unit": " Ω·m"
+        },
+        {
+          "key": "len",
+          "label": "长度 L",
+          "kind": "range",
+          "min": 0.1,
+          "max": 2,
+          "step": 0.05,
+          "unit": " m"
+        },
+        {
+          "key": "diam",
+          "label": "直径 d",
+          "kind": "range",
+          "min": 0.1,
+          "max": 2,
+          "step": 0.05,
+          "unit": " mm"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 56,
+        "key_files": [
+          "src/Internationalizer.as",
+          "data/resistance-in-a-wire/localization/resistance-in-a-wire-strings_am.xml",
+          "data/resistance-in-a-wire/localization/resistance-in-a-wire-strings_ar_SA.xml",
+          "data/resistance-in-a-wire/localization/resistance-in-a-wire-strings_ar.xml",
+          "data/resistance-in-a-wire/localization/resistance-in-a-wire-strings_az.xml",
+          "data/resistance-in-a-wire/localization/resistance-in-a-wire-strings_be.xml",
+          "data/resistance-in-a-wire/localization/resistance-in-a-wire-strings_bg.xml",
+          "data/resistance-in-a-wire/localization/resistance-in-a-wire-strings_bs.xml"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "radio-waves",
+      "title": "无线电波",
+      "english_title": "Radio Waves & Electromagnetic Fields",
+      "category": "电与磁",
+      "topics": [
+        "电磁波",
+        "LC 谐振",
+        "天线",
+        "波长与频率"
+      ],
+      "task": "调节电容与电感，让接收器与发射频率谐振；比较谐振频率与 1/(2π√LC)。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/radio-waves"
+      },
+      "url": "/physics-lab/radio-waves/index.html",
+      "entry": "public/physics-lab/radio-waves/index.html",
+      "params": [
+        {
+          "key": "L",
+          "label": "电感 L",
+          "kind": "range",
+          "min": 1,
+          "max": 20,
+          "step": 0.5,
+          "unit": " μH"
+        },
+        {
+          "key": "C",
+          "label": "电容 C",
+          "kind": "range",
+          "min": 10,
+          "max": 200,
+          "step": 5,
+          "unit": " pF"
+        },
+        {
+          "key": "ftx",
+          "label": "电台频率",
+          "kind": "range",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.1,
+          "unit": " MHz"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 138,
+        "key_files": [
+          "src/edu/colorado/phet/radiowaves/EmfConfig.java",
+          "src/edu/colorado/phet/radiowaves/EmfModule.java",
+          "src/edu/colorado/phet/radiowaves/RadioWavesApplication.java",
+          "src/edu/colorado/phet/radiowaves/RadioWavesConstants.java",
+          "src/edu/colorado/phet/radiowaves/RadioWavesResources.java",
+          "src/edu/colorado/phet/radiowaves/command/AddEmfModelElementCmd.java",
+          "src/edu/colorado/phet/radiowaves/command/AddTransmittingElectronCmd.java",
+          "src/edu/colorado/phet/radiowaves/command/DynamicFieldIsEnabledCmd.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "LC 谐振 f=1/(2π√LC)",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "ohms-law",
+      "title": "欧姆定律",
+      "english_title": "Ohm's Law",
+      "category": "电与磁",
+      "topics": [
+        "欧姆定律",
+        "电压",
+        "电流",
+        "电阻",
+        "串联与并联"
+      ],
+      "task": "改变电压与电阻，记录电流；把两个电阻改成串联或并联，比较等效电阻与电流分配。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/ohms-law"
+      },
+      "url": "/physics-lab/ohms-law/index.html",
+      "entry": "public/physics-lab/ohms-law/index.html",
+      "params": [
+        {
+          "key": "V",
+          "label": "电压 V",
+          "kind": "range",
+          "min": 0,
+          "max": 30,
+          "step": 0.5,
+          "unit": " V"
+        },
+        {
+          "key": "R1",
+          "label": "电阻 R₁",
+          "kind": "range",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": " Ω"
+        },
+        {
+          "key": "R2",
+          "label": "电阻 R₂",
+          "kind": "range",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": " Ω"
+        },
+        {
+          "key": "mode",
+          "label": "连接方式",
+          "kind": "select",
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": true,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 61,
+        "key_files": [
+          "src/Internationalizer.as",
+          "data/ohms-law/localization/ohms-law-strings_ar_SA.xml",
+          "data/ohms-law/localization/ohms-law-strings_ar.xml",
+          "data/ohms-law/localization/ohms-law-strings_be.xml",
+          "data/ohms-law/localization/ohms-law-strings_bg.xml",
+          "data/ohms-law/localization/ohms-law-strings_bs.xml",
+          "data/ohms-law/localization/ohms-law-strings_cs.xml",
+          "data/ohms-law/localization/ohms-law-strings_da.xml"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "欧姆定律 I=V/R",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 7,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "balloons",
+      "title": "气球与静电",
+      "english_title": "Balloons and Static Electricity",
+      "category": "电与磁",
+      "topics": [
+        "静电",
+        "库仑力",
+        "电荷转移",
+        "感应起电"
+      ],
+      "task": "让气球摩擦毛衣带上电荷，观察它与墙壁、另一个气球的吸引或排斥；解释正负电荷的分布。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/balloons"
+      },
+      "url": "/physics-lab/balloons/index.html",
+      "entry": "public/physics-lab/balloons/index.html",
+      "params": [
+        {
+          "key": "q",
+          "label": "气球电荷",
+          "kind": "range",
+          "min": -50,
+          "max": 50,
+          "step": 5,
+          "unit": " nC"
+        },
+        {
+          "key": "d",
+          "label": "两球间距",
+          "kind": "range",
+          "min": 0.1,
+          "max": 0.6,
+          "step": 0.02,
+          "unit": " m"
+        },
+        {
+          "key": "q2",
+          "label": "第二个气球电荷",
+          "kind": "range",
+          "min": -50,
+          "max": 50,
+          "step": 5,
+          "unit": " nC"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 113,
+        "key_files": [
+          "src/edu/colorado/phet/balloons/BalloonDragger.java",
+          "src/edu/colorado/phet/balloons/BalloonDragListener.java",
+          "src/edu/colorado/phet/balloons/BalloonForces.java",
+          "src/edu/colorado/phet/balloons/BalloonHelpPainter.java",
+          "src/edu/colorado/phet/balloons/BalloonImage.java",
+          "src/edu/colorado/phet/balloons/BalloonPainter.java",
+          "src/edu/colorado/phet/balloons/BalloonsApplication.java",
+          "src/edu/colorado/phet/balloons/BalloonsResources.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "faradays-law",
+      "title": "法拉第定律",
+      "english_title": "Faraday's Law",
+      "category": "电与磁",
+      "topics": [
+        "电磁感应",
+        "磁通量",
+        "感应电动势",
+        "楞次定律"
+      ],
+      "task": "移动磁铁穿过线圈，观察感应电流方向；比较磁铁运动快慢与感应电动势大小。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/faradays-law"
+      },
+      "url": "/physics-lab/faradays-law/index.html",
+      "entry": "public/physics-lab/faradays-law/index.html",
+      "params": [
+        {
+          "key": "turns",
+          "label": "线圈匝数 N",
+          "kind": "range",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "unit": ""
+        },
+        {
+          "key": "speed",
+          "label": "磁铁速度",
+          "kind": "range",
+          "min": 0.1,
+          "max": 3,
+          "step": 0.1,
+          "unit": " m/s"
+        },
+        {
+          "key": "B",
+          "label": "磁铁强度",
+          "kind": "range",
+          "min": 0.1,
+          "max": 1,
+          "step": 0.05,
+          "unit": " T"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 57,
+        "key_files": [
+          "src/Internationalizer.as",
+          "data/faradays-law/localization/faradays-law-strings_ar_SA.xml",
+          "data/faradays-law/localization/faradays-law-strings_ar.xml",
+          "data/faradays-law/localization/faradays-law-strings_be.xml",
+          "data/faradays-law/localization/faradays-law-strings_bg.xml",
+          "data/faradays-law/localization/faradays-law-strings_bs.xml",
+          "data/faradays-law/localization/faradays-law-strings_ca.xml",
+          "data/faradays-law/localization/faradays-law-strings_cs.xml"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "faraday",
+      "title": "法拉第电磁实验室",
+      "english_title": "Faraday's Electromagnetic Lab",
+      "category": "电与磁",
+      "topics": [
+        "电磁感应",
+        "发电机",
+        "交流电",
+        "磁通变化"
+      ],
+      "task": "转动线圈或移动磁铁，观察检流计指针摆动；说明为什么线圈每转半圈电流方向改变一次。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/faraday"
+      },
+      "url": "/physics-lab/faraday/index.html",
+      "entry": "public/physics-lab/faraday/index.html",
+      "params": [
+        {
+          "key": "rpm",
+          "label": "线圈转速",
+          "kind": "range",
+          "min": 0,
+          "max": 300,
+          "step": 10,
+          "unit": " rpm"
+        },
+        {
+          "key": "turns",
+          "label": "匝数 N",
+          "kind": "range",
+          "min": 5,
+          "max": 100,
+          "step": 5,
+          "unit": ""
+        },
+        {
+          "key": "B",
+          "label": "磁场 B",
+          "kind": "range",
+          "min": 0.1,
+          "max": 1.5,
+          "step": 0.1,
+          "unit": " T"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 219,
+        "key_files": [
+          "src/edu/colorado/phet/faraday/FaradayApplication.java",
+          "src/edu/colorado/phet/faraday/FaradayConstants.java",
+          "src/edu/colorado/phet/faraday/FaradayResources.java",
+          "src/edu/colorado/phet/faraday/FaradaySimSharing.java",
+          "src/edu/colorado/phet/faraday/FaradayStrings.java",
+          "src/edu/colorado/phet/faraday/GeneratorApplication.java",
+          "src/edu/colorado/phet/faraday/MagnetAndCompassApplication.java",
+          "src/edu/colorado/phet/faraday/MagnetsAndElectromagnetsApplication.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 5,
+        "browser_painted": 423
+      }
+    },
+    {
+      "id": "efield",
+      "title": "电场中的电荷",
+      "english_title": "Electric Field of Dreams",
+      "category": "电与磁",
+      "topics": [
+        "电场",
+        "电场强度",
+        "电势",
+        "叠加原理"
+      ],
+      "task": "移动电荷并改变电性，观察电场矢量与等势线；说明电场方向与正电荷受力方向的关系。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/efield"
+      },
+      "url": "/physics-lab/efield/index.html",
+      "entry": "public/physics-lab/efield/index.html",
+      "params": [
+        {
+          "key": "q1",
+          "label": "电荷 1",
+          "kind": "range",
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "unit": " nC"
+        },
+        {
+          "key": "q2",
+          "label": "电荷 2",
+          "kind": "range",
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "unit": " nC"
+        },
+        {
+          "key": "sep",
+          "label": "间距",
+          "kind": "range",
+          "min": 0.05,
+          "max": 0.3,
+          "step": 0.01,
+          "unit": " m"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 120,
+        "key_files": [
+          "src/edu/colorado/phet/efield/EFieldApplication.java",
+          "src/edu/colorado/phet/efield/EFieldResources.java",
+          "src/edu/colorado/phet/efield/EFieldSimulationPanel.java",
+          "src/edu/colorado/phet/efield/core/ParticleContainer.java",
+          "src/edu/colorado/phet/efield/core/ParticleFactory.java",
+          "src/edu/colorado/phet/efield/core/ParticleList.java",
+          "src/edu/colorado/phet/efield/core/RandomSystemFactory.java",
+          "src/edu/colorado/phet/efield/core/SystemFactory.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "electric-hockey",
+      "title": "电场曲棍球",
+      "english_title": "Electric Field Hockey",
+      "category": "电与磁",
+      "topics": [
+        "库仑力",
+        "电场力",
+        "运动轨迹",
+        "势能"
+      ],
+      "task": "放置正负电荷，把冰球推入球门；解释为什么同号电荷排斥、异号电荷吸引会改变轨迹。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/electric-hockey"
+      },
+      "url": "/physics-lab/electric-hockey/index.html",
+      "entry": "public/physics-lab/electric-hockey/index.html",
+      "params": [
+        {
+          "key": "q",
+          "label": "冰球电荷",
+          "kind": "range",
+          "min": -5,
+          "max": 5,
+          "step": 1,
+          "unit": " nC"
+        },
+        {
+          "key": "q1",
+          "label": "固定电荷 1",
+          "kind": "range",
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "unit": " nC"
+        },
+        {
+          "key": "v0",
+          "label": "初速度",
+          "kind": "range",
+          "min": 0,
+          "max": 3,
+          "step": 0.1,
+          "unit": " m/s"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 79,
+        "key_files": [
+          "src/edu/colorado/phet/electrichockey/BarrierList.java",
+          "src/edu/colorado/phet/electrichockey/Charge.java",
+          "src/edu/colorado/phet/electrichockey/ControlPanel.java",
+          "src/edu/colorado/phet/electrichockey/ElectricHockeyApplication.java",
+          "src/edu/colorado/phet/electrichockey/ElectricHockeyArrow.java",
+          "src/edu/colorado/phet/electrichockey/ElectricHockeySimulationPanel.java",
+          "src/edu/colorado/phet/electrichockey/ElectricHockeyStrings.java",
+          "src/edu/colorado/phet/electrichockey/FieldGrid.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 5,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "capacitor-lab",
+      "title": "电容器实验室",
+      "english_title": "Capacitor Lab",
+      "category": "电与磁",
+      "topics": [
+        "电容",
+        "介电常数",
+        "储能",
+        "电场强度"
+      ],
+      "task": "改变极板面积、间距与介电材料，观察电容与储能变化；验证 C = ε₀ε_rA/d。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/capacitor-lab"
+      },
+      "url": "/physics-lab/capacitor-lab/index.html",
+      "entry": "public/physics-lab/capacitor-lab/index.html",
+      "params": [
+        {
+          "key": "area",
+          "label": "极板面积 A",
+          "kind": "range",
+          "min": 0.01,
+          "max": 0.5,
+          "step": 0.01,
+          "unit": " m²"
+        },
+        {
+          "key": "d",
+          "label": "极板间距 d",
+          "kind": "range",
+          "min": 0.001,
+          "max": 0.02,
+          "step": 0.001,
+          "unit": " m"
+        },
+        {
+          "key": "er",
+          "label": "相对介电常数 ε_r",
+          "kind": "range",
+          "min": 1,
+          "max": 6,
+          "step": 0.1,
+          "unit": ""
+        },
+        {
+          "key": "V",
+          "label": "电压 V",
+          "kind": "range",
+          "min": 0,
+          "max": 500,
+          "step": 10,
+          "unit": " V"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 194,
+        "key_files": [
+          "src/edu/colorado/phet/capacitorlab/CapacitorLabApplication.java",
+          "src/edu/colorado/phet/capacitorlab/CLConstants.java",
+          "src/edu/colorado/phet/capacitorlab/CLGlobalProperties.java",
+          "src/edu/colorado/phet/capacitorlab/CLImages.java",
+          "src/edu/colorado/phet/capacitorlab/CLPaints.java",
+          "src/edu/colorado/phet/capacitorlab/CLSimSharing.java",
+          "src/edu/colorado/phet/capacitorlab/CLStrings.java",
+          "src/edu/colorado/phet/capacitorlab/control/BatteryConnectionButtonNode.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "Q=CV",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "battery-resistor-circuit",
+      "title": "电池与电阻电路",
+      "english_title": "Battery-Resistor Circuit",
+      "category": "电与磁",
+      "topics": [
+        "欧姆定律",
+        "内阻",
+        "功率",
+        "焦耳热"
+      ],
+      "task": "改变电池电压与电阻，观察电流与电阻发热；说明为什么电阻会变热。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/battery-resistor-circuit"
+      },
+      "url": "/physics-lab/battery-resistor-circuit/index.html",
+      "entry": "public/physics-lab/battery-resistor-circuit/index.html",
+      "params": [
+        {
+          "key": "emf",
+          "label": "电池电动势",
+          "kind": "range",
+          "min": 1.5,
+          "max": 12,
+          "step": 0.5,
+          "unit": " V"
+        },
+        {
+          "key": "r",
+          "label": "内阻 r",
+          "kind": "range",
+          "min": 0.1,
+          "max": 5,
+          "step": 0.1,
+          "unit": " Ω"
+        },
+        {
+          "key": "R",
+          "label": "外电阻 R",
+          "kind": "range",
+          "min": 1,
+          "max": 50,
+          "step": 1,
+          "unit": " Ω"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 177,
+        "key_files": [
+          "src/edu/colorado/phet/batteryresistorcircuit/AngelPaint.java",
+          "src/edu/colorado/phet/batteryresistorcircuit/AverageCurrent.java",
+          "src/edu/colorado/phet/batteryresistorcircuit/BatteryResistorCircuitApplication.java",
+          "src/edu/colorado/phet/batteryresistorcircuit/BatteryResistorCircuitResources.java",
+          "src/edu/colorado/phet/batteryresistorcircuit/BatteryResistorCircuitSimulationPanel.java",
+          "src/edu/colorado/phet/batteryresistorcircuit/BatteryResistorCircuitStrings.java",
+          "src/edu/colorado/phet/batteryresistorcircuit/Electron.java",
+          "src/edu/colorado/phet/batteryresistorcircuit/Resistance.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "闭合电路 I=ε/(R+r)",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "battery-voltage",
+      "title": "电池电压",
+      "english_title": "Battery Voltage",
+      "category": "电与磁",
+      "topics": [
+        "电动势",
+        "端电压",
+        "内阻",
+        "伏安特性"
+      ],
+      "task": "改变负载电阻，测量端电压与电流，画出电池的伏安特性；说明端电压为什么随电流增大而下降。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/battery-voltage"
+      },
+      "url": "/physics-lab/battery-voltage/index.html",
+      "entry": "public/physics-lab/battery-voltage/index.html",
+      "params": [
+        {
+          "key": "emf",
+          "label": "电动势 ε",
+          "kind": "range",
+          "min": 1.5,
+          "max": 12,
+          "step": 0.5,
+          "unit": " V"
+        },
+        {
+          "key": "r",
+          "label": "内阻 r",
+          "kind": "range",
+          "min": 0.1,
+          "max": 5,
+          "step": 0.1,
+          "unit": " Ω"
+        },
+        {
+          "key": "Rl",
+          "label": "负载电阻",
+          "kind": "range",
+          "min": 0.5,
+          "max": 30,
+          "step": 0.5,
+          "unit": " Ω"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": true,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 156,
+        "key_files": [
+          "src/edu/colorado/phet/batteryvoltage/Action.java",
+          "src/edu/colorado/phet/batteryvoltage/Battery.java",
+          "src/edu/colorado/phet/batteryvoltage/BatteryImagePainter.java",
+          "src/edu/colorado/phet/batteryvoltage/BatteryVoltageApplication.java",
+          "src/edu/colorado/phet/batteryvoltage/BatteryVoltageResources.java",
+          "src/edu/colorado/phet/batteryvoltage/BatteryVoltageSimulationPanel.java",
+          "src/edu/colorado/phet/batteryvoltage/GaugeUpdate.java",
+          "src/edu/colorado/phet/batteryvoltage/GuiToPaint.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "charges-and-fields-scala",
+      "title": "电荷与电场",
+      "english_title": "Charges and Fields",
+      "category": "电与磁",
+      "topics": [
+        "电场",
+        "等势线",
+        "电场线",
+        "电势"
+      ],
+      "task": "放置若干正负电荷，观察电场线与等势线；用叠加原理解释测点的电场与电势。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/charges-and-fields-scala"
+      },
+      "url": "/physics-lab/charges-and-fields-scala/index.html",
+      "entry": "public/physics-lab/charges-and-fields-scala/index.html",
+      "params": [
+        {
+          "key": "q1",
+          "label": "电荷 A",
+          "kind": "range",
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "unit": " nC"
+        },
+        {
+          "key": "q2",
+          "label": "电荷 B",
+          "kind": "range",
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "unit": " nC"
+        },
+        {
+          "key": "q3",
+          "label": "电荷 C",
+          "kind": "range",
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "unit": " nC"
+        },
+        {
+          "key": "a",
+          "label": "电荷间距",
+          "kind": "range",
+          "min": 0.06,
+          "max": 0.3,
+          "step": 0.01,
+          "unit": " m"
+        },
+        {
+          "key": "showPotential",
+          "label": "显示等势线",
+          "kind": "toggle",
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 5,
+        "key_files": [
+          "scala-src/edu/colorado/phet/chargesandfields/ChargesAndFieldsApplication.scala"
+        ],
+        "has_zh_cn": false
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 5,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "charges-and-fields",
+      "title": "电荷与电场（Flash 版）",
+      "english_title": "Charges and Fields (Flash)",
+      "category": "电与磁",
+      "topics": [
+        "电场",
+        "等势线",
+        "电场线",
+        "电势"
+      ],
+      "task": "放置若干正负电荷，观察电场线与等势线；用叠加原理解释测点的电场与电势。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/charges-and-fields"
+      },
+      "url": "/physics-lab/charges-and-fields/index.html",
+      "entry": "public/physics-lab/charges-and-fields/index.html",
+      "params": [
+        {
+          "key": "q1",
+          "label": "电荷 A",
+          "kind": "range",
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "unit": " nC"
+        },
+        {
+          "key": "q2",
+          "label": "电荷 B",
+          "kind": "range",
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "unit": " nC"
+        },
+        {
+          "key": "q3",
+          "label": "电荷 C",
+          "kind": "range",
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "unit": " nC"
+        },
+        {
+          "key": "a",
+          "label": "电荷间距",
+          "kind": "range",
+          "min": 0.06,
+          "max": 0.3,
+          "step": 0.01,
+          "unit": " m"
+        },
+        {
+          "key": "showPotential",
+          "label": "显示等势线",
+          "kind": "toggle",
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 72,
+        "key_files": [
+          "src/Charge.as",
+          "src/ChargeGroup.as",
+          "src/ControlButton.as",
+          "src/GUI.as",
+          "src/Internationalizer.as",
+          "src/Observable.as",
+          "src/Observer.as",
+          "src/ObserverClip.as"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 5,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "signal-circuit",
+      "title": "电路中的信号",
+      "english_title": "Signal Circuit",
+      "category": "电与磁",
+      "topics": [
+        "RC 电路",
+        "时间常数",
+        "充电过程",
+        "电流与电压"
+      ],
+      "task": "闭合开关，观察灯泡亮度与电容电压如何随时间变化；比较时间常数 τ = RC 与实际曲线。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/signal-circuit"
+      },
+      "url": "/physics-lab/signal-circuit/index.html",
+      "entry": "public/physics-lab/signal-circuit/index.html",
+      "params": [
+        {
+          "key": "V",
+          "label": "电源电压",
+          "kind": "range",
+          "min": 1.5,
+          "max": 12,
+          "step": 0.5,
+          "unit": " V"
+        },
+        {
+          "key": "R",
+          "label": "电阻 R",
+          "kind": "range",
+          "min": 50,
+          "max": 500,
+          "step": 10,
+          "unit": " Ω"
+        },
+        {
+          "key": "C",
+          "label": "电容 C",
+          "kind": "range",
+          "min": 500,
+          "max": 5000,
+          "step": 100,
+          "unit": " μF"
+        },
+        {
+          "key": "switch",
+          "label": "开关",
+          "kind": "toggle",
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 119,
+        "key_files": [
+          "src/edu/colorado/phet/signalcircuit/AngleListener.java",
+          "src/edu/colorado/phet/signalcircuit/Arrow.java",
+          "src/edu/colorado/phet/signalcircuit/BatteryForce.java",
+          "src/edu/colorado/phet/signalcircuit/Chandelier.java",
+          "src/edu/colorado/phet/signalcircuit/ClosedPropagator.java",
+          "src/edu/colorado/phet/signalcircuit/ElectronPainter.java",
+          "src/edu/colorado/phet/signalcircuit/Friction.java",
+          "src/edu/colorado/phet/signalcircuit/InsidePropagator.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "circuit-construction-kit",
+      "title": "电路搭建实验室",
+      "english_title": "Circuit Construction Kit",
+      "category": "电与磁",
+      "topics": [
+        "串联",
+        "并联",
+        "基尔霍夫定律",
+        "等效电阻"
+      ],
+      "task": "把三个电阻接成不同组合，测量总电流与各支路电流；用基尔霍夫定律核对结果。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/circuit-construction-kit"
+      },
+      "url": "/physics-lab/circuit-construction-kit/index.html",
+      "entry": "public/physics-lab/circuit-construction-kit/index.html",
+      "params": [
+        {
+          "key": "V",
+          "label": "电源电压",
+          "kind": "range",
+          "min": 1,
+          "max": 24,
+          "step": 1,
+          "unit": " V"
+        },
+        {
+          "key": "R1",
+          "label": "R₁",
+          "kind": "range",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": " Ω"
+        },
+        {
+          "key": "R2",
+          "label": "R₂",
+          "kind": "range",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": " Ω"
+        },
+        {
+          "key": "R3",
+          "label": "R₃",
+          "kind": "range",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "unit": " Ω"
+        },
+        {
+          "key": "topo",
+          "label": "拓扑",
+          "kind": "select",
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 317,
+        "key_files": [
+          "src/edu/colorado/phet/circuitconstructionkit/CCKDeveloperDialog.java",
+          "src/edu/colorado/phet/circuitconstructionkit/CCKModule.java",
+          "src/edu/colorado/phet/circuitconstructionkit/CCKParameters.java",
+          "src/edu/colorado/phet/circuitconstructionkit/CCKResources.java",
+          "src/edu/colorado/phet/circuitconstructionkit/CCKSimSharing.java",
+          "src/edu/colorado/phet/circuitconstructionkit/CCKStrings.java",
+          "src/edu/colorado/phet/circuitconstructionkit/CCKViewState.java",
+          "src/edu/colorado/phet/circuitconstructionkit/CircuitConstructionKitACApplication.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 7,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "inside-magnets",
+      "title": "磁体内部",
+      "english_title": "Magnets and Electromagnets",
+      "category": "电与磁",
+      "topics": [
+        "磁场",
+        "磁极",
+        "磁感线",
+        "指南针"
+      ],
+      "task": "拖动探针，比较磁体内部与外部的磁场方向；说明为什么磁感线从 N 极出发回到 S 极。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/inside-magnets"
+      },
+      "url": "/physics-lab/inside-magnets/index.html",
+      "entry": "public/physics-lab/inside-magnets/index.html",
+      "params": [
+        {
+          "key": "B",
+          "label": "磁矩强度",
+          "kind": "range",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "unit": " T"
+        },
+        {
+          "key": "angle",
+          "label": "磁体朝向",
+          "kind": "range",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "unit": "°"
+        },
+        {
+          "key": "showCompass",
+          "label": "显示指南针",
+          "kind": "toggle",
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 30,
+        "key_files": [
+          "src/edu/colorado/phet/insidemagnets/Cell.java",
+          "src/edu/colorado/phet/insidemagnets/InsideMagnetsApplication.java",
+          "src/edu/colorado/phet/insidemagnets/InsideMagnetsCanvas.java",
+          "src/edu/colorado/phet/insidemagnets/InsideMagnetsControlPanel.java",
+          "src/edu/colorado/phet/insidemagnets/InsideMagnetsModel.java",
+          "src/edu/colorado/phet/insidemagnets/InsideMagnetsModule.java",
+          "src/edu/colorado/phet/insidemagnets/Lattice.java",
+          "src/edu/colorado/phet/insidemagnets/LatticeView.java"
+        ],
+        "has_zh_cn": false
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 5,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "radiating-charge",
+      "title": "辐射电荷",
+      "english_title": "Radiating Charge",
+      "category": "电与磁",
+      "topics": [
+        "拉莫尔公式",
+        "电磁辐射",
+        "偶极辐射",
+        "功率"
+      ],
+      "task": "让电荷上下振荡，观察辐射的电磁波与辐射功率；说明为什么加速度越大辐射越强。",
+      "source": {
+        "platform": "Flex",
+        "path": "simulations-flex/simulations/radiating-charge"
+      },
+      "url": "/physics-lab/radiating-charge/index.html",
+      "entry": "public/physics-lab/radiating-charge/index.html",
+      "params": [
+        {
+          "key": "q",
+          "label": "电荷量",
+          "kind": "range",
+          "min": 0.1,
+          "max": 2,
+          "step": 0.1,
+          "unit": " nC"
+        },
+        {
+          "key": "amp",
+          "label": "振幅",
+          "kind": "range",
+          "min": 0.01,
+          "max": 0.1,
+          "step": 0.005,
+          "unit": " m"
+        },
+        {
+          "key": "freq",
+          "label": "振荡频率",
+          "kind": "range",
+          "min": 0.1,
+          "max": 3,
+          "step": 0.1,
+          "unit": " MHz"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 47,
+        "key_files": [
+          "data/radiating-charge/localization/radiating-charge-strings_bs.xml",
+          "data/radiating-charge/localization/radiating-charge-strings_cs.xml",
+          "data/radiating-charge/localization/radiating-charge-strings_da.xml",
+          "data/radiating-charge/localization/radiating-charge-strings_de.xml",
+          "data/radiating-charge/localization/radiating-charge-strings_el.xml",
+          "data/radiating-charge/localization/radiating-charge-strings_en.xml",
+          "data/radiating-charge/localization/radiating-charge-strings_es_PE.xml",
+          "data/radiating-charge/localization/radiating-charge-strings_es.xml"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "optical-quantum-control",
+      "title": "光学量子控制",
+      "english_title": "Optical Quantum Control",
+      "category": "近代物理",
+      "topics": [
+        "二能级系统",
+        "拉比振荡",
+        "失谐",
+        "脉冲面积"
+      ],
+      "task": "调节激光脉冲强度与失谐，观察原子在基态与激发态之间的拉比振荡；找出把布居完全翻转的条件。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/optical-quantum-control"
+      },
+      "url": "/physics-lab/optical-quantum-control/index.html",
+      "entry": "public/physics-lab/optical-quantum-control/index.html",
+      "params": [
+        {
+          "key": "rabi",
+          "label": "拉比频率 Ω",
+          "kind": "range",
+          "min": 0.2,
+          "max": 6,
+          "step": 0.1,
+          "unit": " MHz"
+        },
+        {
+          "key": "detune",
+          "label": "失谐 Δ",
+          "kind": "range",
+          "min": -4,
+          "max": 4,
+          "step": 0.1,
+          "unit": " MHz"
+        },
+        {
+          "key": "tmax",
+          "label": "脉冲时长",
+          "kind": "range",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.1,
+          "unit": " μs"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 107,
+        "key_files": [
+          "src/edu/colorado/phet/opticalquantumcontrol/OpticalQuantumControlApplication.java",
+          "src/edu/colorado/phet/opticalquantumcontrol/OQCConstants.java",
+          "src/edu/colorado/phet/opticalquantumcontrol/OQCResources.java",
+          "src/edu/colorado/phet/opticalquantumcontrol/charts/FlattenedChart.java",
+          "src/edu/colorado/phet/opticalquantumcontrol/charts/FourierSumPlot.java",
+          "src/edu/colorado/phet/opticalquantumcontrol/charts/PulseChart.java",
+          "src/edu/colorado/phet/opticalquantumcontrol/debug/BoundsDebugger.java",
+          "src/edu/colorado/phet/opticalquantumcontrol/enums/AbstractEnum.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "拉比振荡 P_e∈[0,1]",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "photoelectric",
+      "title": "光电效应",
+      "english_title": "Photoelectric Effect",
+      "category": "近代物理",
+      "topics": [
+        "光子能量",
+        "逸出功",
+        "遏止电压",
+        "红限频率"
+      ],
+      "task": "改变入射光波长与材料，测量光电子最大动能；找出红限波长，说明为什么提高光强不能增加单个电子能量。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/photoelectric"
+      },
+      "url": "/physics-lab/photoelectric/index.html",
+      "entry": "public/physics-lab/photoelectric/index.html",
+      "params": [
+        {
+          "key": "lambda",
+          "label": "入射光波长",
+          "kind": "range",
+          "min": 200,
+          "max": 700,
+          "step": 5,
+          "unit": " nm"
+        },
+        {
+          "key": "work",
+          "label": "材料逸出功",
+          "kind": "range",
+          "min": 1.8,
+          "max": 5,
+          "step": 0.1,
+          "unit": " eV"
+        },
+        {
+          "key": "intensity",
+          "label": "光强",
+          "kind": "range",
+          "min": 0.1,
+          "max": 1,
+          "step": 0.05,
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": true,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 117,
+        "key_files": [
+          "src/edu/colorado/phet/photoelectric/PhotoelectricApplication.java",
+          "src/edu/colorado/phet/photoelectric/PhotoelectricConfig.java",
+          "src/edu/colorado/phet/photoelectric/PhotoelectricResources.java",
+          "src/edu/colorado/phet/photoelectric/controller/BeamControl.java",
+          "src/edu/colorado/phet/photoelectric/controller/BeamControlModeAction.java",
+          "src/edu/colorado/phet/photoelectric/controller/IntensityReadout.java",
+          "src/edu/colorado/phet/photoelectric/controller/PhotoelectricControlPanel.java",
+          "src/edu/colorado/phet/photoelectric/controller/SpectrumSliderWithReadout.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "爱因斯坦方程 E_k=hc/λ-W",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 7,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "molecules-and-light",
+      "title": "分子与光",
+      "english_title": "Molecules and Light",
+      "category": "近代物理",
+      "topics": [
+        "红外吸收",
+        "振动模式",
+        "温室气体",
+        "光谱"
+      ],
+      "task": "用不同波长的红外光照射分子，观察哪些分子会吸收；解释为什么 CO₂ 是温室气体而 N₂ 不是。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/molecules-and-light"
+      },
+      "url": "/physics-lab/molecules-and-light/index.html",
+      "entry": "public/physics-lab/molecules-and-light/index.html",
+      "params": [
+        {
+          "key": "mol",
+          "label": "分子",
+          "kind": "select",
+          "unit": ""
+        },
+        {
+          "key": "lambda",
+          "label": "红外波长",
+          "kind": "range",
+          "min": 2,
+          "max": 20,
+          "step": 0.5,
+          "unit": " μm"
+        },
+        {
+          "key": "intensity",
+          "label": "光强",
+          "kind": "range",
+          "min": 0.1,
+          "max": 1,
+          "step": 0.05,
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 62,
+        "key_files": [
+          "src/edu/colorado/phet/moleculesandlight/MoleculesAndLightApplication.java",
+          "src/edu/colorado/phet/moleculesandlight/MoleculesAndLightConfig.java",
+          "src/edu/colorado/phet/moleculesandlight/MoleculesAndLightModule.java",
+          "src/edu/colorado/phet/moleculesandlight/MoleculesAndLightResources.java",
+          "src/edu/colorado/phet/moleculesandlight/view/MoleculesAndLightCanvas.java",
+          "src/edu/colorado/phet/moleculesandlight/view/MoleculesAndLightControlPanel.java",
+          "src/edu/colorado/phet/moleculesandlight/view/QuadEmissionFrequencyControlPanel.java",
+          "src/edu/colorado/phet/moleculesandlight/view/SpectrumWindow.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "rutherford-scattering",
+      "title": "卢瑟福散射",
+      "english_title": "Rutherford Scattering",
+      "category": "近代物理",
+      "topics": [
+        "库仑散射",
+        "原子核",
+        "瞄准距",
+        "偏转角"
+      ],
+      "task": "改变瞄准距与入射能量，观察 α 粒子轨迹；解释为什么少数粒子出现大角度偏转。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/rutherford-scattering"
+      },
+      "url": "/physics-lab/rutherford-scattering/index.html",
+      "entry": "public/physics-lab/rutherford-scattering/index.html",
+      "params": [
+        {
+          "key": "b",
+          "label": "瞄准距 b",
+          "kind": "range",
+          "min": 0.1,
+          "max": 8,
+          "step": 0.1,
+          "unit": " fm"
+        },
+        {
+          "key": "E",
+          "label": "入射动能",
+          "kind": "range",
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "unit": " MeV"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 107,
+        "key_files": [
+          "src/edu/colorado/phet/rutherfordscattering/RSConstants.java",
+          "src/edu/colorado/phet/rutherfordscattering/RSResources.java",
+          "src/edu/colorado/phet/rutherfordscattering/RutherfordScatteringApplication.java",
+          "src/edu/colorado/phet/rutherfordscattering/control/PlumPuddingAtomControlPanel.java",
+          "src/edu/colorado/phet/rutherfordscattering/control/RSAbstractControlPanel.java",
+          "src/edu/colorado/phet/rutherfordscattering/control/RutherfordAtomControlPanel.java",
+          "src/edu/colorado/phet/rutherfordscattering/event/GunFiredEvent.java",
+          "src/edu/colorado/phet/rutherfordscattering/event/GunFiredListener.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "库仑散射偏转角（实测 vs 理论）",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "stern-gerlach",
+      "title": "斯特恩—盖拉赫实验",
+      "english_title": "Stern-Gerlach Experiment",
+      "category": "近代物理",
+      "topics": [
+        "自旋",
+        "磁场梯度",
+        "量子化",
+        "测量"
+      ],
+      "task": "观察银原子束在非均匀磁场中分成两束；说明为什么只出现两个斑点而不是连续分布。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/stern-gerlach"
+      },
+      "url": "/physics-lab/stern-gerlach/index.html",
+      "entry": "public/physics-lab/stern-gerlach/index.html",
+      "params": [
+        {
+          "key": "grad",
+          "label": "磁场梯度",
+          "kind": "range",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "unit": " T/m"
+        },
+        {
+          "key": "speed",
+          "label": "原子速度",
+          "kind": "range",
+          "min": 200,
+          "max": 800,
+          "step": 20,
+          "unit": " m/s"
+        },
+        {
+          "key": "mag",
+          "label": "磁铁长度",
+          "kind": "range",
+          "min": 0.05,
+          "max": 0.4,
+          "step": 0.01,
+          "unit": " m"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 47,
+        "key_files": [
+          "src/Internationalizer.as",
+          "src/SGBox.as",
+          "src/SGSystem.as",
+          "src/SoundMaker.as",
+          "src/SpinParticle.as",
+          "src/Util.as",
+          "src/ViewCalculator.as",
+          "data/stern-gerlach/localization/stern-gerlach-strings_be.xml"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "自旋量子化：仅两束",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "nuclear-physics",
+      "title": "核物理",
+      "english_title": "Nuclear Physics",
+      "category": "近代物理",
+      "topics": [
+        "放射性衰变",
+        "半衰期",
+        "活度",
+        "衰变类型"
+      ],
+      "task": "选择核素并推进时间，记录剩余核数与活度；用半衰期解释为什么衰变曲线呈指数下降。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/nuclear-physics"
+      },
+      "url": "/physics-lab/nuclear-physics/index.html",
+      "entry": "public/physics-lab/nuclear-physics/index.html",
+      "params": [
+        {
+          "key": "iso",
+          "label": "核素",
+          "kind": "select",
+          "unit": ""
+        },
+        {
+          "key": "time",
+          "label": "经过时间",
+          "kind": "range",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "unit": " 个半衰期"
+        },
+        {
+          "key": "N0",
+          "label": "初始核数",
+          "kind": "range",
+          "min": 100,
+          "max": 5000,
+          "step": 100,
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 314,
+        "key_files": [
+          "src/edu/colorado/phet/nuclearphysics/AlphaDecayApplication.java",
+          "src/edu/colorado/phet/nuclearphysics/BetaDecayApplication.java",
+          "src/edu/colorado/phet/nuclearphysics/NuclearFissionApplication.java",
+          "src/edu/colorado/phet/nuclearphysics/NuclearPhysicsConstants.java",
+          "src/edu/colorado/phet/nuclearphysics/NuclearPhysicsResources.java",
+          "src/edu/colorado/phet/nuclearphysics/NuclearPhysicsStrings.java",
+          "src/edu/colorado/phet/nuclearphysics/RadioactiveDatingGameApplication.java",
+          "src/edu/colorado/phet/nuclearphysics/common/Cleanupable.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "N=N₀·2^(-t/T½)",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 7,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "mri",
+      "title": "核磁共振成像",
+      "english_title": "MRI",
+      "category": "近代物理",
+      "topics": [
+        "核磁共振",
+        "拉莫尔频率",
+        "弛豫时间",
+        "自旋回波"
+      ],
+      "task": "改变主磁场强度，观察共振频率；比较不同组织的 T₁、T₂，解释图像对比度从哪里来。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/mri"
+      },
+      "url": "/physics-lab/mri/index.html",
+      "entry": "public/physics-lab/mri/index.html",
+      "params": [
+        {
+          "key": "B0",
+          "label": "主磁场 B₀",
+          "kind": "range",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.1,
+          "unit": " T"
+        },
+        {
+          "key": "tissue",
+          "label": "组织",
+          "kind": "select",
+          "unit": ""
+        },
+        {
+          "key": "TE",
+          "label": "回波时间 TE",
+          "kind": "range",
+          "min": 10,
+          "max": 300,
+          "step": 5,
+          "unit": " ms"
+        }
+      ],
+      "tools": [],
+      "plot": true,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 183,
+        "key_files": [
+          "src/edu/colorado/phet/mri/MriApplication.java",
+          "src/edu/colorado/phet/mri/MriConfig.java",
+          "src/edu/colorado/phet/mri/MriResources.java",
+          "src/edu/colorado/phet/mri/controller/AbstractMriModule.java",
+          "src/edu/colorado/phet/mri/controller/DetectorControl.java",
+          "src/edu/colorado/phet/mri/controller/EmRepSelector.java",
+          "src/edu/colorado/phet/mri/controller/FadingMagnetControl.java",
+          "src/edu/colorado/phet/mri/controller/GradientMagnetControl.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "拉莫尔频率 f=42.58·B₀",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "discharge-lamps",
+      "title": "气体放电灯",
+      "english_title": "Neon Lights & Discharge Lamps",
+      "category": "近代物理",
+      "topics": [
+        "气体放电",
+        "能级跃迁",
+        "发射光谱",
+        "激发"
+      ],
+      "task": "给不同气体通电，比较它们发出的谱线与颜色；说明为什么每种气体有独特的光谱。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/discharge-lamps"
+      },
+      "url": "/physics-lab/discharge-lamps/index.html",
+      "entry": "public/physics-lab/discharge-lamps/index.html",
+      "params": [
+        {
+          "key": "gas",
+          "label": "气体",
+          "kind": "select",
+          "unit": ""
+        },
+        {
+          "key": "voltage",
+          "label": "电压",
+          "kind": "range",
+          "min": 0,
+          "max": 1000,
+          "step": 20,
+          "unit": " V"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 166,
+        "key_files": [
+          "src/edu/colorado/phet/dischargelamps/DischargeLampModule.java",
+          "src/edu/colorado/phet/dischargelamps/DischargeLampsApplication.java",
+          "src/edu/colorado/phet/dischargelamps/DischargeLampsConfig.java",
+          "src/edu/colorado/phet/dischargelamps/DischargeLampsResources.java",
+          "src/edu/colorado/phet/dischargelamps/MultipleAtomModule.java",
+          "src/edu/colorado/phet/dischargelamps/ShowActualButton.java",
+          "src/edu/colorado/phet/dischargelamps/SingleAtomModule.java",
+          "src/edu/colorado/phet/dischargelamps/control/AtomTypeChooser.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "hydrogen-atom",
+      "title": "氢原子模型",
+      "english_title": "Models of the Hydrogen Atom",
+      "category": "近代物理",
+      "topics": [
+        "玻尔模型",
+        "能级",
+        "光谱线",
+        "跃迁"
+      ],
+      "task": "让电子在不同能级间跃迁，观察发射/吸收光子的波长；验证 1/λ = R(1/n₁²-1/n₂²)。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/hydrogen-atom"
+      },
+      "url": "/physics-lab/hydrogen-atom/index.html",
+      "entry": "public/physics-lab/hydrogen-atom/index.html",
+      "params": [
+        {
+          "key": "n1",
+          "label": "初始能级 n₁",
+          "kind": "range",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "unit": ""
+        },
+        {
+          "key": "n2",
+          "label": "末态能级 n₂",
+          "kind": "range",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "unit": ""
+        },
+        {
+          "key": "showSeries",
+          "label": "显示谱线系",
+          "kind": "toggle",
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 210,
+        "key_files": [
+          "src/edu/colorado/phet/hydrogenatom/HAConstants.java",
+          "src/edu/colorado/phet/hydrogenatom/HADefaults.java",
+          "src/edu/colorado/phet/hydrogenatom/HAResources.java",
+          "src/edu/colorado/phet/hydrogenatom/HASimSharing.java",
+          "src/edu/colorado/phet/hydrogenatom/HydrogenAtomApplication.java",
+          "src/edu/colorado/phet/hydrogenatom/control/AtomicModelSelector.java",
+          "src/edu/colorado/phet/hydrogenatom/control/CloseButtonNode.java",
+          "src/edu/colorado/phet/hydrogenatom/control/DeBroglieViewControl.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "里德伯公式 1/λ=R(1/n₂²-1/n₁²)",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "bound-states",
+      "title": "量子束缚态",
+      "english_title": "Quantum Bound States",
+      "category": "近代物理",
+      "topics": [
+        "有限深势阱",
+        "能级量子化",
+        "波函数",
+        "束缚态"
+      ],
+      "task": "改变阱宽与阱深，数一数有几个束缚态；观察阱越窄，能级间隔越大。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/bound-states"
+      },
+      "url": "/physics-lab/bound-states/index.html",
+      "entry": "public/physics-lab/bound-states/index.html",
+      "params": [
+        {
+          "key": "L",
+          "label": "阱宽 L",
+          "kind": "range",
+          "min": 1,
+          "max": 10,
+          "step": 0.1,
+          "unit": " nm"
+        },
+        {
+          "key": "V0",
+          "label": "阱深 V₀",
+          "kind": "range",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.1,
+          "unit": " eV"
+        },
+        {
+          "key": "n",
+          "label": "显示能级 n",
+          "kind": "range",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "unit": ""
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 210,
+        "key_files": [
+          "src/edu/colorado/phet/boundstates/BandStructureApplication.java",
+          "src/edu/colorado/phet/boundstates/BoundStatesApplication.java",
+          "src/edu/colorado/phet/boundstates/BSAbstractApplication.java",
+          "src/edu/colorado/phet/boundstates/BSConstants.java",
+          "src/edu/colorado/phet/boundstates/BSResources.java",
+          "src/edu/colorado/phet/boundstates/CovalentBondsApplication.java",
+          "src/edu/colorado/phet/boundstates/color/BSBlackColorScheme.java",
+          "src/edu/colorado/phet/boundstates/color/BSColorScheme.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 7,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "quantum-wave-interference",
+      "title": "量子波干涉",
+      "english_title": "Quantum Wave Interference",
+      "category": "近代物理",
+      "topics": [
+        "物质波",
+        "双缝干涉",
+        "德布罗意波长",
+        "条纹间距"
+      ],
+      "task": "改变加速电压与缝距，观察电子干涉条纹；用 λ = h/p 解释电压越高条纹越密。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/quantum-wave-interference"
+      },
+      "url": "/physics-lab/quantum-wave-interference/index.html",
+      "entry": "public/physics-lab/quantum-wave-interference/index.html",
+      "params": [
+        {
+          "key": "V",
+          "label": "加速电压",
+          "kind": "range",
+          "min": 100,
+          "max": 3000,
+          "step": 50,
+          "unit": " V"
+        },
+        {
+          "key": "d",
+          "label": "缝距 d",
+          "kind": "range",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.05,
+          "unit": " μm"
+        },
+        {
+          "key": "Lscreen",
+          "label": "屏距 L",
+          "kind": "range",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.05,
+          "unit": " m"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 357,
+        "key_files": [
+          "src/edu/colorado/phet/quantumwaveinterference/DavissonGermerApplication.java",
+          "src/edu/colorado/phet/quantumwaveinterference/QuantumWaveInterferenceApplication.java",
+          "src/edu/colorado/phet/quantumwaveinterference/QWIConstants.java",
+          "src/edu/colorado/phet/quantumwaveinterference/QWIFrameSetup.java",
+          "src/edu/colorado/phet/quantumwaveinterference/QWILookAndFeel.java",
+          "src/edu/colorado/phet/quantumwaveinterference/QWIModule.java",
+          "src/edu/colorado/phet/quantumwaveinterference/QWIOptionsMenu.java",
+          "src/edu/colorado/phet/quantumwaveinterference/QWIPhetLookAndFeel.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "双缝条纹间距 λL/d",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "quantum-tunneling",
+      "title": "量子隧穿",
+      "english_title": "Quantum Tunneling and Wave Packets",
+      "category": "近代物理",
+      "topics": [
+        "隧穿",
+        "势垒",
+        "透射系数",
+        "波函数衰减"
+      ],
+      "task": "改变势垒高度与宽度，观察透射概率的指数变化；解释为什么薄势垒也能让粒子“穿过去”。",
+      "source": {
+        "platform": "Java",
+        "path": "simulations-java/simulations/quantum-tunneling"
+      },
+      "url": "/physics-lab/quantum-tunneling/index.html",
+      "entry": "public/physics-lab/quantum-tunneling/index.html",
+      "params": [
+        {
+          "key": "E",
+          "label": "粒子能量 E",
+          "kind": "range",
+          "min": 0.1,
+          "max": 2,
+          "step": 0.05,
+          "unit": " eV"
+        },
+        {
+          "key": "Vb",
+          "label": "势垒高度 V₀",
+          "kind": "range",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.05,
+          "unit": " eV"
+        },
+        {
+          "key": "a",
+          "label": "势垒宽度 a",
+          "kind": "range",
+          "min": 0.1,
+          "max": 3,
+          "step": 0.05,
+          "unit": " nm"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 141,
+        "key_files": [
+          "src/edu/colorado/phet/quantumtunneling/QTConstants.java",
+          "src/edu/colorado/phet/quantumtunneling/QTResources.java",
+          "src/edu/colorado/phet/quantumtunneling/QuantumTunnelingApplication.java",
+          "src/edu/colorado/phet/quantumtunneling/color/BlackColorScheme.java",
+          "src/edu/colorado/phet/quantumtunneling/color/ColorSchemeDialog.java",
+          "src/edu/colorado/phet/quantumtunneling/color/QTColorScheme.java",
+          "src/edu/colorado/phet/quantumtunneling/color/QTColorSchemeMenu.java",
+          "src/edu/colorado/phet/quantumtunneling/color/WhiteColorScheme.java"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "矩形势垒透射系数",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 7,
+        "browser_painted": 435
+      }
+    },
+    {
+      "id": "blackbody-spectrum",
+      "title": "黑体辐射光谱",
+      "english_title": "Blackbody Spectrum",
+      "category": "近代物理",
+      "topics": [
+        "普朗克定律",
+        "维恩位移",
+        "斯特凡—玻尔兹曼",
+        "色温"
+      ],
+      "task": "改变温度，观察峰值波长移动与总辐射变化；用 λ_max·T = 2.898×10⁻³ m·K 验证维恩位移定律。",
+      "source": {
+        "platform": "Flash",
+        "path": "simulations-flash/simulations/blackbody-spectrum"
+      },
+      "url": "/physics-lab/blackbody-spectrum/index.html",
+      "entry": "public/physics-lab/blackbody-spectrum/index.html",
+      "params": [
+        {
+          "key": "T",
+          "label": "温度 T",
+          "kind": "range",
+          "min": 1000,
+          "max": 10000,
+          "step": 50,
+          "unit": " K"
+        },
+        {
+          "key": "area",
+          "label": "表面积",
+          "kind": "range",
+          "min": 0.1,
+          "max": 5,
+          "step": 0.1,
+          "unit": " m²"
+        }
+      ],
+      "tools": [],
+      "plot": false,
+      "relation": false,
+      "credit": "PhET Interactive Simulations · University of Colorado Boulder · CC BY 4.0（中文浏览器重实现）",
+      "status": {
+        "inventory": "done",
+        "model": "ported",
+        "interaction": "implemented",
+        "numeric": "pass",
+        "browser": "pass"
+      },
+      "source_inventory": {
+        "file_count": 49,
+        "key_files": [
+          "src/ControlButton.as",
+          "src/Internationalizer.as",
+          "data/blackbody-spectrum/localization/blackbody-spectrum-strings_af.xml",
+          "data/blackbody-spectrum/localization/blackbody-spectrum-strings_ar.xml",
+          "data/blackbody-spectrum/localization/blackbody-spectrum-strings_be.xml",
+          "data/blackbody-spectrum/localization/blackbody-spectrum-strings_bs.xml",
+          "data/blackbody-spectrum/localization/blackbody-spectrum-strings_cs.xml",
+          "data/blackbody-spectrum/localization/blackbody-spectrum-strings_da.xml"
+        ],
+        "has_zh_cn": true
+      },
+      "verification": {
+        "numeric_checks": [
+          {
+            "name": "维恩位移 λ_max·T=2.898e-3",
+            "ok": true
+          }
+        ],
+        "numeric_ok": true,
+        "browser_ok": true,
+        "browser_readouts": 6,
+        "browser_painted": 435
+      }
+    }
+  ],
+  "updated_at": "2026-12-02T06:20:40.584Z",
+  "acceptance": {
+    "numeric_passed": 71,
+    "browser_passed": 71,
+    "total": 71
+  }
+}

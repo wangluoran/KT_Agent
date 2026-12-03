@@ -1,0 +1,46 @@
+{
+  "id": "burglar-alarm",
+  "title": "防盗报警：踏板触发",
+  "category": "电与磁",
+  "description": "踏板动作改变开关状态，继电器驱动报警器。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "lever",
+      "type": "lever",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "switch2",
+      "type": "switch",
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "bell3",
+      "type": "bell",
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "防盗报警：踏板触发",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

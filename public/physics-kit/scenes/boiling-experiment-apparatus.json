@@ -1,0 +1,59 @@
+{
+  "id": "boiling-experiment-apparatus",
+  "title": "水沸腾实验装置",
+  "category": "实验操作",
+  "description": "酒精灯加热烧杯，温度计测水温并记录时间。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "burner",
+      "type": "burner",
+      "placement": {
+        "relativeTo": "beaker2",
+        "relation": "below",
+        "gap": 115,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "beaker2",
+      "type": "beaker",
+      "placement": {
+        "relativeTo": "burner",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "thermometer3",
+      "type": "thermometer",
+      "placement": {
+        "relativeTo": "beaker2",
+        "relation": "leftOf",
+        "gap": 95,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "tripod4",
+      "type": "tripod",
+      "placement": {
+        "relativeTo": "burner",
+        "relation": "above",
+        "gap": 145,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "水沸腾实验装置",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

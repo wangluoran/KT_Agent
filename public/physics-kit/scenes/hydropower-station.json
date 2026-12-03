@@ -1,0 +1,46 @@
+{
+  "id": "hydropower-station",
+  "title": "水电站：水能转化为电能",
+  "category": "能量与工程实践",
+  "description": "高处水流推动水轮机，再带动发电机。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "vessel",
+      "type": "vessel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "water-wheel2",
+      "type": "water-wheel",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "generator3",
+      "type": "generator",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "水电站：水能转化为电能",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

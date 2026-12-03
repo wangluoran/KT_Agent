@@ -1,0 +1,36 @@
+{
+  "id": "spring-scale-reading",
+  "title": "弹簧测力计调零与读数",
+  "category": "实验操作",
+  "description": "沿受力方向使用测力计，读数时视线垂直刻度盘。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "spring-scale",
+      "type": "spring-scale",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "block2",
+      "type": "block",
+      "placement": {
+        "relativeTo": "spring-scale",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "弹簧测力计调零与读数",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

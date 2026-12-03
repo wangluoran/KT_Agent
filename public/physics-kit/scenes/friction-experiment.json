@@ -1,0 +1,46 @@
+{
+  "id": "friction-experiment",
+  "title": "滑动摩擦力探究",
+  "category": "实验操作",
+  "description": "弹簧测力计匀速拉动物块，比对木板、棉布与毛巾表面。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "spring-scale",
+      "type": "spring-scale",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "block2",
+      "type": "block",
+      "placement": {
+        "relativeTo": "spring-scale",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "ruler3",
+      "type": "ruler",
+      "placement": {
+        "relativeTo": "spring-scale",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "滑动摩擦力探究",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

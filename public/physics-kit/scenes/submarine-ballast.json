@@ -1,0 +1,54 @@
+{
+  "id": "submarine-ballast",
+  "title": "潜水艇水舱调节",
+  "category": "力学与运动",
+  "description": "水舱进水增大总重，排水则降低总重。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "submarine",
+      "type": "submarine",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "vessel2",
+      "type": "vessel",
+      "placement": {
+        "relativeTo": "submarine",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "潜水艇水舱调节",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "forces": [
+    {
+      "on": "submarine",
+      "type": "gravity",
+      "anchor": "center",
+      "label": "G",
+      "length": 58,
+      "color": "#d94c4c"
+    },
+    {
+      "on": "submarine",
+      "type": "normal-up",
+      "anchor": "center",
+      "label": "F浮",
+      "length": 58,
+      "color": "#2c9674"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "relay-control",
+  "title": "电磁继电器：控制电路与工作电路",
+  "category": "电与磁",
+  "description": "控制线圈吸引衔铁，使触点改变工作电路通断。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "battery",
+      "type": "battery",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "relay2",
+      "type": "relay",
+      "placement": {
+        "relativeTo": "battery",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "lamp-house3",
+      "type": "lamp-house",
+      "placement": {
+        "relativeTo": "battery",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "电磁继电器：控制电路与工作电路",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

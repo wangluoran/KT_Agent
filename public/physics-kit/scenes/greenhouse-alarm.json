@@ -1,0 +1,46 @@
+{
+  "id": "greenhouse-alarm",
+  "title": "温度自动报警器",
+  "category": "电与磁",
+  "description": "温控元件达到设定状态后接通报警电路。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "thermometer",
+      "type": "thermometer",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "relay2",
+      "type": "relay",
+      "placement": {
+        "relativeTo": "thermometer",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "bell3",
+      "type": "bell",
+      "placement": {
+        "relativeTo": "thermometer",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "温度自动报警器",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

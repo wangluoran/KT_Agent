@@ -1,0 +1,46 @@
+{
+  "id": "overload-breaker",
+  "title": "空气开关：过载与短路",
+  "category": "电与磁",
+  "description": "电流超过保护阈值时，开关机构断开回路。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "breaker",
+      "type": "breaker",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "battery2",
+      "type": "battery",
+      "placement": {
+        "relativeTo": "breaker",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "resistor3",
+      "type": "resistor",
+      "placement": {
+        "relativeTo": "breaker",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "空气开关：过载与短路",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "incline.scene",
+  "label": "斜面场景",
+  "kind": "incline",
+  "view": "scene",
+  "keywords": ["斜面", "斜坡", "倾角", "斜面小车", "斜面上的物体"],
+  "when": "需要展示一个物体放在斜面上的场景，可带推力、摩擦和角度标注。",
+  "params": {
+    "angle": {"type": "number", "default": 30, "min": 1, "max": 80, "label": "倾角（度）"},
+    "length": {"type": "number", "default": 6, "min": 1, "max": 20, "label": "斜面长度"},
+    "mass": {"type": "number", "default": 2, "min": 0.1, "max": 1000, "label": "物体质量（kg）"},
+    "at": {"type": "number", "default": 50, "min": 5, "max": 95, "label": "物体在斜面上的位置（%）"},
+    "size": {"type": "number", "default": 1, "min": 0.2, "max": 4, "label": "物体尺寸"},
+    "force": {"type": "boolean", "default": false, "label": "是否画沿斜面的推力 F"},
+    "friction": {"type": "boolean", "default": false, "label": "是否画摩擦"}
+  },
+  "example": {"angle": 30, "length": 6, "mass": 2, "force": true},
+  "checks": ["角度与斜面一致", "物体贴在斜面上", "力的方向沿斜面"]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "lab-balance",
+  "title": "托盘天平：调平与称量",
+  "category": "实验操作",
+  "description": "通过横梁平衡比较物体质量。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "balance",
+      "type": "balance",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "block2",
+      "type": "block",
+      "placement": {
+        "relativeTo": "balance",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "托盘天平：调平与称量",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

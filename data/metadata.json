@@ -1,0 +1,42 @@
+{
+  "format_version": 2,
+  "interaction_file": "student-problem-fine.json",
+  "min_user_interactions": 2,
+  "num_events": 897229,
+  "num_items": 2510,
+  "num_users": 13926,
+  "positive_rate": 0.8155587911605835,
+  "rejected_interactions": 1704,
+  "rejected_questions": [
+    {
+      "line": 8746,
+      "problem_id": "Pm_1308411",
+      "reason": "'{' was never closed (<unknown>, line 1)"
+    },
+    {
+      "line": 9381,
+      "problem_id": "Pm_8045638",
+      "reason": "invalid character '｝' (U+FF5D) (<unknown>, line 1)"
+    }
+  ],
+  "seed": 42,
+  "semantic_dim": 1024,
+  "source": "MOOCRadar",
+  "source_sha256": {
+    "interactions": "b3c9dadda6a60fb720ef48ca2e639cae9c33a47708c31b0c1f54361b6c0e31a4",
+    "problem": "df343915a7021169d462871eea514b504b247f6145065971fa0f4dbb295dccd1"
+  },
+  "split_counts": {
+    "cold": [
+      645075,
+      140565,
+      111589
+    ],
+    "temporal": [
+      628060,
+      134584,
+      134585
+    ]
+  },
+  "text_encoder": "api:https://api.siliconflow.cn/v1/embeddings:BAAI/bge-m3"
+}

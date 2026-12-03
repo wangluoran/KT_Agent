@@ -1,0 +1,46 @@
+{
+  "id": "camera-projector",
+  "title": "照相机/投影仪/放大镜",
+  "category": "光、热与声",
+  "description": "物距变化决定像距、像的大小和正倒。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "camera",
+      "type": "camera",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "lens2",
+      "type": "lens",
+      "placement": {
+        "relativeTo": "camera",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "screen3",
+      "type": "screen",
+      "placement": {
+        "relativeTo": "camera",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "照相机/投影仪/放大镜",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "parallel-circuit",
+  "title": "并联电路",
+  "category": "电与磁",
+  "description": "两条支路分别接入电源，元件两端电压相同。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "battery",
+      "type": "battery",
+      "placement": {
+        "region": "left"
+      },
+      "orientation": "vertical"
+    },
+    {
+      "id": "resistor2",
+      "type": "resistor",
+      "placement": {
+        "region": "upper-right"
+      },
+      "orientation": "horizontal"
+    },
+    {
+      "id": "lamp3",
+      "type": "lamp",
+      "placement": {
+        "region": "lower-right"
+      },
+      "orientation": "horizontal"
+    }
+  ],
+  "annotations": [
+    {
+      "text": "并联电路",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "connections": [
+    {
+      "from": "battery.top",
+      "to": "resistor2.left",
+      "route": "orthogonal"
+    },
+    {
+      "from": "battery.top",
+      "to": "lamp3.left",
+      "route": "orthogonal"
+    },
+    {
+      "from": "resistor2.right",
+      "to": "battery.bottom",
+      "route": "orthogonal"
+    },
+    {
+      "from": "lamp3.right",
+      "to": "battery.bottom",
+      "route": "orthogonal"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "fixed-pulley",
+  "title": "定滑轮：两端悬挂物块",
+  "description": "滑轮固定在支架中点；两个物块分别由左右切点悬挂。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "ceiling",
+      "type": "ceiling",
+      "length": 660,
+      "placement": {
+        "region": "top",
+        "align": "center",
+        "margin": 58
+      }
+    },
+    {
+      "id": "P",
+      "type": "pulley",
+      "radius": 42,
+      "fixed": true,
+      "attach": {
+        "to": "ceiling",
+        "at": 0.5,
+        "attachAnchor": "mount"
+      }
+    },
+    {
+      "id": "A",
+      "type": "block",
+      "mass": 4,
+      "width": 72,
+      "height": 52,
+      "hangingFrom": {
+        "node": "P",
+        "anchor": "left",
+        "drop": 178,
+        "attachAnchor": "top"
+      }
+    },
+    {
+      "id": "B",
+      "type": "block",
+      "mass": 2,
+      "width": 72,
+      "height": 52,
+      "hangingFrom": {
+        "node": "P",
+        "anchor": "right",
+        "drop": 132,
+        "attachAnchor": "top"
+      }
+    }
+  ],
+  "ropes": [
+    {
+      "id": "r1",
+      "type": "pulley-wrap",
+      "pulley": "P",
+      "wrap": "top",
+      "leftEnd": "A.top",
+      "rightEnd": "B.top"
+    }
+  ],
+  "forces": [
+    {
+      "on": "A",
+      "type": "gravity",
+      "anchor": "bottom",
+      "label": "G₁",
+      "length": 60
+    },
+    {
+      "on": "B",
+      "type": "gravity",
+      "anchor": "bottom",
+      "label": "G₂",
+      "length": 52
+    }
+  ],
+  "annotations": [
+    {
+      "text": "定滑轮（改变力的方向）",
+      "fontSize": 18,
+      "place": "top"
+    }
+  ],
+  "category": "力学与运动"
+}

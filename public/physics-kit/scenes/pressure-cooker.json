@@ -1,0 +1,46 @@
+{
+  "id": "pressure-cooker",
+  "title": "高压锅：气压与沸点",
+  "category": "力学与运动",
+  "description": "密闭容器内压强升高，使液体沸点升高。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "vessel",
+      "type": "vessel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "valve2",
+      "type": "valve",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "thermometer3",
+      "type": "thermometer",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "leftOf",
+        "gap": 95,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "高压锅：气压与沸点",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

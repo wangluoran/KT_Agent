@@ -1,0 +1,2162 @@
+{
+  "generated_at": "2026-12-02T06:20:26.379Z",
+  "total": 71,
+  "passed": 71,
+  "failed": 0,
+  "anchor_covered": 35,
+  "results": [
+    {
+      "id": "bending-light",
+      "title": "光的折射",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "斯涅尔定律 r=28.90°"
+        }
+      ]
+    },
+    {
+      "id": "optical-tweezers",
+      "title": "光镊",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "geometric-optics",
+      "title": "几何光学",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 5,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "薄透镜成像"
+        }
+      ]
+    },
+    {
+      "id": "lasers",
+      "title": "激光",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "color-vision",
+      "title": "色觉与光的颜色",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 5,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "forces-1d",
+      "title": "一维力与运动",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 7,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "motion-2d",
+      "title": "二维运动",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "forces-and-motion-basics",
+      "title": "力与运动：基础",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "work-energy",
+      "title": "功与能",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 9,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "功能关系 W-Q=ΔE"
+        }
+      ]
+    },
+    {
+      "id": "pendulum-lab",
+      "title": "单摆实验室",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "单摆周期 2π√(L/g)"
+        }
+      ]
+    },
+    {
+      "id": "density-and-buoyancy",
+      "title": "密度与浮力",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 7,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "漂浮浸没比 = ρ物/ρ液"
+        }
+      ]
+    },
+    {
+      "id": "balance-and-torque",
+      "title": "平衡与力矩",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "力矩平衡 Στ=0"
+        }
+      ]
+    },
+    {
+      "id": "gravity-and-orbits",
+      "title": "引力与轨道",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "圆轨道速度 √(GM/r)"
+        }
+      ]
+    },
+    {
+      "id": "force-law-lab",
+      "title": "引力定律实验室",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 5,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "F·r² = Gm₁m₂"
+        }
+      ]
+    },
+    {
+      "id": "my-solar-system",
+      "title": "我的太阳系",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "开普勒第三定律 T²/a³=1"
+        }
+      ]
+    },
+    {
+      "id": "projectile-motion",
+      "title": "抛体运动",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 8,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "无阻力射程 v²sin2θ/g"
+        }
+      ]
+    },
+    {
+      "id": "the-ramp",
+      "title": "斜面实验",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 8,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "斜面加速度 g(sinθ-μcosθ)"
+        }
+      ]
+    },
+    {
+      "id": "lunar-lander",
+      "title": "月球着陆器",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "fluid-pressure-and-flow",
+      "title": "流体压强与流动",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "托里拆利 v=√(2gh)"
+        }
+      ]
+    },
+    {
+      "id": "ladybug-motion-2d",
+      "title": "瓢虫的二维运动",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "vector-addition",
+      "title": "矢量合成",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "矢量合成 |A+B|"
+        }
+      ]
+    },
+    {
+      "id": "collision-lab",
+      "title": "碰撞实验室",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 8,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "碰撞前动量守恒"
+        }
+      ]
+    },
+    {
+      "id": "collision-lab-air",
+      "title": "空气中的碰撞",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 8,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "moving-man",
+      "title": "行走的人",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 5,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "匀加速运动 a=const"
+        }
+      ]
+    },
+    {
+      "id": "mass-spring-lab",
+      "title": "质量与弹簧实验室",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 8,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "弹簧周期 2π√(m/k)"
+        }
+      ]
+    },
+    {
+      "id": "rotation",
+      "title": "转动",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "motion-series",
+      "title": "运动与受力",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "maze-game",
+      "title": "迷宫中的运动",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 5,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "fourier",
+      "title": "傅里叶合成波",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "sound",
+      "title": "声音实验",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "拍频 |f₁-f₂|"
+        }
+      ]
+    },
+    {
+      "id": "wave-interference",
+      "title": "波的干涉",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 5,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "wave-on-a-string",
+      "title": "绳上的波",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 7,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "弦波速 √(T/μ)"
+        }
+      ]
+    },
+    {
+      "id": "microwaves",
+      "title": "微波与物质",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "friction",
+      "title": "摩擦生热",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 7,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "greenhouse",
+      "title": "温室效应",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "states-of-matter",
+      "title": "物质状态",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "均方根速率 √(3RT/M)"
+        }
+      ]
+    },
+    {
+      "id": "ideal-gas",
+      "title": "理想气体",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 8,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "pV=NkT（比例=1）"
+        }
+      ]
+    },
+    {
+      "id": "energy-forms-and-changes",
+      "title": "能量的形式与转化",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 8,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "travoltage",
+      "title": "人体静电",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "静电势 V=Q/C 有限"
+        }
+      ]
+    },
+    {
+      "id": "semiconductor",
+      "title": "半导体",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "conductivity",
+      "title": "导电性",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 5,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "resistance-in-a-wire",
+      "title": "导线电阻",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radio-waves",
+      "title": "无线电波",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "LC 谐振 f=1/(2π√LC)"
+        }
+      ]
+    },
+    {
+      "id": "ohms-law",
+      "title": "欧姆定律",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 7,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "欧姆定律 I=V/R"
+        }
+      ]
+    },
+    {
+      "id": "balloons",
+      "title": "气球与静电",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "faradays-law",
+      "title": "法拉第定律",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "faraday",
+      "title": "法拉第电磁实验室",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 5,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "efield",
+      "title": "电场中的电荷",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "electric-hockey",
+      "title": "电场曲棍球",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 5,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "capacitor-lab",
+      "title": "电容器实验室",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "Q=CV"
+        }
+      ]
+    },
+    {
+      "id": "battery-resistor-circuit",
+      "title": "电池与电阻电路",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "闭合电路 I=ε/(R+r)"
+        }
+      ]
+    },
+    {
+      "id": "battery-voltage",
+      "title": "电池电压",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "charges-and-fields-scala",
+      "title": "电荷与电场",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 5,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "charges-and-fields",
+      "title": "电荷与电场（Flash 版）",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 5,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "signal-circuit",
+      "title": "电路中的信号",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "circuit-construction-kit",
+      "title": "电路搭建实验室",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 7,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inside-magnets",
+      "title": "磁体内部",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 5,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radiating-charge",
+      "title": "辐射电荷",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "optical-quantum-control",
+      "title": "光学量子控制",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "拉比振荡 P_e∈[0,1]"
+        }
+      ]
+    },
+    {
+      "id": "photoelectric",
+      "title": "光电效应",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 7,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "爱因斯坦方程 E_k=hc/λ-W"
+        }
+      ]
+    },
+    {
+      "id": "molecules-and-light",
+      "title": "分子与光",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "rutherford-scattering",
+      "title": "卢瑟福散射",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "库仑散射偏转角（实测 vs 理论）"
+        }
+      ]
+    },
+    {
+      "id": "stern-gerlach",
+      "title": "斯特恩—盖拉赫实验",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "自旋量子化：仅两束"
+        }
+      ]
+    },
+    {
+      "id": "nuclear-physics",
+      "title": "核物理",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 7,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "N=N₀·2^(-t/T½)"
+        }
+      ]
+    },
+    {
+      "id": "mri",
+      "title": "核磁共振成像",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "sample",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "拉莫尔频率 f=42.58·B₀"
+        }
+      ]
+    },
+    {
+      "id": "discharge-lamps",
+      "title": "气体放电灯",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "hydrogen-atom",
+      "title": "氢原子模型",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "里德伯公式 1/λ=R(1/n₂²-1/n₁²)"
+        }
+      ]
+    },
+    {
+      "id": "bound-states",
+      "title": "量子束缚态",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 7,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "quantum-wave-interference",
+      "title": "量子波干涉",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "双缝条纹间距 λL/d"
+        }
+      ]
+    },
+    {
+      "id": "quantum-tunneling",
+      "title": "量子隧穿",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 7,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "矩形势垒透射系数"
+        }
+      ]
+    },
+    {
+      "id": "blackbody-spectrum",
+      "title": "黑体辐射光谱",
+      "ok": true,
+      "steps": [
+        {
+          "stage": "create",
+          "ok": true
+        },
+        {
+          "stage": "integrate",
+          "ok": true,
+          "frames": 240
+        },
+        {
+          "stage": "readout",
+          "ok": true,
+          "count": 6,
+          "nonfinite": []
+        },
+        {
+          "stage": "state-roundtrip",
+          "ok": true
+        },
+        {
+          "stage": "physics-anchor",
+          "ok": true,
+          "name": "维恩位移 λ_max·T=2.898e-3"
+        }
+      ]
+    }
+  ]
+}

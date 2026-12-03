@@ -1,0 +1,66 @@
+{
+  "id": "seatbelt-principle",
+  "title": "安全带：减缓乘员前冲",
+  "category": "力学与运动",
+  "description": "安全带限制乘员相对车身继续前冲并延长作用时间。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "car",
+      "type": "car",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "safety-belt2",
+      "type": "safety-belt",
+      "placement": {
+        "relativeTo": "car",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "person3",
+      "type": "person",
+      "placement": {
+        "relativeTo": "car",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "安全带：减缓乘员前冲",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "forces": [
+    {
+      "on": "car",
+      "type": "applied",
+      "anchor": "center",
+      "label": "v",
+      "length": 58,
+      "color": "#2f73c8"
+    },
+    {
+      "on": "person3",
+      "vector": [
+        48,
+        0
+      ],
+      "anchor": "center",
+      "label": "惯性趋势",
+      "color": "#d94c4c"
+    }
+  ]
+}

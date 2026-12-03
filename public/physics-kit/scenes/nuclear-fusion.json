@@ -1,0 +1,55 @@
+{
+  "id": "nuclear-fusion",
+  "title": "链式反应与核聚变示意",
+  "category": "能量与工程实践",
+  "description": "用能量模块表示核反应前后能量释放，不涉及真实比例。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "flow-box",
+      "type": "flow-box",
+      "placement": {
+        "region": "left"
+      }
+    },
+    {
+      "id": "ball2",
+      "type": "ball",
+      "placement": {
+        "relativeTo": "flow-box",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "flow-box3",
+      "type": "flow-box",
+      "placement": {
+        "relativeTo": "flow-box",
+        "relation": "rightOf",
+        "gap": 190,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "链式反应与核聚变示意",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "connectors": [
+    {
+      "from": "flow-box.output",
+      "to": "flow-box3.input",
+      "route": "direct",
+      "color": "#2c9674",
+      "strokeWidth": 2.5
+    }
+  ]
+}

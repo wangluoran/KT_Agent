@@ -1,0 +1,981 @@
+{
+  "source_root": "C:\\Users\\15515\\Desktop\\harness\\PhET",
+  "total": 74,
+  "ready": 3,
+  "pending": 71,
+  "experiments": [
+    {
+      "id": "bending-light",
+      "title": "光的折射",
+      "category": "光学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/bending-light"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "optical-tweezers",
+      "title": "光镊",
+      "category": "光学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/optical-tweezers"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "geometric-optics",
+      "title": "几何光学",
+      "category": "光学",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/geometric-optics"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "lasers",
+      "title": "激光",
+      "category": "光学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/lasers"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "color-vision",
+      "title": "色觉与光的颜色",
+      "category": "光学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/color-vision"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "forces-1d",
+      "title": "一维力与运动",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/forces-1d"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "motion-2d",
+      "title": "二维运动",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/motion-2d"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "forces-and-motion-basics",
+      "title": "力与运动：基础",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/forces-and-motion-basics"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "work-energy",
+      "title": "功与能",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/work-energy"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "pendulum-lab",
+      "title": "单摆实验室",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/pendulum-lab"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "density-and-buoyancy",
+      "title": "密度与浮力",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Flex",
+          "path": "simulations-flex/simulations/density-and-buoyancy"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "balance-and-torque",
+      "title": "平衡与力矩",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/balance-and-torque"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "gravity-and-orbits",
+      "title": "引力与轨道",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/gravity-and-orbits"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "force-law-lab",
+      "title": "引力定律实验室",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/force-law-lab"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "my-solar-system",
+      "title": "我的太阳系",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/my-solar-system"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "projectile-motion",
+      "title": "抛体运动",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/projectile-motion"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "the-ramp",
+      "title": "斜面实验",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/the-ramp"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "lunar-lander",
+      "title": "月球着陆器",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/lunar-lander"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "fluid-pressure-and-flow",
+      "title": "流体压强与流动",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/fluid-pressure-and-flow"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "ladybug-motion-2d",
+      "title": "瓢虫的二维运动",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/ladybug-motion-2d"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "vector-addition",
+      "title": "矢量合成",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/vector-addition"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "collision-lab",
+      "title": "碰撞实验室",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/collision-lab"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "collision-lab-air",
+      "title": "空气中的碰撞",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/collision-lab-air"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "energy-skate-park",
+      "title": "能量滑板公园",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/energy-skate-park"
+        },
+        {
+          "platform": "HTML",
+          "path": "simulations-html/simulations/energy-skate-park"
+        }
+      ],
+      "status": "ready",
+      "reason": "已提供本地 HTML 兼容入口",
+      "url": "/phet/simulations/energy-skate-park/index.html?locale=zh-cn"
+    },
+    {
+      "id": "moving-man",
+      "title": "行走的人",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/moving-man"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "masses-and-springs",
+      "title": "质量与弹簧",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "HTML",
+          "path": "simulations-html/simulations/masses-and-springs"
+        }
+      ],
+      "status": "ready",
+      "reason": "已提供本地 HTML 兼容入口",
+      "url": "/phet/simulations/masses-and-springs/index.html?locale=zh-cn"
+    },
+    {
+      "id": "mass-spring-lab",
+      "title": "质量与弹簧实验室",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/mass-spring-lab"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "rotation",
+      "title": "转动",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/rotation"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "motion-series",
+      "title": "运动与受力",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/motion-series"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "maze-game",
+      "title": "迷宫中的运动",
+      "category": "力学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/maze-game"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "fourier",
+      "title": "傅里叶合成波",
+      "category": "波与声",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/fourier"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "sound",
+      "title": "声音实验",
+      "category": "波与声",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/sound"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "wave-interference",
+      "title": "波的干涉",
+      "category": "波与声",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/wave-interference"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "wave-on-a-string",
+      "title": "绳上的波",
+      "category": "波与声",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/wave-on-a-string"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "microwaves",
+      "title": "微波与物质",
+      "category": "热学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/microwaves"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "friction",
+      "title": "摩擦生热",
+      "category": "热学",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/friction"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "greenhouse",
+      "title": "温室效应",
+      "category": "热学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/greenhouse"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "states-of-matter",
+      "title": "物质状态",
+      "category": "热学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/states-of-matter"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "ideal-gas",
+      "title": "理想气体",
+      "category": "热学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/ideal-gas"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "energy-forms-and-changes",
+      "title": "能量的形式与转化",
+      "category": "热学",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/energy-forms-and-changes"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "travoltage",
+      "title": "人体静电",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/travoltage"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "semiconductor",
+      "title": "半导体",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/semiconductor"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "conductivity",
+      "title": "导电性",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/conductivity"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "resistance-in-a-wire",
+      "title": "导线电阻",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/resistance-in-a-wire"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "radio-waves",
+      "title": "无线电波",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/radio-waves"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "ohms-law",
+      "title": "欧姆定律",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/ohms-law"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "balloons",
+      "title": "气球与静电",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/balloons"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "faradays-law",
+      "title": "法拉第定律",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/faradays-law"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "faraday",
+      "title": "法拉第电磁实验室",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/faraday"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "efield",
+      "title": "电场中的电荷",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/efield"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "electric-hockey",
+      "title": "电场曲棍球",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/electric-hockey"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "capacitor-lab",
+      "title": "电容器实验室",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/capacitor-lab"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "battery-resistor-circuit",
+      "title": "电池与电阻电路",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/battery-resistor-circuit"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "battery-voltage",
+      "title": "电池电压",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/battery-voltage"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "charges-and-fields-scala",
+      "title": "电荷与电场",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/charges-and-fields-scala"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "charges-and-fields",
+      "title": "电荷与电场",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/charges-and-fields"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "signal-circuit",
+      "title": "电路中的信号",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/signal-circuit"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "circuit-construction-kit",
+      "title": "电路搭建实验室",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/circuit-construction-kit"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "inside-magnets",
+      "title": "磁体内部",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/inside-magnets"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "radiating-charge",
+      "title": "辐射电荷",
+      "category": "电与磁",
+      "sources": [
+        {
+          "platform": "Flex",
+          "path": "simulations-flex/simulations/radiating-charge"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "optical-quantum-control",
+      "title": "光学量子控制",
+      "category": "近代物理",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/optical-quantum-control"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "photoelectric",
+      "title": "光电效应",
+      "category": "近代物理",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/photoelectric"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "molecules-and-light",
+      "title": "分子与光",
+      "category": "近代物理",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/molecules-and-light"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "rutherford-scattering",
+      "title": "卢瑟福散射",
+      "category": "近代物理",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/rutherford-scattering"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "build-an-atom",
+      "title": "搭建原子",
+      "category": "近代物理",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/build-an-atom"
+        },
+        {
+          "platform": "HTML",
+          "path": "simulations-html/simulations/build-an-atom"
+        }
+      ],
+      "status": "ready",
+      "reason": "已提供本地 HTML 兼容入口",
+      "url": "/phet/simulations/build-an-atom/build-an-atom.html?locale=zh-cn"
+    },
+    {
+      "id": "stern-gerlach",
+      "title": "斯特恩—盖拉赫实验",
+      "category": "近代物理",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/stern-gerlach"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "nuclear-physics",
+      "title": "核物理",
+      "category": "近代物理",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/nuclear-physics"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "mri",
+      "title": "核磁共振成像",
+      "category": "近代物理",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/mri"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "discharge-lamps",
+      "title": "气体放电灯",
+      "category": "近代物理",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/discharge-lamps"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "hydrogen-atom",
+      "title": "氢原子模型",
+      "category": "近代物理",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/hydrogen-atom"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "bound-states",
+      "title": "量子束缚态",
+      "category": "近代物理",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/bound-states"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "quantum-wave-interference",
+      "title": "量子波干涉",
+      "category": "近代物理",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/quantum-wave-interference"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "quantum-tunneling",
+      "title": "量子隧穿",
+      "category": "近代物理",
+      "sources": [
+        {
+          "platform": "Java",
+          "path": "simulations-java/simulations/quantum-tunneling"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    },
+    {
+      "id": "blackbody-spectrum",
+      "title": "黑体辐射光谱",
+      "category": "近代物理",
+      "sources": [
+        {
+          "platform": "Flash",
+          "path": "simulations-flash/simulations/blackbody-spectrum"
+        }
+      ],
+      "status": "pending",
+      "reason": "需要迁移原交互与物理模型，尚不能在浏览器运行"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "measuring-cylinder",
+  "title": "量筒：读取液体体积",
+  "category": "实验操作",
+  "description": "视线应与液体凹液面最低点水平。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "graduated-cylinder",
+      "type": "graduated-cylinder",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "eye2",
+      "type": "eye",
+      "placement": {
+        "relativeTo": "graduated-cylinder",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "量筒：读取液体体积",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

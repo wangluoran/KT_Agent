@@ -1,0 +1,56 @@
+{
+  "id": "ammeter-voltmeter",
+  "title": "电流表串联、电压表并联",
+  "category": "电与磁",
+  "description": "电流表串联测电流，电压表并联测电压。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "battery",
+      "type": "battery",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "resistor2",
+      "type": "resistor",
+      "placement": {
+        "relativeTo": "battery",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "meter3",
+      "type": "meter",
+      "placement": {
+        "relativeTo": "battery",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "meter4",
+      "type": "meter",
+      "placement": {
+        "relativeTo": "battery",
+        "relation": "above",
+        "gap": 145,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "电流表串联、电压表并联",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# ── KT-Agent 运行依赖 ──
+# 安装：pip install -r requirements.txt
+# 说明：torch 请按本机 CPU/GPU 选择版本；如仅 CPU，见 pip 官方指南。
+# 版本为本机实测通过的版本，可适当放宽。
+
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.7
+python-docx>=1.1
+pypdf>=4.0
+numpy>=1.26
+sympy>=1.12
+agentscope>=2.0
+httpx>=0.27
+python-multipart>=0.0.9
+PyMySQL[rsa]>=1.1,<2
+
+# 知识追踪模型推理（CPU 版亦可）
+torch>=2.2

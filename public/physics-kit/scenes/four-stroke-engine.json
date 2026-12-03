@@ -1,0 +1,55 @@
+{
+  "id": "four-stroke-engine",
+  "title": "四冲程内燃机",
+  "category": "光、热与声",
+  "description": "吸气、压缩、做功、排气四个冲程依次发生。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "engine-cylinder",
+      "type": "engine-cylinder",
+      "placement": {
+        "region": "upper-left"
+      },
+      "state": "吸气",
+      "label": "吸气"
+    },
+    {
+      "id": "engine-cylinder2",
+      "type": "engine-cylinder",
+      "placement": {
+        "region": "upper-right"
+      },
+      "state": "压缩",
+      "label": "压缩"
+    },
+    {
+      "id": "engine-cylinder3",
+      "type": "engine-cylinder",
+      "placement": {
+        "region": "lower-left"
+      },
+      "state": "做功",
+      "label": "做功"
+    },
+    {
+      "id": "engine-cylinder4",
+      "type": "engine-cylinder",
+      "placement": {
+        "region": "lower-right"
+      },
+      "state": "排气",
+      "label": "排气"
+    }
+  ],
+  "annotations": [
+    {
+      "text": "四冲程内燃机",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

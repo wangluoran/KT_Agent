@@ -1,0 +1,46 @@
+{
+  "id": "electric-car-energy",
+  "title": "电动汽车与能量回收",
+  "category": "能量与工程实践",
+  "description": "电池电能驱动车轮，制动时部分机械能可回收到电池。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "battery",
+      "type": "battery",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "car2",
+      "type": "car",
+      "placement": {
+        "relativeTo": "battery",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "motor3",
+      "type": "motor",
+      "placement": {
+        "relativeTo": "battery",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "电动汽车与能量回收",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

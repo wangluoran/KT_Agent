@@ -1,0 +1,46 @@
+{
+  "id": "dragon-bone-waterwheel",
+  "title": "龙骨水车：链传动与杠杆",
+  "category": "能量与工程实践",
+  "description": "人力经轮轴与链传动提升水流，体现机械能传递。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "person",
+      "type": "person",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "water-wheel2",
+      "type": "water-wheel",
+      "placement": {
+        "relativeTo": "person",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "vessel3",
+      "type": "vessel",
+      "placement": {
+        "relativeTo": "person",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "龙骨水车：链传动与杠杆",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

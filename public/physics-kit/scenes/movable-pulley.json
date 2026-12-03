@@ -1,0 +1,97 @@
+{
+  "id": "movable-pulley",
+  "title": "动滑轮：承重与自由端",
+  "description": "绳一端固定在支架，绕过动滑轮下侧；负载挂在滑轮轴上。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "ceiling",
+      "type": "ceiling",
+      "length": 660,
+      "placement": {
+        "region": "top",
+        "align": "center",
+        "margin": 58
+      }
+    },
+    {
+      "id": "P",
+      "type": "pulley",
+      "radius": 45,
+      "fixed": false,
+      "placement": {
+        "region": "center",
+        "align": "center",
+        "margin": 120
+      }
+    },
+    {
+      "id": "A",
+      "type": "block",
+      "mass": 6,
+      "width": 82,
+      "height": 54,
+      "hangingFrom": {
+        "node": "P",
+        "anchor": "axle",
+        "drop": 86,
+        "attachAnchor": "top"
+      }
+    },
+    {
+      "id": "endLabel",
+      "type": "text",
+      "text": "自由端 F",
+      "fontSize": 16,
+      "color": "#2c9674",
+      "placement": {
+        "relativeTo": "P",
+        "relation": "rightOf",
+        "gap": 100,
+        "align": "axis"
+      }
+    }
+  ],
+  "ropes": [
+    {
+      "id": "r1",
+      "type": "pulley-wrap",
+      "pulley": "P",
+      "wrap": "bottom",
+      "fixedEnd": {
+        "node": "ceiling"
+      },
+      "fixedSide": "left",
+      "freeEndDrop": 22
+    }
+  ],
+  "connectors": [
+    {
+      "from": "P.axle",
+      "to": "A.top",
+      "route": "direct",
+      "color": "#718096",
+      "strokeWidth": 2.5
+    }
+  ],
+  "forces": [
+    {
+      "on": "A",
+      "type": "gravity",
+      "anchor": "bottom",
+      "label": "G",
+      "length": 62
+    }
+  ],
+  "annotations": [
+    {
+      "text": "动滑轮由两段绳共同承重",
+      "fontSize": 18,
+      "place": "top"
+    }
+  ],
+  "category": "力学与运动"
+}

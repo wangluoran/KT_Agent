@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>physics-kit · 初中物理图形组件库</title>
+<style>
+  :root{color-scheme:light;--ink:#243247;--muted:#718096;--line:#e2e8f0;--panel:#fff;--bg:#f4f7fb;--blue:#2f73c8;--bluebg:#e8f2ff}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,"Noto Sans SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.5}
+  header{background:linear-gradient(115deg,#142b48,#285a89);color:white;padding:24px clamp(18px,4vw,48px) 22px}
+  header .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#bfdbfe;font-weight:700}h1{font-size:clamp(24px,3vw,34px);margin:5px 0 8px;letter-spacing:-.025em}header p{max-width:850px;margin:0;color:#deebf8;font-size:14px}
+  main{max-width:1500px;margin:0 auto;padding:24px clamp(12px,2.5vw,34px) 44px}
+  .top-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,.9fr);gap:18px;align-items:start}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 8px #26364a08;overflow:hidden}
+  .panel-head{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:15px 17px;border-bottom:1px solid var(--line)}.panel-head h2{font-size:16px;margin:0}.panel-head small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+  .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid #edf1f6;background:#fbfcfe}
+  select,button{font:inherit;border-radius:8px;border:1px solid #cbd5e1;padding:8px 11px;background:white;color:var(--ink)}select{min-width:200px;max-width:100%}button{cursor:pointer;font-weight:600}button.primary{background:#245d94;color:white;border-color:#245d94}button:hover{filter:brightness(.98)}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .scene-frame{padding:12px;background:linear-gradient(180deg,#fbfdff,#f8fafc)}#sceneHost{width:100%;overflow:auto;min-height:260px;display:flex;align-items:center;justify-content:center}#sceneHost svg{display:block;width:100%;height:auto;max-height:70vh;border-radius:8px;background:white}
+  .scene-meta{padding:0 17px 13px;color:var(--muted);font-size:12px}.scene-meta strong{color:var(--ink)}
+  .editor-wrap{padding:13px 14px 15px}textarea{width:100%;height:380px;resize:vertical;border:1px solid #d5deea;border-radius:8px;background:#fbfdff;padding:12px;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#243247;tab-size:2}
+  .editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;align-items:center}.status{font-size:12px;color:var(--muted);margin-left:auto}.status.error{color:#b42318}.status.ok{color:#147d5b}
+  .subsection{margin-top:20px}.subsection-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:0 2px 10px}.subsection h2{font-size:19px;margin:0}.subsection p{margin:3px 0 0;color:var(--muted);font-size:12px}
+  .component-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:11px}.component-card{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden}.component-image{height:112px;display:flex;align-items:center;justify-content:center;background:#fff}.component-image svg{width:100%;height:112px;display:block}.component-caption{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:8px 10px;border-top:1px solid #eef2f7}.component-caption strong{font-size:12px}.component-caption code{font-size:10px;color:#64748b}
+  .anchor-table-wrap{max-height:240px;overflow:auto;padding:4px 14px 14px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #edf1f6;font-size:12px}th{color:#64748b;position:sticky;top:0;background:#fbfcfe}td code{font-size:11px;color:#285a89}
+  .note{margin-top:18px;padding:12px 14px;border:1px solid #d9e7f5;border-radius:10px;background:#f3f8ff;color:#35516f;font-size:12px}
+  @media(max-width:1000px){.top-grid{grid-template-columns:1fr}.editor-wrap textarea{height:270px}.component-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Semantic diagram renderer · v1.1.0</div>
+  <h1>physics-kit</h1>
+  <p>面向初中物理与生活情境的纯前端组件库。场景 JSON 描述实体、语义关系和约束；布局器负责相对布局、组件锚点、杠杆力臂、绳索、电路与光线示意。SVG 原生输出，无 CDN、无 npm、无服务端。</p>
+</header>
+<main>
+  <section class="top-grid">
+    <div class="panel">
+      <div class="panel-head"><div><h2>场景预览</h2><small>按知识板块组织的语义场景库，可切换并导出 SVG / JSON</small></div><span id="sceneCount" style="font-size:11px;color:#64748b">5 scenes</span></div>
+      <div class="controls">
+        <label for="sceneSelect" style="font-weight:600">场景</label>
+        <select id="sceneSelect" aria-label="选择物理场景"></select>
+        <button id="resetBtn" type="button">还原示例 JSON</button>
+        <button id="exportBtn" class="primary" type="button">导出 SVG</button><button id="exportJsonBtn" type="button">导出场景 JSON</button>
+      </div>
+      <div class="scene-frame"><div id="sceneHost" aria-live="polite"></div></div>
+      <div class="scene-meta" id="sceneDescription"></div>
+      <div class="panel-head"><div><h2>计算后的锚点</h2><small>节点位置由约束求得，非场景内手写坐标</small></div></div>
+      <div class="anchor-table-wrap"><table><thead><tr><th>节点</th><th>锚点</th><th>X</th><th>Y</th></tr></thead><tbody id="anchorRows"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h2>语义场景 JSON</h2><small>编辑参数或关系后点击“渲染 JSON”</small></div><span style="font-size:11px;color:#64748b">无节点像素坐标</span></div>
+      <div class="editor-wrap">
+        <textarea id="sceneJson" spellcheck="false" aria-label="场景 JSON 编辑器"></textarea>
+        <div class="editor-actions"><button id="renderBtn" class="primary" type="button">渲染 JSON</button><button id="copyExampleBtn" type="button">格式化 JSON</button><span id="status" class="status">就绪</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="subsection">
+    <div class="subsection-head"><div><h2>组件图元库</h2><p>85 个参数化图元参考图。每个类型均有独立 SVG 文件，并由同一渲染函数生成。</p></div><p id="componentCount">22 components</p></div>
+    <div id="componentGallery" class="component-grid"></div>
+  </section>
+  <div class="note"><strong>快速验证：</strong>选择“杠杆原理与力臂”，修改杠杆的 <code>length</code> 或 <code>angle</code> 后点击“渲染 JSON”；杆端锚点、作用线投影和虚线力臂会重新计算。也可按类别浏览 125 个场景，或导出当前场景 JSON 和 SVG。所有场景均未在节点上写入 <code>x / y</code> 像素坐标。</div>
+</main>
+<script src="physics-kit.js"></script>
+<script>
+(function(){
+  'use strict';
+  const PK=window.PhysicsKit;
+  const $=id=>document.getElementById(id);
+  const select=$('sceneSelect'),jsonBox=$('sceneJson'),host=$('sceneHost'),status=$('status');
+  let currentSceneId='lever-principle',currentScene=null,currentSvg='';
+  const clone=v=>JSON.parse(JSON.stringify(v));
+  function setStatus(msg,kind=''){status.textContent=msg;status.className='status '+kind;}
+  function fillSelect(){
+    select.innerHTML='';
+    const groups={};
+    for(const [id,scene] of Object.entries(PK.scenes)) (groups[scene.category||'其他场景'] ||= []).push([id,scene]);
+    for(const category of Object.keys(groups).sort((a,b)=>a.localeCompare(b,'zh-CN'))){
+      const group=document.createElement('optgroup');group.label=category;
+      groups[category].sort((a,b)=>(a[1].title||a[0]).localeCompare(b[1].title||b[0],'zh-CN'));
+      for(const [id,scene] of groups[category]){const o=document.createElement('option');o.value=id;o.textContent=scene.title||id;group.appendChild(o);}
+      select.appendChild(group);
+    }
+    select.value=currentSceneId;
+    $('sceneCount').textContent=Object.keys(PK.scenes).length+' scenes';
+    $('componentCount').textContent=PK.components.length+' components';
+  }
+  function drawAnchorRows(layout){const rows=[];for(const [id,node] of Object.entries(layout.rendered)){for(const [name,p] of Object.entries(node.anchors)){if(name.startsWith('_'))continue;rows.push(`<tr><td><code>${escapeHtml(id)}</code></td><td>${escapeHtml(name)}</td><td>${Number(p[0]).toFixed(1)}</td><td>${Number(p[1]).toFixed(1)}</td></tr>`);}}$('anchorRows').innerHTML=rows.join('');}
+  function escapeHtml(s){return String(s).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));}
+  function render(scene,source='editor'){
+    try{
+      const errs=PK.validateScene(scene);if(errs.length)throw new Error(errs.join('；'));
+      const result=PK.renderScene(scene,{strict:true});currentScene=clone(scene);currentSvg=result.svg;host.innerHTML=result.svg;
+      $('sceneDescription').innerHTML='<strong>'+escapeHtml(scene.title||scene.id||'自定义场景')+'</strong> · '+escapeHtml(scene.category||'自定义')+' · '+escapeHtml(scene.description||'自定义语义场景');
+      drawAnchorRows(result.layout);if(source!=='editor')jsonBox.value=JSON.stringify(scene,null,2);setStatus('渲染成功 · '+Object.keys(result.layout.rendered).length+' 个节点','ok');
+    }catch(e){setStatus('渲染失败：'+e.message,'error');}
+  }
+  function chooseScene(id){currentSceneId=id;render(clone(PK.scenes[id]),'builtin');}
+  function downloadSvg(){if(!currentSvg)return;const blob=new Blob([currentSvg],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(currentScene&&currentScene.id||'physics-scene')+'.svg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  function downloadSceneJson(){if(!currentScene)return;const blob=new Blob([JSON.stringify(currentScene,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(currentScene.id||'physics-scene')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  function fillGallery(){const grid=$('componentGallery');grid.innerHTML='';for(const type of PK.components){const meta=PK.manifest.components.find(c=>c.id===type);const card=document.createElement('article');card.className='component-card';const img=document.createElement('div');img.className='component-image';img.innerHTML=PK.gallerySvg(type);const cap=document.createElement('div');cap.className='component-caption';cap.innerHTML='<strong>'+escapeHtml(meta.label)+'</strong><code>'+escapeHtml(type)+'</code>';card.append(img,cap);grid.appendChild(card);}}
+  select.addEventListener('change',()=>chooseScene(select.value));
+  $('resetBtn').addEventListener('click',()=>chooseScene(select.value));
+  $('renderBtn').addEventListener('click',()=>{try{render(JSON.parse(jsonBox.value),'editor');}catch(e){setStatus('JSON 解析失败：'+e.message,'error');}});
+  $('copyExampleBtn').addEventListener('click',()=>{try{jsonBox.value=JSON.stringify(JSON.parse(jsonBox.value),null,2);setStatus('JSON 已格式化','ok');}catch(e){setStatus('JSON 解析失败：'+e.message,'error');}});
+  $('exportBtn').addEventListener('click',downloadSvg);
+  $('exportJsonBtn').addEventListener('click',downloadSceneJson);
+  fillSelect();fillGallery();chooseScene(currentSceneId);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "id": "optics.refraction",
+  "label": "空气与水的折射光路",
+  "kind": "refraction",
+  "keywords": ["折射", "法线", "折射角", "入射角"],
+  "when": "绘制空气与水界面的折射光路，包含虚线法线、带箭头的光线、入射角与折射角。用 direction 指定传播方向。",
+  "params": {
+    "direction": {"type": "enum", "values": ["air_to_water", "water_to_air"], "default": "air_to_water"},
+    "angle": {"type": "number", "min": 5, "max": 45, "default": 40}
+  },
+  "checks": ["法线垂直界面且无箭头", "空气中光线与法线的夹角大于水中的夹角", "箭头体现传播方向", "角度由折射定律计算"]
+}

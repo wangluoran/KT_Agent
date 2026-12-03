@@ -1,0 +1,19 @@
+{
+  "id": "pulley.incline",
+  "label": "斜面滑轮组",
+  "kind": "pulley",
+  "mode": "incline",
+  "view": "scene",
+  "keywords": ["斜面滑轮", "斜面滑轮组", "斜面与滑轮", "斜面上的绳子和滑轮"],
+  "when": "斜面上的物体通过绕过顶端滑轮的绳子与悬挂物相连，用于连接体或斜面机械题。",
+  "params": {
+    "angle": {"type": "number", "default": 30, "min": 1, "max": 80, "label": "倾角（度）"},
+    "length": {"type": "number", "default": 7, "min": 1, "max": 20, "label": "斜面长度"},
+    "mass_a": {"type": "number", "default": 4, "min": 0.1, "max": 1000, "label": "斜面上物体质量（kg）"},
+    "mass_b": {"type": "number", "default": 4, "min": 0.1, "max": 1000, "label": "悬挂物质量（kg）"},
+    "at": {"type": "number", "default": 55, "min": 5, "max": 95, "label": "斜面上物体的位置（%）"},
+    "friction": {"type": "boolean", "default": true, "label": "是否画摩擦"}
+  },
+  "example": {"angle": 30, "length": 7, "mass_a": 4, "mass_b": 4},
+  "checks": ["绳子沿斜面", "绕过顶端滑轮", "悬挂物在滑轮右侧", "斜面与滑轮连接一致"]
+}

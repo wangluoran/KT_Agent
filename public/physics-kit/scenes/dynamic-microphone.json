@@ -1,0 +1,36 @@
+{
+  "id": "dynamic-microphone",
+  "title": "动圈式话筒：声转电",
+  "category": "电与磁",
+  "description": "声波带动线圈切割磁感线，产生感应电流。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "microphone",
+      "type": "microphone",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "magnet2",
+      "type": "magnet",
+      "placement": {
+        "relativeTo": "microphone",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "动圈式话筒：声转电",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

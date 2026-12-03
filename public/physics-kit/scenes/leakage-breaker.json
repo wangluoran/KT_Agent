@@ -1,0 +1,46 @@
+{
+  "id": "leakage-breaker",
+  "title": "漏电保护器动作原理",
+  "category": "电与磁",
+  "description": "检测火线与零线电流差，异常时切断电源。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "breaker",
+      "type": "breaker",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "person2",
+      "type": "person",
+      "placement": {
+        "relativeTo": "breaker",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "outlet3",
+      "type": "outlet",
+      "placement": {
+        "relativeTo": "breaker",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "漏电保护器动作原理",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

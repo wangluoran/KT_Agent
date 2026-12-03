@@ -1,0 +1,15 @@
+{
+  "id": "circuit.parallel",
+  "label": "并联电路",
+  "kind": "circuit",
+  "mode": "parallel",
+  "keywords": ["并联", "并联电路", "并联电阻", "支路"],
+  "when": "两个电阻并列连接在电源两端，有多条电流路径；适合讲并联电压相等、总电阻倒数相加。",
+  "params": {
+    "r1": {"type": "number", "default": 10, "min": 1, "max": 10000, "label": "R1 阻值（Ω）"},
+    "r2": {"type": "number", "default": 20, "min": 1, "max": 10000, "label": "R2 阻值（Ω）"},
+    "voltage": {"type": "number", "default": 6, "min": 0.5, "max": 220, "label": "电源电压（V）"}
+  },
+  "example": {"r1": 10, "r2": 20, "voltage": 6},
+  "checks": ["两个电阻并列", "有两条支路", "节点清楚", "回路闭合"]
+}

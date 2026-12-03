@@ -1,0 +1,56 @@
+{
+  "id": "suction-hook",
+  "title": "吸盘挂钩：大气压力与重力",
+  "category": "力学与运动",
+  "description": "吸盘压紧墙面，挂钩所受重力竖直向下。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "suction-cup",
+      "type": "suction-cup",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "block2",
+      "type": "block",
+      "placement": {
+        "relativeTo": "suction-cup",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "吸盘挂钩：大气压力与重力",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "forces": [
+    {
+      "on": "suction-cup",
+      "anchor": "wallContact",
+      "vector": [
+        -62,
+        0
+      ],
+      "label": "F大气",
+      "color": "#2f73c8"
+    },
+    {
+      "on": "suction-cup",
+      "anchor": "hook",
+      "type": "gravity",
+      "label": "G",
+      "length": 58,
+      "color": "#d94c4c"
+    }
+  ]
+}

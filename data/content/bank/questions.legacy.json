@@ -1,0 +1,299 @@
+[
+ {
+  "id": "Q_520a8b82ff",
+  "text": "一个质量为2kg的物体，受到一个大小为10N的水平力作用，求物体的加速度大小。",
+  "options": [
+   "2 m/s²",
+   "5 m/s²",
+   "10 m/s²",
+   "20 m/s²"
+  ],
+  "answer": "B",
+  "explanation": "根据牛顿第二定律F=ma，a=F/m=10N/2kg=5 m/s²。",
+  "concepts": [
+   "牛顿第二定律",
+   "加速度计算"
+  ],
+  "difficulty": 0.5,
+  "exercise_id": "",
+  "course_id": "",
+  "source": "llm-auto",
+  "created": ""
+ },
+ {
+  "id": "Q_ba41de7b43",
+  "text": "质量为3kg的物体在水平面上以2 m/s²的加速度运动，若忽略摩擦力，求作用在物体上的合力大小。",
+  "options": [
+   "1.5 N",
+   "3 N",
+   "6 N",
+   "9 N"
+  ],
+  "answer": "C",
+  "explanation": "由F=ma，合力F=3kg×2 m/s²=6N。",
+  "concepts": [
+   "牛顿第二定律",
+   "合力计算"
+  ],
+  "difficulty": 0.5,
+  "exercise_id": "",
+  "course_id": "",
+  "source": "llm-auto",
+  "created": ""
+ },
+ {
+  "id": "Q_c02e2e9db7",
+  "text": "一个物体受到两个力：F1=12N向东，F2=5N向西，若物体质量为4kg，求物体的加速度大小和方向。",
+  "options": [
+   "1.75 m/s² 向东",
+   "1.75 m/s² 向西",
+   "3 m/s² 向东",
+   "4.25 m/s² 向东"
+  ],
+  "answer": "A",
+  "explanation": "合力F=F1-F2=12-5=7N（向东），加速度a=F/m=7/4=1.75 m/s²，方向向东。",
+  "concepts": [
+   "牛顿第二定律",
+   "力的合成",
+   "加速度方向"
+  ],
+  "difficulty": 0.5,
+  "exercise_id": "",
+  "course_id": "",
+  "source": "llm-auto",
+  "created": ""
+ },
+ {
+  "id": "Q_455ac18479",
+  "text": "质量为5kg的物体，在合力作用下从静止开始运动，经过3秒速度达到6 m/s，求合力的大小。",
+  "options": [
+   "10 N",
+   "15 N",
+   "18 N",
+   "30 N"
+  ],
+  "answer": "A",
+  "explanation": "加速度a=(v-v0)/t=(6-0)/3=2 m/s²，合力F=ma=5×2=10N。",
+  "concepts": [
+   "牛顿第二定律",
+   "匀变速运动",
+   "加速度计算"
+  ],
+  "difficulty": 0.5,
+  "exercise_id": "",
+  "course_id": "",
+  "source": "llm-auto",
+  "created": ""
+ },
+ {
+  "id": "Q_14404c39ab",
+  "text": "一个质量为0.5kg的物体，受到一个与运动方向相反的阻力，大小为2N，同时受到一个向前驱动力6N，求物体的加速度大小。",
+  "options": [
+   "4 m/s²",
+   "8 m/s²",
+   "12 m/s²",
+   "16 m/s²"
+  ],
+  "answer": "B",
+  "explanation": "合力F=6-2=4N，a=F/m=4/0.5=8 m/s²。",
+  "concepts": [
+   "牛顿第二定律",
+   "力的合成",
+   "加速度计算"
+  ],
+  "difficulty": 0.5,
+  "exercise_id": "",
+  "course_id": "",
+  "source": "llm-auto",
+  "created": ""
+ },
+ {
+  "id": "Q_7102dea608",
+  "text": "两个点电荷 q₁=2×10⁻⁶ C、q₂=4×10⁻⁶ C，相距 0.3 m，它们之间的静电力大小为多少？（k=9×10⁹ N·m²/C²）",
+  "options": [
+   "0.8 N",
+   "0.4 N",
+   "1.6 N",
+   "8 N"
+  ],
+  "answer": "0.8 N",
+  "explanation": "由库仑定律 F=kq₁q₂/r²=9×10⁹×2×10⁻⁶×4×10⁻⁶/0.3²=0.8 N。",
+  "concepts": [
+   "库仑定律",
+   "静电场"
+  ],
+  "difficulty": 0.35,
+  "exercise_id": "",
+  "course_id": "",
+  "source": "tutor-quiz",
+  "created": ""
+ },
+ {
+  "id": "Q_8aff5914fe",
+  "text": "一个电荷量 q=2×10⁻⁶ C 的点电荷，在电场中某点受到的电场力为 2×10⁻⁴ N，则该点的电场强度为多少？",
+  "options": [
+   "100 N/C",
+   "50 N/C",
+   "200 N/C",
+   "0.01 N/C"
+  ],
+  "answer": "100 N/C",
+  "explanation": "E=F/q=2×10⁻⁴÷(2×10⁻⁶)=100 N/C。场强由电场本身决定，与试探电荷无关。",
+  "concepts": [
+   "电场强度",
+   "静电场"
+  ],
+  "difficulty": 0.4,
+  "exercise_id": "",
+  "course_id": "",
+  "source": "tutor-quiz",
+  "created": ""
+ },
+ {
+  "id": "Q_7a9dd8b527",
+  "text": "关于电场线和等势面，下列说法正确的是？",
+  "options": [
+   "电场线是电荷在电场中运动的轨迹",
+   "沿电场线方向电势逐渐降低",
+   "等势面上各点的电场强度一定相等",
+   "电场线在空间中可能相交"
+  ],
+  "answer": "沿电场线方向电势逐渐降低",
+  "explanation": "电场线是假想曲线，不一定是运动轨迹；等势面上各点电势相等但场强不一定相等；电场线不相交（否则同一点有两个场强方向）。",
+  "concepts": [
+   "电场线",
+   "等势面"
+  ],
+  "difficulty": 0.5,
+  "exercise_id": "",
+  "course_id": "",
+  "source": "tutor-quiz",
+  "created": ""
+ },
+ {
+  "id": "Q_e686b20933",
+  "text": "在匀强电场中，场强 E=200 N/C，沿电场强度方向两点间距离 d=0.1 m，则这两点间的电势差 U 为多少？",
+  "options": [
+   "20 V",
+   "2000 V",
+   "2 V",
+   "0.02 V"
+  ],
+  "answer": "20 V",
+  "explanation": "匀强电场中 U=Ed=200×0.1=20 V。",
+  "concepts": [
+   "电势差",
+   "匀强电场"
+  ],
+  "difficulty": 0.55,
+  "exercise_id": "",
+  "course_id": "",
+  "source": "tutor-quiz",
+  "created": ""
+ },
+ {
+  "id": "Q_8db1b0a852",
+  "text": "一个正电荷只在电场力作用下，从电势高的位置移到电势低的位置，则：",
+  "options": [
+   "电场力做正功，电势能增大",
+   "电场力做正功，电势能减小",
+   "电场力做负功，电势能减小",
+   "电场力不做功，电势能不变"
+  ],
+  "answer": "电场力做正功，电势能减小",
+  "explanation": "正电荷受电场力方向与场强方向一致，由高电势移向低电势时沿电场力方向移动，电场力做正功，电势能减小。",
+  "concepts": [
+   "电势能",
+   "电场力做功"
+  ],
+  "difficulty": 0.6,
+  "exercise_id": "",
+  "course_id": "",
+  "source": "tutor-quiz",
+  "created": ""
+ },
+ {
+  "id": "Q_6daea85449",
+  "text": "函数 f(x) 在点 x₀ 处的导数 f'(x₀) 的定义式是？",
+  "options": [
+   "lim(Δx→0) [f(x₀+Δx)-f(x₀)]/Δx",
+   "lim(Δx→0) [f(x₀+Δx)-f(x₀)]",
+   "[f(x₀+Δx)-f(x₀)]/Δx",
+   "lim(x→x₀) f(x)"
+  ],
+  "answer": "lim(Δx→0) [f(x₀+Δx)-f(x₀)]/Δx",
+  "explanation": "导数是平均变化率 f 的差除以 Δx 在 Δx→0 时的极限，即瞬时变化率（切线斜率）。只写分式是平均变化率，不取极限就不是导数。",
+  "concepts": [
+   "导数定义",
+   "极限"
+  ],
+  "difficulty": 0.3,
+  "exercise_id": "",
+  "course_id": "",
+  "source": "tutor-quiz",
+  "created": ""
+ },
+ {
+  "id": "Q_9a811250d1",
+  "text": "关于「可导」与「连续」的关系，下列说法正确的是？",
+  "options": [
+   "连续必可导",
+   "可导必连续",
+   "可导与连续没有关系",
+   "函数不连续也可能可导"
+  ],
+  "answer": "可导必连续",
+  "explanation": "可导 ⇒ 连续 ⇒ 极限存在，但连续不一定可导。如 y=|x| 在 x=0 连续却不可导（左右导数不相等）。",
+  "concepts": [
+   "可导与连续",
+   "极限"
+  ],
+  "difficulty": 0.5,
+  "exercise_id": "",
+  "course_id": "",
+  "source": "tutor-quiz",
+  "created": ""
+ },
+ {
+  "id": "Q_3b7b453beb",
+  "text": "用导数定义求 f(x)=x² 在 x=1 处的导数，结果为？",
+  "options": [
+   "1",
+   "2",
+   "0",
+   "1/2"
+  ],
+  "answer": "2",
+  "explanation": "lim(Δx→0)[(1+Δx)²-1]/Δx = lim(Δx→0)(2Δx+Δx²)/Δx = lim(Δx→0)(2+Δx) = 2。先约分 Δx 再取极限，避免 0/0。",
+  "concepts": [
+   "导数定义",
+   "极限计算"
+  ],
+  "difficulty": 0.5,
+  "exercise_id": "",
+  "course_id": "",
+  "source": "tutor-quiz",
+  "created": ""
+ },
+ {
+  "id": "Q_cad1fbdd0f",
+  "text": "极限 lim(h→0) [f(3+h)-f(3)]/h 表示的是？",
+  "options": [
+   "f(3)",
+   "f'(3)",
+   "f'(h)",
+   "常数 3"
+  ],
+  "answer": "f'(3)",
+  "explanation": "这正是导数定义式中 x₀=3、Δx 记作 h 的形式，所以它表示函数在 x=3 处的导数 f'(3)。",
+  "concepts": [
+   "导数定义",
+   "极限"
+  ],
+  "difficulty": 0.4,
+  "exercise_id": "",
+  "course_id": "",
+  "source": "tutor-quiz",
+  "created": ""
+ }
+]

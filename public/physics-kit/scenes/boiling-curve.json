@@ -1,0 +1,46 @@
+{
+  "id": "boiling-curve",
+  "title": "水沸腾实验温度曲线",
+  "category": "光、热与声",
+  "description": "持续吸热但沸腾期间水温近似保持不变。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "waveform",
+      "type": "waveform",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "beaker2",
+      "type": "beaker",
+      "placement": {
+        "relativeTo": "waveform",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "burner3",
+      "type": "burner",
+      "placement": {
+        "relativeTo": "beaker2",
+        "relation": "below",
+        "gap": 115,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "水沸腾实验温度曲线",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

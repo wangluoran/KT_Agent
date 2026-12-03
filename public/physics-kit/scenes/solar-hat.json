@@ -1,0 +1,46 @@
+{
+  "id": "solar-hat",
+  "title": "太阳能凉帽：光伏驱动风扇",
+  "category": "能量与工程实践",
+  "description": "光能经太阳能电池转为电能，再转为风扇的机械能。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "solar-panel",
+      "type": "solar-panel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "motor2",
+      "type": "motor",
+      "placement": {
+        "relativeTo": "solar-panel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "fan3",
+      "type": "fan",
+      "placement": {
+        "relativeTo": "solar-panel",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "太阳能凉帽：光伏驱动风扇",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "mobile-crane",
+  "title": "汽车吊伸缩臂与滑轮组",
+  "category": "力学与运动",
+  "description": "汽车底盘、伸缩吊臂、端部滑轮和吊重的语义示意。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "truck",
+      "type": "car",
+      "placement": {
+        "region": "bottom",
+        "margin": 76
+      }
+    },
+    {
+      "id": "boom",
+      "type": "lever",
+      "length": 440,
+      "thickness": 12,
+      "angle": -12,
+      "params": {
+        "length": 440,
+        "thickness": 12,
+        "angle": -12
+      },
+      "placement": {
+        "region": "upper-right",
+        "margin": 110
+      }
+    },
+    {
+      "id": "tipPulley",
+      "type": "pulley",
+      "radius": 28,
+      "fixed": true,
+      "params": {
+        "radius": 28,
+        "fixed": true
+      },
+      "placement": {
+        "relativeTo": "truck",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      },
+      "attach": {
+        "to": "boom",
+        "at": 0.94,
+        "attachAnchor": "mount"
+      }
+    },
+    {
+      "id": "load",
+      "type": "block",
+      "width": 72,
+      "height": 54,
+      "mass": 4,
+      "label": "吊重",
+      "params": {
+        "width": 72,
+        "height": 54,
+        "mass": 4,
+        "label": "吊重"
+      },
+      "placement": {
+        "relativeTo": "boom",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      },
+      "hangingFrom": {
+        "node": "tipPulley",
+        "anchor": "right",
+        "drop": 156,
+        "attachAnchor": "top"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "汽车吊伸缩臂与滑轮组",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "ropes": [
+    {
+      "id": "lifting-rope",
+      "type": "pulley-wrap",
+      "pulley": "tipPulley",
+      "wrap": "top",
+      "fixedSide": "left",
+      "freeEnd": "load.top"
+    }
+  ]
+}

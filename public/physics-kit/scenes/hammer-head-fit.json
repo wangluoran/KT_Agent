@@ -1,0 +1,36 @@
+{
+  "id": "hammer-head-fit",
+  "title": "锤头套紧：撞击与惯性",
+  "category": "力学与运动",
+  "description": "手柄撞击地面时，锤头由于惯性相对运动而更紧密地套合。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "lever",
+      "type": "lever",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "block2",
+      "type": "block",
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "锤头套紧：撞击与惯性",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

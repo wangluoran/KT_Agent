@@ -1,0 +1,46 @@
+{
+  "id": "siphon-cup",
+  "title": "虹吸现象：公道杯/鱼菜共生",
+  "category": "能量与工程实践",
+  "description": "连续充液的弯管在出口较低时产生虹吸流动。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "teapot",
+      "type": "teapot",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "pipe2",
+      "type": "pipe",
+      "placement": {
+        "relativeTo": "teapot",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "vessel3",
+      "type": "vessel",
+      "placement": {
+        "relativeTo": "teapot",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "虹吸现象：公道杯/鱼菜共生",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

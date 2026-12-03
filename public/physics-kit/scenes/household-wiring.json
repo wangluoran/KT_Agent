@@ -1,0 +1,46 @@
+{
+  "id": "household-wiring",
+  "title": "家庭电路：火线、零线、地线",
+  "category": "电与磁",
+  "description": "火线与零线供电，保护接地用于降低触电风险。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "outlet",
+      "type": "outlet",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "plug2",
+      "type": "plug",
+      "placement": {
+        "relativeTo": "outlet",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "lamp-house3",
+      "type": "lamp-house",
+      "placement": {
+        "relativeTo": "outlet",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "家庭电路：火线、零线、地线",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

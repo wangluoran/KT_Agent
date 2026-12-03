@@ -1,0 +1,36 @@
+{
+  "id": "melting-curve",
+  "title": "晶体熔化/凝固温度曲线",
+  "category": "光、热与声",
+  "description": "温度随时间变化，熔化过程中出现平台。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "waveform",
+      "type": "waveform",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "thermometer2",
+      "type": "thermometer",
+      "placement": {
+        "relativeTo": "waveform",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "晶体熔化/凝固温度曲线",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

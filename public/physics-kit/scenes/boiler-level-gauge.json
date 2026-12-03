@@ -1,0 +1,46 @@
+{
+  "id": "boiler-level-gauge",
+  "title": "锅炉水位计",
+  "category": "力学与运动",
+  "description": "外部玻璃水位计与锅炉水腔连通，显示液面高度。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "vessel",
+      "type": "vessel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "pipe2",
+      "type": "pipe",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "vessel3",
+      "type": "vessel",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "锅炉水位计",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

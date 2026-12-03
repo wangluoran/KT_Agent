@@ -1,0 +1,127 @@
+{
+  "id": "tower-crane",
+  "title": "塔式起重机与配重",
+  "category": "力学与运动",
+  "description": "起重臂、塔身、配重、端部滑轮和吊重的语义示意。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "boom",
+      "type": "lever",
+      "length": 520,
+      "thickness": 12,
+      "params": {
+        "length": 520,
+        "thickness": 12
+      },
+      "placement": {
+        "region": "top",
+        "margin": 92
+      }
+    },
+    {
+      "id": "mast",
+      "type": "retort-stand",
+      "width": 110,
+      "height": 260,
+      "params": {
+        "width": 110,
+        "height": 260
+      },
+      "placement": {
+        "relativeTo": "boom",
+        "relation": "below",
+        "gap": 0,
+        "align": "axis",
+        "anchor": "rodTop"
+      }
+    },
+    {
+      "id": "counterweight",
+      "type": "block",
+      "width": 76,
+      "height": 56,
+      "mass": "配重",
+      "label": "配重",
+      "params": {
+        "width": 76,
+        "height": 56,
+        "mass": "配重",
+        "label": "配重"
+      },
+      "placement": {
+        "relativeTo": "boom",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "tipPulley",
+      "type": "pulley",
+      "radius": 30,
+      "fixed": true,
+      "params": {
+        "radius": 30,
+        "fixed": true
+      },
+      "placement": {
+        "relativeTo": "boom",
+        "relation": "above",
+        "gap": 145,
+        "align": "axis"
+      },
+      "attach": {
+        "to": "boom",
+        "at": 0.94,
+        "attachAnchor": "mount"
+      }
+    },
+    {
+      "id": "load",
+      "type": "block",
+      "width": 70,
+      "height": 54,
+      "mass": 4,
+      "label": "吊重",
+      "params": {
+        "width": 70,
+        "height": 54,
+        "mass": 4,
+        "label": "吊重"
+      },
+      "placement": {
+        "relativeTo": "boom",
+        "relation": "below",
+        "gap": 145,
+        "align": "axis"
+      },
+      "hangingFrom": {
+        "node": "tipPulley",
+        "anchor": "right",
+        "drop": 156,
+        "attachAnchor": "top"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "塔式起重机与配重",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "ropes": [
+    {
+      "id": "lifting-rope",
+      "type": "pulley-wrap",
+      "pulley": "tipPulley",
+      "wrap": "top",
+      "fixedSide": "left",
+      "freeEnd": "load.top"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ship-buoyancy",
+  "title": "轮船：空心法增大排水体积",
+  "category": "力学与运动",
+  "description": "船体排开足够多的水后，浮力可与重力平衡。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "boat",
+      "type": "boat",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "vessel2",
+      "type": "vessel",
+      "placement": {
+        "relativeTo": "boat",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "轮船：空心法增大排水体积",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "forces": [
+    {
+      "on": "boat",
+      "type": "gravity",
+      "anchor": "center",
+      "label": "G",
+      "length": 58,
+      "color": "#d94c4c"
+    },
+    {
+      "on": "boat",
+      "type": "normal-up",
+      "anchor": "center",
+      "label": "F浮",
+      "length": 58,
+      "color": "#2c9674"
+    }
+  ]
+}

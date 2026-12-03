@@ -1,0 +1,36 @@
+{
+  "id": "teapot-vessels",
+  "title": "茶壶：壶身与壶嘴连通",
+  "category": "力学与运动",
+  "description": "壶嘴和壶身的液面受连通器规律约束。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "teapot",
+      "type": "teapot",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "text2",
+      "type": "text",
+      "placement": {
+        "relativeTo": "teapot",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "茶壶：壶身与壶嘴连通",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

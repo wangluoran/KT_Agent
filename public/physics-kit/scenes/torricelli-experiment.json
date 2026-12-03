@@ -1,0 +1,46 @@
+{
+  "id": "torricelli-experiment",
+  "title": "托里拆利实验",
+  "category": "力学与运动",
+  "description": "水银柱高度反映大气压强；上方为近似真空区。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "vessel",
+      "type": "vessel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "pipe2",
+      "type": "pipe",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "text3",
+      "type": "text",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "托里拆利实验",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

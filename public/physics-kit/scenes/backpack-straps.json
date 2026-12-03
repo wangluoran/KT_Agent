@@ -1,0 +1,46 @@
+{
+  "id": "backpack-straps",
+  "title": "书包宽背带",
+  "category": "力学与运动",
+  "description": "宽背带增大接触面积，减小肩部压强。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "person",
+      "type": "person",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "block2",
+      "type": "block",
+      "placement": {
+        "relativeTo": "person",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "书包宽背带",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "forces": [
+    {
+      "on": "person",
+      "anchor": "bottom",
+      "type": "gravity",
+      "label": "F压",
+      "length": 55,
+      "color": "#d94c4c"
+    }
+  ]
+}

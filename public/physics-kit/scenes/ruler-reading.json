@@ -1,0 +1,36 @@
+{
+  "id": "ruler-reading",
+  "title": "刻度尺估读",
+  "category": "实验操作",
+  "description": "读数包含准确刻度与估读位，读数前先认清零刻度。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "ruler",
+      "type": "ruler",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "block2",
+      "type": "block",
+      "placement": {
+        "relativeTo": "ruler",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "刻度尺估读",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

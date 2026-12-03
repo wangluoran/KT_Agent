@@ -1,0 +1,72 @@
+# Secrets and local service configuration
+.env
+config/storage.local.json
+config/storage-admin.local.json
+config/mysql.local.ini
+config/qdrant.local.yaml
+
+# Local databases, users, migrations, sessions, generated lessons and uploads
+data/users.json
+data/classes.json
+data/sessions.json
+data/settings.json
+data/model_config.json
+data/mysql/
+data/qdrant/
+data/runtime/
+data/classroom/
+data/students/
+data/memory/
+data/tutor_sessions/
+data/experiment-sessions/
+data/experiment-artifacts/
+data/content/generated/
+data/content/history/
+data/figures_cache/
+data/physics_kit_cache/
+data/emb_cache.json
+data/evolution_log.json
+data/analytics_cache.json
+runtime/storage-pids.json
+.qdrant-initialized
+
+# Installed local services and large source handoff bundles
+.tools/
+_phet_pkg/
+handoff/PhET-71-physics-sources-and-requirements.zip
+handoff/PhET-71-physics-sources-and-requirements.zip.sha256
+handoff/
+qdrant-*-pc-windows-msvc.zip
+config/experiment-runtimes.json
+
+# Uploaded PhET font and local runtime files
+public/vendor/fonts/local-chinese.ttf
+public/vendor/ruffle/
+
+# Build, test, and operating logs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-cache-files-*/
+tmp_pytest*/
+tmp_pytest*/**
+web/node_modules/
+web/tsconfig.tsbuildinfo
+logs/
+reports/phet-build/
+reports/phet-browser/
+reports/elm/_mem/
+reports/jdk8-release.json
+reports/ruffle-release.json
+reports/zulu-release.json
+reports/katex-*.tgz
+reports/storage-migration.json
+backups/
+
+# Ephemeral screenshots and paper previews
+login.png
+ui_screenshot.png
+_*.py
+tmp-*/
+# Local papers and software-registration materials (keep on disk)
+paper/

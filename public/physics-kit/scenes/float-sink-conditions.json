@@ -1,0 +1,54 @@
+{
+  "id": "float-sink-conditions",
+  "title": "漂浮、悬浮与沉底",
+  "category": "力学与运动",
+  "description": "通过浮力和重力箭头比较表示三种状态的受力差异。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "vessel",
+      "type": "vessel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "block2",
+      "type": "block",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "漂浮、悬浮与沉底",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "forces": [
+    {
+      "on": "block2",
+      "type": "gravity",
+      "anchor": "center",
+      "label": "G",
+      "length": 62,
+      "color": "#d94c4c"
+    },
+    {
+      "on": "block2",
+      "type": "normal-up",
+      "anchor": "center",
+      "label": "F浮",
+      "length": 42,
+      "color": "#2c9674"
+    }
+  ]
+}

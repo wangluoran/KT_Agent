@@ -1,0 +1,56 @@
+{
+  "id": "sudden-braking",
+  "title": "汽车急刹：惯性前倾",
+  "category": "力学与运动",
+  "description": "车辆减速时乘员相对车厢向前倾，惯性方向与速度方向一致。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "car",
+      "type": "car",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "person2",
+      "type": "person",
+      "placement": {
+        "relativeTo": "car",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "汽车急刹：惯性前倾",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "forces": [
+    {
+      "on": "car",
+      "type": "applied",
+      "anchor": "center",
+      "label": "v",
+      "length": 58,
+      "color": "#2f73c8"
+    },
+    {
+      "on": "person2",
+      "vector": [
+        48,
+        0
+      ],
+      "anchor": "center",
+      "label": "惯性趋势",
+      "color": "#d94c4c"
+    }
+  ]
+}

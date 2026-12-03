@@ -1,0 +1,36 @@
+{
+  "id": "three-pin-plug",
+  "title": "三脚插头内部连接",
+  "category": "电与磁",
+  "description": "火线、零线、保护地线分别连接到对应插脚。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "plug",
+      "type": "plug",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "outlet2",
+      "type": "outlet",
+      "placement": {
+        "relativeTo": "plug",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "三脚插头内部连接",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

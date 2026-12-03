@@ -1,0 +1,56 @@
+{
+  "id": "railway-sleepers",
+  "title": "铁轨下铺枕木",
+  "category": "力学与运动",
+  "description": "枕木增大与地面接触面积，减小地基压强。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "wheel",
+      "type": "wheel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "block2",
+      "type": "block",
+      "placement": {
+        "relativeTo": "wheel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "ground3",
+      "type": "ground",
+      "placement": {
+        "relativeTo": "wheel",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "铁轨下铺枕木",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "forces": [
+    {
+      "on": "block2",
+      "anchor": "bottom",
+      "type": "gravity",
+      "label": "F压",
+      "length": 55,
+      "color": "#d94c4c"
+    }
+  ]
+}

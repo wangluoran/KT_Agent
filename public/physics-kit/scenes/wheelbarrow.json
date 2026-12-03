@@ -1,0 +1,74 @@
+{
+  "id": "wheelbarrow",
+  "title": "独轮车：省力杠杆",
+  "category": "力学与运动",
+  "description": "车轮附近为支点，货物重力为阻力，手柄抬力为动力。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "lever",
+      "type": "lever",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "pivot2",
+      "type": "pivot",
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "below",
+        "gap": 0,
+        "align": "axis",
+        "anchor": "apex"
+      }
+    },
+    {
+      "id": "wheel3",
+      "type": "wheel",
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "独轮车：省力杠杆",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "leverDiagrams": [
+    {
+      "lever": "lever",
+      "pivot": "pivot2",
+      "forces": [
+        {
+          "at": "lever.leftEnd",
+          "vector": [
+            0,
+            -68
+          ],
+          "label": "F₁",
+          "color": "#d94c4c"
+        },
+        {
+          "at": "lever.rightEnd",
+          "vector": [
+            0,
+            62
+          ],
+          "label": "F₂",
+          "color": "#2c9674"
+        }
+      ],
+      "showArms": true
+    }
+  ]
+}

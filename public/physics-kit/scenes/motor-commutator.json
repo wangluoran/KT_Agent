@@ -1,0 +1,46 @@
+{
+  "id": "motor-commutator",
+  "title": "直流电动机与换向器",
+  "category": "电与磁",
+  "description": "线圈转过半周后换向，使转动力矩方向保持一致。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "motor",
+      "type": "motor",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "magnet2",
+      "type": "magnet",
+      "placement": {
+        "relativeTo": "motor",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "battery3",
+      "type": "battery",
+      "placement": {
+        "relativeTo": "motor",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "直流电动机与换向器",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

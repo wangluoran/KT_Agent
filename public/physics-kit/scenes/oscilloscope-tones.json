@@ -1,0 +1,46 @@
+{
+  "id": "oscilloscope-tones",
+  "title": "音调、响度、音色波形对比",
+  "category": "光、热与声",
+  "description": "频率影响音调，振幅影响响度，波形反映音色差异。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "waveform",
+      "type": "waveform",
+      "placement": {
+        "region": "upper-left"
+      },
+      "frequency": 1,
+      "amplitude": 12
+    },
+    {
+      "id": "waveform2",
+      "type": "waveform",
+      "placement": {
+        "region": "center"
+      },
+      "frequency": 2,
+      "amplitude": 24
+    },
+    {
+      "id": "waveform3",
+      "type": "waveform",
+      "placement": {
+        "region": "lower-right"
+      },
+      "frequency": 3,
+      "amplitude": 18
+    }
+  ],
+  "annotations": [
+    {
+      "text": "音调、响度、音色波形对比",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

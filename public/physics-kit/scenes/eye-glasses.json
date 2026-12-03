@@ -1,0 +1,46 @@
+{
+  "id": "eye-glasses",
+  "title": "眼睛与近视/远视矫正",
+  "category": "光、热与声",
+  "description": "用凹透镜或凸透镜调整光线会聚位置。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "eye",
+      "type": "eye",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "lens2",
+      "type": "lens",
+      "placement": {
+        "relativeTo": "eye",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "ray3",
+      "type": "ray",
+      "placement": {
+        "relativeTo": "eye",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "眼睛与近视/远视矫正",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

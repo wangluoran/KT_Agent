@@ -1,0 +1,46 @@
+{
+  "id": "fuel-gauge",
+  "title": "水量表/油量表：浮子变阻",
+  "category": "电与磁",
+  "description": "浮子带动滑片改变电阻，从而改变仪表读数。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "vessel",
+      "type": "vessel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "rheostat2",
+      "type": "rheostat",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "meter3",
+      "type": "meter",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "水量表/油量表：浮子变阻",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

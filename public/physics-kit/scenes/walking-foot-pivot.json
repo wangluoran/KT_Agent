@@ -1,0 +1,87 @@
+{
+  "id": "walking-foot-pivot",
+  "title": "行走：脚掌前端支点",
+  "category": "力学与运动",
+  "description": "蹬地阶段脚掌前端作为瞬时支点。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "lever",
+      "type": "lever",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "pivot2",
+      "type": "pivot",
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "below",
+        "gap": 0,
+        "align": "axis",
+        "anchor": "apex"
+      }
+    },
+    {
+      "id": "walker",
+      "type": "person",
+      "pose": "walk",
+      "width": 78,
+      "height": 130,
+      "params": {
+        "pose": "walk",
+        "width": 78,
+        "height": 130
+      },
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "行走：脚掌前端支点",
+      "fontSize": 17,
+      "place": "top"
+    },
+    {
+      "text": "人体姿态为教学示意；力臂按作用线几何投影计算",
+      "fontSize": 12,
+      "place": "bottom"
+    }
+  ],
+  "leverDiagrams": [
+    {
+      "lever": "lever",
+      "pivot": "pivot2",
+      "forces": [
+        {
+          "at": "lever.leftEnd",
+          "vector": [
+            0,
+            -68
+          ],
+          "label": "F₁",
+          "color": "#d94c4c"
+        },
+        {
+          "at": "lever.rightEnd",
+          "vector": [
+            0,
+            62
+          ],
+          "label": "F₂",
+          "color": "#2c9674"
+        }
+      ],
+      "showArms": true
+    }
+  ]
+}

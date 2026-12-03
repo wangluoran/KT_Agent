@@ -1,0 +1,46 @@
+{
+  "id": "electrical-meter-reading",
+  "title": "电流表与电压表量程接线",
+  "category": "实验操作",
+  "description": "电流表串联、电压表并联，均需选择合适量程。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "meter",
+      "type": "meter",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "meter2",
+      "type": "meter",
+      "placement": {
+        "relativeTo": "meter",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "battery3",
+      "type": "battery",
+      "placement": {
+        "relativeTo": "meter",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "电流表与电压表量程接线",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

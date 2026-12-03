@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初中物理课堂 · 平衡力与相互作用力</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --surface:#fff; --surface-2:#fbfbfd;
+    --fg:#1f2430; --fg-muted:#5b6472; --fg-faint:#8a93a3;
+    --border:#e6e8ee; --border-strong:#d5d9e2;
+    --brand:#3b64d8; --brand-weak:#eaf0ff; --brand-strong:#2a4cb0;
+    --ok:#1f9d61; --ok-bg:#e8f7ef; --warn:#b7791f; --warn-bg:#fdf5e6;
+    --danger:#c0392b; --danger-bg:#fdecea;
+    --shadow:0 1px 2px rgba(20,30,55,.04), 0 8px 24px rgba(20,30,55,.05);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6}
+  button{font-family:inherit;font-size:inherit;cursor:pointer}
+  .hidden{display:none !important}
+  .muted{color:var(--fg-muted)} .faint{color:var(--fg-faint)}
+  .pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--fg-muted)}
+  .pill.ok{background:var(--ok-bg);border-color:transparent;color:var(--ok)}
+  .pill.warn{background:var(--warn-bg);border-color:transparent;color:var(--warn)}
+  .pill.brand{background:var(--brand-weak);border-color:transparent;color:var(--brand-strong)}
+  .btn{border:1px solid var(--border-strong);background:var(--surface);color:var(--fg);padding:9px 16px;border-radius:10px;transition:.15s}
+  .btn:hover{border-color:var(--brand);color:var(--brand-strong)}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:var(--brand-strong);color:#fff}
+  .btn.ghost{border-color:transparent;background:transparent;color:var(--fg-muted)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.sm{padding:6px 11px;font-size:13px;border-radius:8px}
+  input.configured, input[type=text],input[type=password]{width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:10px;font-size:15px;font-family:inherit;background:var(--surface);color:var(--fg)}
+
+  /* 登录 */
+  #login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:50}
+  .login-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:28px;width:min(360px,92vw)}
+  .login-card h2{margin:0 0 4px;font-size:20px}
+  .login-card p{margin:0 0 18px;color:var(--fg-muted);font-size:13.5px}
+  .login-card label{display:block;font-size:12.5px;color:var(--fg-muted);margin:10px 0 4px}
+  .login-msg{min-height:18px;font-size:13px;margin-top:10px}
+  .login-msg.err{color:var(--danger)}
+
+  /* 课程首页 */
+  #home{max-width:1000px;margin:0 auto;padding:56px 24px 80px}
+  .home-eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:600}
+  .home-title{font-size:30px;margin:8px 0 4px;font-weight:700}
+  .home-sub{color:var(--fg-muted);margin:0 0 32px}
+  .home-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+  @media(max-width:820px){.home-grid{grid-template-columns:1fr}}
+  .course-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .course-thumb{height:150px;background:linear-gradient(135deg,#eef2fb,#e6ecfa);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--border)}
+  .course-body{padding:20px 22px 22px}
+  .course-body h2{margin:0 0 6px;font-size:19px}
+  .course-body p{margin:0 0 16px;color:var(--fg-muted);font-size:14px}
+  .side-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:20px 22px}
+  .side-card h3{margin:0 0 12px;font-size:15px}
+  .todo-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--border);font-size:14px}
+  .todo-row:first-of-type{border-top:0}
+  .dot{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none}
+
+  /* 课堂 */
+  #classroom{height:100vh;display:flex;flex-direction:column}
+  .topbar{height:56px;flex:none;display:flex;align-items:center;gap:14px;padding:0 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+  .topbar .title{font-weight:600}
+  .topbar .crumb{color:var(--fg-faint);font-size:13px}
+  .topbar .spacer{flex:1}
+  .save-pill{font-size:12px;color:var(--fg-faint)}
+  .work{flex:1;display:flex;min-height:0}
+  .side{width:250px;flex:none;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:0}
+  .side .side-head{padding:16px 18px 10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-faint);font-weight:600}
+  .steps{overflow-y:auto;padding:0 10px 16px}
+  .step{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border-radius:10px;color:var(--fg-muted);border:1px solid transparent}
+  .step.active{background:var(--brand-weak);border-color:#d7e2ff;color:var(--brand-strong);font-weight:600}
+  .step .num{width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--fg-faint)}
+  .step.active .num{border-color:var(--brand);color:var(--brand);background:#fff}
+  .step.done .num{background:var(--ok);border-color:var(--ok);color:#fff}
+  .step .lbl{font-size:13.5px}
+  .stage{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+  .stage-scene{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px;position:relative}
+  .scene-card{width:100%;max-width:760px;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:8px}
+  .scene-note{position:absolute;top:14px;left:20px;font-size:12px;color:var(--fg-faint)}
+  .taskbar{flex:none;border-top:1px solid var(--border);background:var(--surface);padding:14px 18px;display:flex;gap:14px;align-items:center}
+  .taskbar .task-text{flex:1}
+  .taskbar .task-text strong{display:block;font-size:14px}
+  .taskbar .task-text span{font-size:12.5px;color:var(--fg-muted)}
+  .help{width:330px;flex:none;background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;min-height:0}
+  .help-head{padding:16px 18px 12px;border-bottom:1px solid var(--border)}
+  .help-head h3{margin:0;font-size:15px}
+  .help-body{overflow-y:auto;padding:16px 18px;flex:1}
+  .ref-chip{display:inline-flex;gap:8px;align-items:center;border:1px dashed var(--border-strong);color:var(--fg-muted);border-radius:9px;padding:7px 10px;font-size:12.5px;margin-bottom:14px}
+  .hint{border:1px solid var(--border);border-radius:11px;padding:11px 13px;margin-bottom:10px;background:var(--surface-2)}
+  .hint .h-t{font-size:13px;font-weight:600;margin-bottom:4px}
+  .hint .h-b{font-size:13px;color:var(--fg-muted)}
+  .answer-box{border-radius:11px;padding:12px 14px;font-size:13.5px;margin-top:8px}
+  .answer-box.ok{background:var(--ok-bg);color:#12583a}
+  .answer-box.bad{background:var(--danger-bg);color:#8c2b21}
+  @media(max-width:1024px){
+    .side{display:none}
+    .help{position:fixed;right:0;top:56px;bottom:0;width:min(88vw,360px);transform:translateX(100%);transition:.22s;z-index:40;box-shadow:-12px 0 40px rgba(20,30,55,.14)}
+    .help.open{transform:none}
+    .help-toggle{display:inline-flex !important}
+  }
+  .help-toggle{display:none}
+
+  .arrow{cursor:pointer}
+  .arrow .line{stroke-width:3;stroke-linecap:round;transition:.15s}
+  .arrow .label{font-size:13px;font-weight:600;fill:var(--fg)}
+  .arrow.sel .line{stroke-width:5;filter:drop-shadow(0 0 6px rgba(59,100,216,.5))}
+  .obj{cursor:pointer}
+  .obj rect,.obj polygon{fill:#fff;stroke:var(--border-strong);stroke-width:1.5;transition:.15s}
+  .obj.sel rect,.obj.sel polygon{stroke:var(--brand);stroke-width:2.5;fill:var(--brand-weak)}
+  .obj .cap{font-size:13px;fill:var(--fg-muted);font-weight:600}
+  .obj.sel .cap{fill:var(--brand-strong)}
+  .scene-hint{font-size:12px;fill:var(--fg-faint)}
+
+  .opt{display:block;width:100%;text-align:left;border:1px solid var(--border-strong);background:var(--surface);border-radius:11px;padding:12px 14px;margin:8px 0;transition:.15s}
+  .opt:hover:not(:disabled){border-color:var(--brand)}
+  .opt.sel{border-color:var(--brand);background:var(--brand-weak)}
+  .opt.right{border-color:var(--ok);background:var(--ok-bg)}
+  .opt.wrong{border-color:var(--danger);background:var(--danger-bg)}
+  .opt:disabled{cursor:default}
+  .summary-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--border)}
+  .summary-row:first-child{border-top:0}
+  .badge{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+</style>
+</head>
+<body>
+
+<!-- 登录 -->
+<div id="login" class="hidden">
+  <div class="login-card">
+    <h2>开始学习</h2>
+    <p>用一个账号登录，系统会记住你的学习进度。</p>
+    <label>用户名</label><input id="lgUser" type="text" autocomplete="username">
+    <label>密码</label><input id="lgPass" type="password" autocomplete="current-password">
+    <div style="margin-top:16px"><button class="btn primary" id="lgBtn" style="width:100%">登录 / 注册并进入</button></div>
+    <div class="login-msg" id="lgMsg"></div>
+  </div>
+</div>
+
+<!-- 课程首页 -->
+<section id="home" class="hidden">
+  <div class="home-eyebrow" id="homeUnit">初中物理 · 力与运动</div>
+  <h1 class="home-title">继续学习</h1>
+  <p class="home-sub" id="homeReason">加载中…</p>
+  <div class="home-grid">
+    <div class="course-card">
+      <div class="course-thumb" aria-hidden="true">
+        <svg width="230" height="120" viewBox="0 0 230 120">
+          <rect x="30" y="78" width="170" height="9" rx="2" fill="#c9d3ea"/>
+          <rect x="70" y="52" width="90" height="26" rx="3" fill="#dfe6f6" stroke="#aebfe6" stroke-width="1.5"/>
+          <line x1="115" y1="52" x2="115" y2="20" stroke="#3b64d8" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="115,14 109,26 121,26" fill="#3b64d8"/>
+          <line x1="115" y1="78" x2="115" y2="104" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="115,110 109,98 121,98" fill="#c0392b"/>
+        </svg>
+      </div>
+      <div class="course-body">
+        <h2 id="homeObjTitle">平衡力与相互作用力</h2>
+        <p id="homeObjGoal"></p>
+        <button class="btn primary" id="startBtn">开始 8 分钟学习</button>
+      </div>
+    </div>
+    <div class="side-card">
+      <h3>今天需要你做的</h3>
+      <div class="todo-row"><span class="dot" style="background:var(--brand)"></span><div><div>制作受力图</div><div class="faint" style="font-size:12.5px">先想清楚研究对象是谁</div></div></div>
+      <div class="todo-row"><span class="dot" style="background:var(--brand)"></span><div><div>区分平衡力与相互作用力</div><div class="faint" style="font-size:12.5px">关键看力作用在哪个物体上</div></div></div>
+      <div class="todo-row"><span class="dot" style="background:var(--warn)"></span><div><div>独立完成一道新情境题</div><div class="faint" style="font-size:12.5px">没有提示，检验是否真的会了</div></div></div>
+      <div class="todo-row"><span class="dot" style="background:var(--fg-faint)"></span><div><div>待回顾 <b id="dueCount">0</b> 个目标</div><div class="faint" style="font-size:12.5px">到期后系统会提醒</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 课堂 -->
+<section id="classroom" class="hidden">
+  <div class="topbar">
+    <button class="btn ghost sm" id="exitBtn">← 返回课程</button>
+    <div>
+      <div class="title" id="lessonTitle">平衡力与相互作用力</div>
+      <div class="crumb" id="lessonCrumb">力与运动</div>
+    </div>
+    <div class="spacer"></div>
+    <span class="save-pill" id="savePill">进度已保存</span>
+    <button class="btn sm help-toggle" id="helpToggle">帮助</button>
+  </div>
+  <div class="work">
+    <aside class="side">
+      <div class="side-head">本节内容</div>
+      <div class="steps" id="steps"></div>
+    </aside>
+    <div class="stage">
+      <div class="stage-scene">
+        <div class="scene-note">示例内容（教师审核）</div>
+        <div class="scene-card" id="sceneCard"></div>
+      </div>
+      <div class="taskbar">
+        <div class="task-text" id="taskText"></div>
+        <button class="btn" id="hintBtn">给我一点提示</button>
+        <button class="btn primary" id="checkBtn">检查思路</button>
+      </div>
+    </div>
+    <aside class="help" id="helpPanel">
+      <div class="help-head"><h3>帮我理解</h3></div>
+      <div class="help-body" id="helpBody"></div>
+    </aside>
+  </div>
+</section>
+
+<script>
+/* 后端驱动版：登录 → 首页 → 学习会话（服务端状态机）→ 证据小结。
+   帮助内容来自 /api/learning/...（教师审核），提示按层下发给服务端记账。 */
+
+const $ = (s)=>document.querySelector(s);
+const el = (t)=>document.createElement(t);
+let TOKEN = localStorage.getItem('kt-token') || '';
+
+async function api(path, opt){
+  opt = opt || {};
+  opt.headers = Object.assign({'X-Token':TOKEN}, opt.headers||{});
+  if(opt.body && !(opt.body instanceof FormData)) opt.headers['Content-Type']='application/json';
+  const r = await fetch(path, opt);
+  const txt = await r.text(); let j={}; try{ j = txt?JSON.parse(txt):{}; }catch(_){ j={}; }
+  if(!r.ok){ const e = new Error(j.detail? (typeof j.detail==='string'?j.detail:JSON.stringify(j.detail)) : ('HTTP '+r.status)); e.status=r.status; throw e; }
+  return j;
+}
+
+/* ================= 状态 ================= */
+const S = { objective:null, session:null, step:null, object:null, selected:new Set(),
+            helpRef:null, hintItems:[], practiceAnswer:null, feedback:null, summary:null, helpOpen:false };
+
+/* ================= 启动 ================= */
+(async function boot(){
+  if(!TOKEN){ showLogin(); return; }
+  try{ await loadHome(); }catch(e){ if(e.status===401){ showLogin(); } else { toast(e.message); } }
+})();
+
+function showLogin(){
+  $('#login').classList.remove('hidden'); $('#home').classList.add('hidden');
+  $('#lgBtn').onclick = doLogin;
+  $('#lgPass').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+}
+async function doLogin(){
+  const username=$('#lgUser').value.trim(), password=$('#lgPass').value;
+  if(!username||!password){ lgMsg('请输入用户名和密码', true); return; }
+  lgMsg('登录中…');
+  try{
+    let r = await api('/api/auth/login',{method:'POST',body:JSON.stringify({username,password})});
+    if(!r.ok){
+      // 账号不存在则自动注册（原型便捷入口）
+      const reg = await api('/api/auth/register',{method:'POST',body:JSON.stringify({username,password,role:'student'})});
+      if(!reg.ok){ lgMsg(reg.msg||'登录失败', true); return; }
+      r = await api('/api/auth/login',{method:'POST',body:JSON.stringify({username,password})});
+    }
+    TOKEN = r.token; localStorage.setItem('kt-token', TOKEN);
+    localStorage.setItem('kt-me', JSON.stringify({username:r.username, role:r.role, name:r.name}));
+    $('#login').classList.add('hidden');
+    await loadHome();
+  }catch(e){ lgMsg(e.message, true); }
+}
+function lgMsg(m,err){ const n=$('#lgMsg'); n.textContent=m; n.className='login-msg'+(err?' err':''); }
+
+/* ================= 首页 ================= */
+async function loadHome(){
+  const h = await api('/api/learning/home');
+  $('#home').classList.remove('hidden'); $('#classroom').classList.add('hidden');
+  if(!h.objective){ $('#homeReason').textContent = h.reason || '暂无内容'; $('#startBtn').disabled=true; return; }
+  $('#homeUnit').textContent = '初中物理 · ' + (h.objective.unit||'');
+  $('#homeObjTitle').textContent = h.objective.title;
+  $('#homeObjGoal').textContent = h.objective.goal;
+  $('#homeReason').textContent = h.reason;
+  $('#dueCount').textContent = h.review_due || 0;
+  $('#startBtn').disabled = false;
+  $('#startBtn').onclick = startLearning;
+}
+async function startLearning(){
+  const oid = (S.objective && S.objective.id) || (await api('/api/learning/home')).objective.id;
+  const r = await api('/api/learning/sessions',{method:'POST',body:JSON.stringify({objective_id:oid})});
+  if(!r.ok){ toast(r.msg||'无法开始'); return; }
+  const content = await api('/api/learning/objective/'+encodeURIComponent(oid));
+  S.objective = content; S.session = r.session; S.step = r.session.step;
+  S.object = r.session.object || null;
+  S.selected = new Set((r.session.results && r.session.results.diagram && r.session.results.diagram.selected) || []);
+  S.hintItems = []; S.helpRef=null; S.practiceAnswer=null; S.feedback=null; S.summary=null;
+  $('#lessonTitle').textContent = content.title;
+  $('#lessonCrumb').textContent = content.unit || '';
+  $('#home').classList.add('hidden'); $('#classroom').classList.remove('hidden');
+  render();
+}
+
+/* ================= 渲染 ================= */
+function render(){
+  renderSteps(); renderScene(); renderHelp(); renderTaskbar();
+  if(S.step==='practice') renderPractice();
+  if(S.step==='summary') renderSummary();
+}
+function stepIndex(s){ return (S.session.steps||[]).indexOf(s); }
+function renderSteps(){
+  const box=$('#steps'); box.innerHTML='';
+  const steps = S.session.steps||[];
+  const labels = {observe:'观察现象',diagram:'制作受力图',compare:'比较两组力',practice:'独立完成',summary:'回顾思路'};
+  const cur = stepIndex(S.step);
+  steps.forEach((s,i)=>{
+    const d=el('div'); const done = i<cur || S.step==='summary' && s!=='summary';
+    d.className='step'+(s===S.step?' active':'')+(done?' done':'');
+    d.innerHTML=`<span class="num">${done?'✓':(i+1)}</span><span class="lbl">${labels[s]||s}</span>`;
+    box.appendChild(d);
+  });
+}
+function sceneSVG(){
+  const sel=S.selected, obj=S.object;
+  const arrow=(id,x1,y1,x2,y2,color,label,lx,ly)=>{
+    const on=sel.has(id);
+    return `<g class="arrow${on?' sel':''}" data-force="${id}">
+      <line class="line" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}"/>
+      <polygon points="${head(x1,y1,x2,y2)}" fill="${color}"/>
+      <text class="label" x="${lx}" y="${ly}">${label}</text></g>`;
+  };
+  return `<svg viewBox="0 0 760 420" width="100%" style="display:block;border-radius:12px">
+    <g class="obj ${obj==='desk'?'sel':''}" data-obj="desk">
+      <rect x="150" y="286" width="460" height="16" rx="3"/>
+      <rect x="176" y="302" width="14" height="96" rx="3"/><rect x="570" y="302" width="14" height="96" rx="3"/>
+      <text class="cap" x="380" y="345">桌面</text></g>
+    <g class="obj ${obj==='book'?'sel':''}" data-obj="book">
+      <rect x="300" y="246" width="160" height="40" rx="4"/>
+      <text class="cap" x="380" y="272" text-anchor="middle">书</text></g>
+    ${arrow('G',326,286,326,352,'#c0392b','G 重力',300,366)}
+    ${arrow('N',380,246,380,180,'#3b64d8','N 支持力',392,192)}
+    ${arrow('P',434,302,434,368,'#1f9d61','P 压力',446,382)}
+    <text class="scene-hint" x="30" y="30">点击力箭头查看说明；点“书 / 桌面”切换研究对象。</text>
+  </svg>`;
+}
+function head(x1,y1,x2,y2){ const a=Math.atan2(y2-y1,x2-x1),L=11,W=6; const bx=x2-L*Math.cos(a),by=y2-L*Math.sin(a); const px=-Math.sin(a)*W,py=Math.cos(a)*W; return `${x2},${y2} ${bx+px},${by+py} ${bx-px},${by-py}`; }
+
+function renderScene(){
+  const card=$('#sceneCard');
+  const o=S.objective||{};
+  if(S.step==='observe'){
+    card.innerHTML=`<div style="padding:16px 18px 4px"><h3 style="margin:0 0 4px">${esc(o.scene?.title||'')}</h3>
+      <p class="muted" style="margin:0 0 6px;font-size:14px">${esc(o.scene?.caption||'')}</p></div>`+sceneSVG()+
+      `<div style="padding:0 18px 16px"><p class="muted" style="font-size:13.5px;margin:0">选择你要研究的物体，我们只分析作用在它上面的力。</p>
+       <div style="display:flex;gap:10px;margin-top:12px">
+         <button class="btn sm ${S.object==='book'?'primary':''}" data-objs="book">研究“书”</button>
+         <button class="btn sm ${S.object==='desk'?'primary':''}" data-objs="desk">研究“桌面”</button></div></div>`;
+  } else if(S.step==='diagram'){
+    card.innerHTML=sceneSVG()+`<div style="padding:2px 18px 16px"><p class="muted" style="font-size:13.5px;margin:0">
+      已选研究对象：<b>${S.object==='book'?'书':'桌面'}</b>。${esc(o.diagram?.prompt||'')}（已选 ${S.selected.size} 个）</p></div>`;
+  } else if(S.step==='compare'){
+    card.innerHTML=compareSVG()+`<div style="padding:2px 18px 16px"><p class="muted" style="font-size:13.5px;margin:0">两组力都“大小相等、方向相反”，区别在作用对象。</p></div>`;
+  } else {
+    card.innerHTML=sceneSVG();
+  }
+  wireScene();
+}
+function compareSVG(){
+  return `<svg viewBox="0 0 760 420" width="100%" style="display:block;border-radius:12px">
+    <rect x="150" y="286" width="460" height="16" rx="3" fill="#fff" stroke="#d5d9e2" stroke-width="1.5"/>
+    <rect x="300" y="246" width="160" height="40" rx="4" fill="#eaf0ff" stroke="#3b64d8" stroke-width="2"/>
+    <text x="380" y="272" text-anchor="middle" font-size="13" font-weight="600" fill="#2a4cb0">书</text>
+    <line x1="200" y1="246" x2="200" y2="180" stroke="#3b64d8" stroke-width="3.5"/><polygon points="200,174 194,186 206,186" fill="#3b64d8"/>
+    <line x1="200" y1="286" x2="200" y2="352" stroke="#c0392b" stroke-width="3.5"/><polygon points="200,358 194,346 206,346" fill="#c0392b"/>
+    <text x="212" y="200" font-size="13" fill="#2a4cb0" font-weight="600">N 支持力（桌→书）</text>
+    <text x="212" y="344" font-size="13" fill="#8c2b21" font-weight="600">G 重力（地球→书）</text>
+    <text x="120" y="400" font-size="13.5" font-weight="700" fill="#1f2430">① 都作用在「书」上 → 一对平衡力</text>
+    <line x1="560" y1="246" x2="560" y2="180" stroke="#3b64d8" stroke-width="3.5"/><polygon points="560,174 554,186 566,186" fill="#3b64d8"/>
+    <line x1="560" y1="302" x2="560" y2="368" stroke="#1f9d61" stroke-width="3.5"/><polygon points="560,374 554,362 566,362" fill="#1f9d61"/>
+    <text x="420" y="200" font-size="13" fill="#2a4cb0" font-weight="600">N 桌对书（作用在书）</text>
+    <text x="420" y="360" font-size="13" fill="#12784a" font-weight="600">P 书对桌（作用在桌面）</text>
+    <text x="420" y="400" font-size="13.5" font-weight="700" fill="#1f2430">② 作用在两个物体上 → 相互作用力</text>
+  </svg>`;
+}
+function wireScene(){
+  document.querySelectorAll('[data-objs]').forEach(b=>b.onclick=()=>{ S.object=b.dataset.objs; render(); });
+  document.querySelectorAll('[data-obj]').forEach(g=>g.onclick=()=>{ if(S.step==='observe'){ S.object=g.dataset.obj; render(); } });
+  document.querySelectorAll('[data-force]').forEach(g=>g.onclick=(ev)=>{
+    ev.stopPropagation();
+    const id=g.dataset.force;
+    if(S.step==='diagram'){ if(S.selected.has(id))S.selected.delete(id); else S.selected.add(id); openHelp(id); render(); }
+    else { openHelp(id); }
+  });
+}
+function renderTaskbar(){
+  const t=$('#taskText'); const check=$('#checkBtn'); const hint=$('#hintBtn');
+  check.disabled=false; hint.disabled=false; t.innerHTML='';
+  const o=S.objective||{};
+  if(S.step==='observe'){
+    t.innerHTML=`<strong>先观察：这本书保持静止</strong><span>选择你要研究的物体。</span>`;
+    check.textContent='下一步'; check.disabled=!S.object; hint.disabled=true;
+  } else if(S.step==='diagram'){
+    t.innerHTML=`<strong>制作“${S.object==='book'?'书':'桌面'}”的受力图</strong><span>点击力箭头加入受力图，再检查思路。</span>`;
+    check.textContent='检查思路';
+  } else if(S.step==='compare'){
+    t.innerHTML=`<strong>比较这两组力</strong><span>它们都“大小相等、方向相反”，区别在哪里？</span>`;
+    check.textContent='我明白了';
+  } else if(S.step==='practice'){
+    t.innerHTML=`<strong>独立完成：${esc(o.practice?.scenario||'')}</strong><span>没有提示，检验你是否真的会判断了。</span>`;
+    check.textContent='提交答案'; check.disabled=S.practiceAnswer==null; hint.disabled=true;
+  } else if(S.step==='summary'){
+    t.innerHTML=`<strong>回顾这次学习</strong><span>看看你独立完成了什么、下一步做什么。</span>`;
+    check.textContent='完成'; hint.disabled=true;
+  }
+  if(S.feedback){ const b=el('div'); b.className='answer-box '+(S.feedback.ok?'ok':'bad'); b.textContent=S.feedback.msg; t.appendChild(b); }
+}
+
+/* ================= 帮助面板 ================= */
+function openHelp(ref){
+  S.helpRef=ref; S.hintItems=[];
+  renderHelp();
+  if(window.innerWidth<=1024){ S.helpOpen=true; $('#helpPanel').classList.add('open'); }
+}
+async function renderHelp(){
+  const box=$('#helpBody');
+  if(!S.helpRef){
+    box.innerHTML=`<p class="muted" style="font-size:13.5px">点击图中的力箭头，这里会显示与这个力相关的说明。你可以针对当前场景中的某个具体对象查看帮助。</p>`;
+    return;
+  }
+  const fr=(S.objective?.force_refs||{})[S.helpRef]||{};
+  box.innerHTML=`<div class="ref-chip">已引用：${esc(fr.label||S.helpRef)}</div>
+    <p style="font-size:13.5px;margin:0 0 14px">${esc(fr.text||'')}</p><div id="ladder"></div>`;
+  const ladder=$('#ladder');
+  S.hintItems.forEach(it=>{ const d=el('div'); d.className='hint'; d.innerHTML=`<div class="h-t">${esc(it[0])}</div><div class="h-b">${esc(it[1])}</div>`; ladder.appendChild(d); });
+}
+async function requestHint(){
+  if(!S.helpRef){ toast('先点击一个力箭头，再查看关于它的提示'); return; }
+  try{
+    const r = await api('/api/learning/sessions/'+S.session.id+'/hint',{method:'POST',body:JSON.stringify({ref:S.helpRef, context:'diagram'})});
+    if(r.ok){ S.hintItems = r.items||[]; renderHelp(); if(r.remaining===0) toast('已展开全部提示（会被记为“在提示下完成”）'); }
+    else toast(r.msg||'暂无提示');
+  }catch(e){ toast(e.message); }
+}
+
+/* ================= 步骤提交 ================= */
+$('#checkBtn').onclick = async ()=>{
+  if(S.step==='observe'){ await step('observe',{object:S.object}); return; }
+  if(S.step==='diagram'){ await step('diagram',{object:S.object, selected:[...S.selected]}); return; }
+  if(S.step==='compare'){ await step('compare',{}); return; }
+  if(S.step==='practice'){ await step('practice',{answer:S.practiceAnswer}); return; }
+  if(S.step==='summary'){ $('#classroom').classList.add('hidden'); await loadHome(); return; }
+};
+$('#hintBtn').onclick = requestHint;
+$('#exitBtn').onclick = ()=>{ $('#classroom').classList.add('hidden'); loadHome(); };
+$('#helpToggle').onclick = ()=>{ S.helpOpen=!S.helpOpen; $('#helpPanel').classList.toggle('open',S.helpOpen); };
+
+async function step(name, payload){
+  try{
+    const r = await api('/api/learning/sessions/'+S.session.id+'/step',{method:'POST',body:JSON.stringify({step:name, payload})});
+    if(!r.ok){ toast(r.msg||'提交失败'); return; }
+    S.feedback = r.feedback || null;
+    if(r.session){ S.session=r.session; S.step=r.session.step; if(r.session.object) S.object=r.session.object; }
+    if(name==='diagram' && r.correct===false){ render(); return; }   // 停留，显示错误提示
+    if(name==='practice'){ /* 进入 summary，保留 feedback */ }
+    render();
+  }catch(e){ toast(e.message); }
+}
+
+/* ================= 练习 ================= */
+function renderPractice(){
+  const o=S.objective||{};
+  const card=$('#sceneCard');
+  card.innerHTML=`<div style="padding:22px 24px"><h3 style="margin:0 0 6px">${esc(o.practice?.scenario||'')}</h3>
+    <p class="muted" style="margin:0 0 14px;font-size:14px">${esc(o.practice?.question||'')}</p><div id="opts"></div></div>`;
+  const box=$('#opts');
+  (o.practice?.options||[]).forEach(([k,txt])=>{
+    const b=el('button'); b.className='opt'+(S.practiceAnswer===k?' sel':''); b.textContent=k+'. '+txt;
+    b.onclick=()=>{ S.practiceAnswer=k; render(); };
+    box.appendChild(b);
+  });
+  renderTaskbar();
+}
+
+/* ================= 小结 ================= */
+async function renderSummary(){
+  const card=$('#sceneCard');
+  card.innerHTML=`<div style="padding:26px 28px"><div class="state"><span class="spinner"></span> 正在汇总这次的证据…</div></div>`;
+  let r; try{ r = await api('/api/learning/sessions/'+S.session.id+'/complete',{method:'POST',body:JSON.stringify({})}); }
+  catch(e){ card.innerHTML='<div style="padding:24px"><div class="answer-box bad">汇总失败：'+esc(e.message)+'</div></div>'; return; }
+  if(!r.ok){ card.innerHTML='<div style="padding:24px"><div class="answer-box bad">'+esc(r.msg||'汇总失败')+'</div></div>'; return; }
+  const sm=r.summary||{};
+  const badge=(ok)=>`<span class="badge" style="background:${ok?'var(--ok)':'var(--warn)'}">${ok?'✓':'!'}</span>`;
+  card.innerHTML=`<div style="padding:26px 28px">
+    <h3 style="margin:0 0 2px">这次学习小结</h3>
+    <p class="muted" style="font-size:13.5px;margin:0 0 6px">「${esc(S.objective?.title||'')}」</p>
+    <p style="font-size:14px;margin:6px 0 14px">${esc(sm.head||'')}</p>
+    ${(sm.rows||[]).map(x=>`<div class="summary-row">${badge(x.ok)}<div><div style="font-weight:600">${esc(x.label)}</div><div class="muted" style="font-size:13px">${esc(x.note)}</div></div></div>`).join('')}
+    <div style="margin-top:14px;font-size:13.5px"><b>下一步：</b>${esc(sm.next_step||'')}</div>
+  </div>`;
+}
+
+/* ================= 小工具 ================= */
+function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(m){ let t=$('#toast'); if(!t){ t=document.createElement('div'); t.id='toast'; t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2430;color:#fff;padding:9px 16px;border-radius:9px;font-size:13px;z-index:99;opacity:0;transition:.2s'; document.body.appendChild(t); } t.textContent=m; t.style.opacity='1'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.opacity='0',1900); }
+</script>
+</body>
+</html>

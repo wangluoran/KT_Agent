@@ -1,0 +1,64 @@
+{
+  "id": "door-handle",
+  "title": "门把手与转轴",
+  "category": "力学与运动",
+  "description": "远离门轴施力通常更容易转动门。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "lever",
+      "type": "lever",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "pivot2",
+      "type": "pivot",
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "below",
+        "gap": 0,
+        "align": "axis",
+        "anchor": "apex"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "门把手与转轴",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "leverDiagrams": [
+    {
+      "lever": "lever",
+      "pivot": "pivot2",
+      "forces": [
+        {
+          "at": "lever.leftEnd",
+          "vector": [
+            0,
+            -68
+          ],
+          "label": "F₁",
+          "color": "#d94c4c"
+        },
+        {
+          "at": "lever.rightEnd",
+          "vector": [
+            0,
+            62
+          ],
+          "label": "F₂",
+          "color": "#2c9674"
+        }
+      ],
+      "showArms": true
+    }
+  ]
+}

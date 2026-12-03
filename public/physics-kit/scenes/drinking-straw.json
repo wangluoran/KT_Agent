@@ -1,0 +1,46 @@
+{
+  "id": "drinking-straw",
+  "title": "吸管喝饮料",
+  "category": "力学与运动",
+  "description": "吸管内压强降低，饮料在大气压作用下上升。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "vessel",
+      "type": "vessel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "pipe2",
+      "type": "pipe",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "person3",
+      "type": "person",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "吸管喝饮料",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

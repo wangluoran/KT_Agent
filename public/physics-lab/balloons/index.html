@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>气球与静电 · 物理实验台</title>
+<link rel="stylesheet" href="../_shared/core.css">
+</head>
+<body>
+<div class="pl-shell">
+  <header class="pl-top">
+    <a href="/lab.html">← 物理实验台</a>
+    <h1 id="sim-title">气球与静电</h1>
+    <span class="pl-sub">电与磁 · 本地运行 · 无需联网</span>
+  </header>
+  <div class="pl-body">
+    <div class="pl-stage-wrap">
+      <div class="pl-stage-box">
+        <canvas id="stage" width="900" height="560" aria-label="气球与静电实验画布"></canvas>
+        <div id="toolbar"></div>
+        <div id="toast" hidden></div>
+      </div>
+    </div>
+    <aside class="pl-side">
+      <section><h2>实验任务</h2><p id="sim-task"></p></section>
+      <section><h2>参数</h2><div id="controls"></div></section>
+      <section><h2>实时读数</h2><div id="readouts"></div></section>
+      <section><h2>来源与许可</h2>
+        <p id="sim-source"></p>
+        <p class="pl-credit">物理模型依据 PhET Interactive Simulations（University of Colorado Boulder，CC BY 4.0）公开源码重实现为中文浏览器模块；未复制原美术资源，原源码与许可随包保留。</p>
+      </section>
+    </aside>
+  </div>
+</div>
+<script>
+window.addEventListener('error', e => { document.documentElement.dataset.selftest = 'error'; document.documentElement.dataset.error = String(e.message || e); });
+window.addEventListener('unhandledrejection', e => { document.documentElement.dataset.selftest = 'error'; document.documentElement.dataset.error = String((e.reason && e.reason.message) || e.reason); });
+</script>
+<script type="module">
+import { mountExperiment } from '../_shared/core.js';
+import { registry } from '../exp/index.js';
+const id = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() === 'index.html'
+  ? location.pathname.split('/').filter(Boolean).slice(-2)[0] : 'balloons');
+const exp = registry[id] || registry['balloons'];
+if (!exp) {
+  document.body.innerHTML = '<p style="padding:24px">实验未注册：' + id + '</p>';
+  document.documentElement.dataset.selftest = 'missing';
+} else {
+  try { mountExperiment(exp); }
+  catch (err) {
+    document.documentElement.dataset.selftest = 'error';
+    document.documentElement.dataset.error = String((err && err.message) || err);
+  }
+}
+</script>
+</body>
+</html>

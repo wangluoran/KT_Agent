@@ -1,0 +1,46 @@
+{
+  "id": "hand-crank-generator",
+  "title": "手摇发电机",
+  "category": "电与磁",
+  "description": "机械转动转化为电能，可驱动小灯泡。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "generator",
+      "type": "generator",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "lamp-house2",
+      "type": "lamp-house",
+      "placement": {
+        "relativeTo": "generator",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "person3",
+      "type": "person",
+      "placement": {
+        "relativeTo": "generator",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "手摇发电机",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

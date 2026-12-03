@@ -1,0 +1,87 @@
+{
+  "id": "head-tilt-lever",
+  "title": "抬头：颈关节杠杆",
+  "category": "力学与运动",
+  "description": "颈部关节为支点，头部重力与颈部肌肉力形成力矩。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "lever",
+      "type": "lever",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "pivot2",
+      "type": "pivot",
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "below",
+        "gap": 0,
+        "align": "axis",
+        "anchor": "apex"
+      }
+    },
+    {
+      "id": "head",
+      "type": "person",
+      "pose": "head-tilt",
+      "width": 86,
+      "height": 128,
+      "params": {
+        "pose": "head-tilt",
+        "width": 86,
+        "height": 128
+      },
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "抬头：颈关节杠杆",
+      "fontSize": 17,
+      "place": "top"
+    },
+    {
+      "text": "人体姿态为教学示意；力臂按作用线几何投影计算",
+      "fontSize": 12,
+      "place": "bottom"
+    }
+  ],
+  "leverDiagrams": [
+    {
+      "lever": "lever",
+      "pivot": "pivot2",
+      "forces": [
+        {
+          "at": "lever.leftEnd",
+          "vector": [
+            0,
+            -68
+          ],
+          "label": "F₁",
+          "color": "#d94c4c"
+        },
+        {
+          "at": "lever.rightEnd",
+          "vector": [
+            0,
+            62
+          ],
+          "label": "F₂",
+          "color": "#2c9674"
+        }
+      ],
+      "showArms": true
+    }
+  ]
+}

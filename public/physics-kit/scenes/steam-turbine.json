@@ -1,0 +1,46 @@
+{
+  "id": "steam-turbine",
+  "title": "蒸汽轮机推动叶片",
+  "category": "光、热与声",
+  "description": "高温高压蒸汽推动涡轮叶片转动并输出机械能。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "steam",
+      "type": "steam",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "turbine2",
+      "type": "turbine",
+      "placement": {
+        "relativeTo": "steam",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "generator3",
+      "type": "generator",
+      "placement": {
+        "relativeTo": "steam",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "蒸汽轮机推动叶片",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

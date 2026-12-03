@@ -1,0 +1,54 @@
+{
+  "id": "hot-air-balloon",
+  "title": "热气球/飞艇浮沉",
+  "category": "力学与运动",
+  "description": "浮力与总重变化决定上升、悬浮或下降趋势。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "balloon",
+      "type": "balloon",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "flow-box2",
+      "type": "flow-box",
+      "placement": {
+        "relativeTo": "balloon",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "热气球/飞艇浮沉",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "forces": [
+    {
+      "on": "balloon",
+      "type": "gravity",
+      "anchor": "center",
+      "label": "G",
+      "length": 58,
+      "color": "#d94c4c"
+    },
+    {
+      "on": "balloon",
+      "type": "normal-up",
+      "anchor": "center",
+      "label": "F浮",
+      "length": 72,
+      "color": "#2c9674"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "energy-flow-diagram",
+  "title": "能量流向：有用功与损失",
+  "category": "能量与工程实践",
+  "description": "输入能量分流为有用输出与散失能量。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "flow-box",
+      "type": "flow-box",
+      "placement": {
+        "region": "left"
+      }
+    },
+    {
+      "id": "flow-box2",
+      "type": "flow-box",
+      "placement": {
+        "relativeTo": "flow-box",
+        "relation": "rightOf",
+        "gap": 190,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "flow-box3",
+      "type": "flow-box",
+      "placement": {
+        "relativeTo": "flow-box2",
+        "relation": "rightOf",
+        "gap": 190,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "能量流向：有用功与损失",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "connectors": [
+    {
+      "from": "flow-box.output",
+      "to": "flow-box2.input",
+      "route": "direct",
+      "color": "#2c9674",
+      "strokeWidth": 2.5
+    },
+    {
+      "from": "flow-box2.output",
+      "to": "flow-box3.input",
+      "route": "direct",
+      "color": "#2c9674",
+      "strokeWidth": 2.5
+    }
+  ]
+}

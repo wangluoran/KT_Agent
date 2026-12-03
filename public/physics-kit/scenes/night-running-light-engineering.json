@@ -1,0 +1,56 @@
+{
+  "id": "night-running-light-engineering",
+  "title": "节能夜跑灯综合模型",
+  "category": "能量与工程实践",
+  "description": "运动带来磁体与线圈相对运动，感应电流点亮灯。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "person",
+      "type": "person",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "magnet2",
+      "type": "magnet",
+      "placement": {
+        "relativeTo": "person",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "electromagnet3",
+      "type": "electromagnet",
+      "placement": {
+        "relativeTo": "person",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "lamp-house4",
+      "type": "lamp-house",
+      "placement": {
+        "relativeTo": "person",
+        "relation": "above",
+        "gap": 145,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "节能夜跑灯综合模型",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

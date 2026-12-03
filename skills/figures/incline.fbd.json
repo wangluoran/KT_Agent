@@ -1,0 +1,17 @@
+{
+  "id": "incline.fbd",
+  "label": "斜面受力图",
+  "kind": "incline",
+  "view": "fbd",
+  "keywords": ["斜面受力", "斜面上的受力分析", "自由体图", "受力图", "斜面重力分解"],
+  "when": "需要单独展示斜面上物体的受力：重力、支持力、摩擦力和沿斜面的外力。",
+  "params": {
+    "angle": {"type": "number", "default": 30, "min": 1, "max": 80, "label": "倾角（度）"},
+    "length": {"type": "number", "default": 6, "min": 1, "max": 20, "label": "斜面长度"},
+    "mass": {"type": "number", "default": 2, "min": 0.1, "max": 1000, "label": "物体质量（kg）"},
+    "force": {"type": "boolean", "default": true, "label": "是否画沿斜面的推力 F"},
+    "friction": {"type": "boolean", "default": false, "label": "是否画摩擦"}
+  },
+  "example": {"angle": 30, "mass": 2, "force": true},
+  "checks": ["只画物体受力", "各力从物体作用点出发", "重力竖直向下"]
+}

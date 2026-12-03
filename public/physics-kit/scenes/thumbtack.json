@@ -1,0 +1,46 @@
+{
+  "id": "thumbtack",
+  "title": "图钉尖端与按帽",
+  "category": "力学与运动",
+  "description": "按帽面积大、尖端面积小，形成不同压强。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "block",
+      "type": "block",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "lever2",
+      "type": "lever",
+      "placement": {
+        "relativeTo": "block",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "图钉尖端与按帽",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "forces": [
+    {
+      "on": "block",
+      "anchor": "bottom",
+      "type": "gravity",
+      "label": "F压",
+      "length": 55,
+      "color": "#d94c4c"
+    }
+  ]
+}

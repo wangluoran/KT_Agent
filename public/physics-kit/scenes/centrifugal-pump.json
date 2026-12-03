@@ -1,0 +1,46 @@
+{
+  "id": "centrifugal-pump",
+  "title": "离心式抽水机",
+  "category": "力学与运动",
+  "description": "叶轮转动使液体获得动能并从出口排出。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "water-wheel",
+      "type": "water-wheel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "pipe2",
+      "type": "pipe",
+      "placement": {
+        "relativeTo": "water-wheel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "vessel3",
+      "type": "vessel",
+      "placement": {
+        "relativeTo": "water-wheel",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "离心式抽水机",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

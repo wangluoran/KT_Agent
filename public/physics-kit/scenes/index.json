@@ -1,0 +1,1164 @@
+{
+  "sceneCount": 128,
+  "categories": [
+    "力学与运动",
+    "电与磁",
+    "光、热与声",
+    "实验操作",
+    "能量与工程实践"
+  ],
+  "scenes": [
+    {
+      "id": "fixed-pulley",
+      "title": "定滑轮：两端悬挂物块",
+      "category": "力学与运动",
+      "description": "滑轮固定在支架中点；两个物块分别由左右切点悬挂。",
+      "file": "scenes/fixed-pulley.json",
+      "svg": "rendered-scenes/fixed-pulley.svg",
+      "nodes": 4
+    },
+    {
+      "id": "movable-pulley",
+      "title": "动滑轮：承重与自由端",
+      "category": "力学与运动",
+      "description": "绳一端固定在支架，绕过动滑轮下侧；负载挂在滑轮轴上。",
+      "file": "scenes/movable-pulley.json",
+      "svg": "rendered-scenes/movable-pulley.svg",
+      "nodes": 4
+    },
+    {
+      "id": "incline-block",
+      "title": "斜面物块：接触约束与受力",
+      "category": "力学与运动",
+      "description": "物块沿斜面角度旋转，并由斜面表面参数自动定位。",
+      "file": "scenes/incline-block.json",
+      "svg": "rendered-scenes/incline-block.svg",
+      "nodes": 4
+    },
+    {
+      "id": "series-circuit",
+      "title": "串联电路：语义布局与自动接线",
+      "category": "电与磁",
+      "description": "元件仅声明电路分组和边位，布局器计算符号位置、朝向与导线。",
+      "file": "scenes/series-circuit.json",
+      "svg": "rendered-scenes/series-circuit.svg",
+      "nodes": 4
+    },
+    {
+      "id": "convex-lens",
+      "title": "凸透镜成像：薄透镜公式自动布局",
+      "category": "光、热与声",
+      "description": "物距、焦距决定像的位置与大小；两条典型光线由物像锚点生成。",
+      "file": "scenes/convex-lens.json",
+      "svg": "rendered-scenes/convex-lens.svg",
+      "nodes": 3
+    },
+    {
+      "id": "lever-principle",
+      "title": "杠杆原理与力臂",
+      "category": "力学与运动",
+      "description": "支点、动力和阻力；虚线力臂由支点到力的作用线自动作垂线。",
+      "file": "scenes/lever-principle.json",
+      "svg": "rendered-scenes/lever-principle.svg",
+      "nodes": 2
+    },
+    {
+      "id": "bottle-opener",
+      "title": "开瓶器：省力杠杆",
+      "category": "力学与运动",
+      "description": "瓶盖边缘作为阻力作用处，手柄端施力；示意力臂关系。",
+      "file": "scenes/bottle-opener.json",
+      "svg": "rendered-scenes/bottle-opener.svg",
+      "nodes": 3
+    },
+    {
+      "id": "fishing-rod",
+      "title": "钓鱼竿：费力杠杆",
+      "category": "力学与运动",
+      "description": "手部支承点附近作支点，杆梢提拉鱼线。",
+      "file": "scenes/fishing-rod.json",
+      "svg": "rendered-scenes/fishing-rod.svg",
+      "nodes": 3
+    },
+    {
+      "id": "wheelbarrow",
+      "title": "独轮车：省力杠杆",
+      "category": "力学与运动",
+      "description": "车轮附近为支点，货物重力为阻力，手柄抬力为动力。",
+      "file": "scenes/wheelbarrow.json",
+      "svg": "rendered-scenes/wheelbarrow.svg",
+      "nodes": 3
+    },
+    {
+      "id": "guillotine",
+      "title": "大铡刀：杠杆应用",
+      "category": "力学与运动",
+      "description": "刀柄施力绕铰链转动，刀刃切割物体。",
+      "file": "scenes/guillotine.json",
+      "svg": "rendered-scenes/guillotine.svg",
+      "nodes": 3
+    },
+    {
+      "id": "pedal-bin",
+      "title": "垃圾桶脚踏板",
+      "category": "力学与运动",
+      "description": "脚踏板绕支点转动，并通过连杆抬起桶盖。",
+      "file": "scenes/pedal-bin.json",
+      "svg": "rendered-scenes/pedal-bin.svg",
+      "nodes": 3
+    },
+    {
+      "id": "sit-up-lever",
+      "title": "仰卧起坐：人体杠杆",
+      "category": "力学与运动",
+      "description": "臀部附近为转动支点，躯干抬起对应肌肉拉力。",
+      "file": "scenes/sit-up-lever.json",
+      "svg": "rendered-scenes/sit-up-lever.svg",
+      "nodes": 3
+    },
+    {
+      "id": "walking-foot-pivot",
+      "title": "行走：脚掌前端支点",
+      "category": "力学与运动",
+      "description": "蹬地阶段脚掌前端作为瞬时支点。",
+      "file": "scenes/walking-foot-pivot.json",
+      "svg": "rendered-scenes/walking-foot-pivot.svg",
+      "nodes": 3
+    },
+    {
+      "id": "head-tilt-lever",
+      "title": "抬头：颈关节杠杆",
+      "category": "力学与运动",
+      "description": "颈部关节为支点，头部重力与颈部肌肉力形成力矩。",
+      "file": "scenes/head-tilt-lever.json",
+      "svg": "rendered-scenes/head-tilt-lever.svg",
+      "nodes": 3
+    },
+    {
+      "id": "tower-crane",
+      "title": "塔式起重机与配重",
+      "category": "力学与运动",
+      "description": "起重臂、塔身、配重、端部滑轮和吊重的语义示意。",
+      "file": "scenes/tower-crane.json",
+      "svg": "rendered-scenes/tower-crane.svg",
+      "nodes": 5
+    },
+    {
+      "id": "mobile-crane",
+      "title": "汽车吊伸缩臂与滑轮组",
+      "category": "力学与运动",
+      "description": "汽车底盘、伸缩吊臂、端部滑轮和吊重的语义示意。",
+      "file": "scenes/mobile-crane.json",
+      "svg": "rendered-scenes/mobile-crane.svg",
+      "nodes": 4
+    },
+    {
+      "id": "flagpole-pulley",
+      "title": "旗杆顶部定滑轮",
+      "category": "力学与运动",
+      "description": "旗杆顶端定滑轮改变拉力方向，旗帜沿杆升降。",
+      "file": "scenes/flagpole-pulley.json",
+      "svg": "rendered-scenes/flagpole-pulley.svg",
+      "nodes": 4
+    },
+    {
+      "id": "communicating-vessels",
+      "title": "U 形管：静止液面相平",
+      "category": "力学与运动",
+      "description": "同种液体静止时，两侧液面处于同一高度。",
+      "file": "scenes/communicating-vessels.json",
+      "svg": "rendered-scenes/communicating-vessels.svg",
+      "nodes": 2
+    },
+    {
+      "id": "teapot-vessels",
+      "title": "茶壶：壶身与壶嘴连通",
+      "category": "力学与运动",
+      "description": "壶嘴和壶身的液面受连通器规律约束。",
+      "file": "scenes/teapot-vessels.json",
+      "svg": "rendered-scenes/teapot-vessels.svg",
+      "nodes": 2
+    },
+    {
+      "id": "ship-lock",
+      "title": "船闸：分级调节水位",
+      "category": "力学与运动",
+      "description": "上游、闸室、下游通过闸门分阶段连通。",
+      "file": "scenes/ship-lock.json",
+      "svg": "rendered-scenes/ship-lock.svg",
+      "nodes": 3
+    },
+    {
+      "id": "boiler-level-gauge",
+      "title": "锅炉水位计",
+      "category": "力学与运动",
+      "description": "外部玻璃水位计与锅炉水腔连通，显示液面高度。",
+      "file": "scenes/boiler-level-gauge.json",
+      "svg": "rendered-scenes/boiler-level-gauge.svg",
+      "nodes": 3
+    },
+    {
+      "id": "sewer-trap",
+      "title": "下水道回水弯（水封）",
+      "category": "力学与运动",
+      "description": "弯管中保留液体形成水封，阻挡异味气体。",
+      "file": "scenes/sewer-trap.json",
+      "svg": "rendered-scenes/sewer-trap.svg",
+      "nodes": 2
+    },
+    {
+      "id": "automatic-waterer",
+      "title": "自动喂水器/乳牛饮水槽",
+      "category": "力学与运动",
+      "description": "容器水位变化与浮子/阀门配合控制补水。",
+      "file": "scenes/automatic-waterer.json",
+      "svg": "rendered-scenes/automatic-waterer.svg",
+      "nodes": 3
+    },
+    {
+      "id": "level-tool",
+      "title": "液体找平器",
+      "category": "力学与运动",
+      "description": "连通软管中的液体表面用于对齐不同位置高度。",
+      "file": "scenes/level-tool.json",
+      "svg": "rendered-scenes/level-tool.svg",
+      "nodes": 2
+    },
+    {
+      "id": "torricelli-experiment",
+      "title": "托里拆利实验",
+      "category": "力学与运动",
+      "description": "水银柱高度反映大气压强；上方为近似真空区。",
+      "file": "scenes/torricelli-experiment.json",
+      "svg": "rendered-scenes/torricelli-experiment.svg",
+      "nodes": 3
+    },
+    {
+      "id": "inverted-cup",
+      "title": "覆杯实验",
+      "category": "力学与运动",
+      "description": "大气压托住倒置杯中的水和纸片。",
+      "file": "scenes/inverted-cup.json",
+      "svg": "rendered-scenes/inverted-cup.svg",
+      "nodes": 3
+    },
+    {
+      "id": "suction-hook",
+      "title": "吸盘挂钩：大气压力与重力",
+      "category": "力学与运动",
+      "description": "吸盘压紧墙面，挂钩所受重力竖直向下。",
+      "file": "scenes/suction-hook.json",
+      "svg": "rendered-scenes/suction-hook.svg",
+      "nodes": 2
+    },
+    {
+      "id": "piston-pump",
+      "title": "活塞式抽水机",
+      "category": "力学与运动",
+      "description": "活塞往复与单向阀配合，使水逐段上升。",
+      "file": "scenes/piston-pump.json",
+      "svg": "rendered-scenes/piston-pump.svg",
+      "nodes": 3
+    },
+    {
+      "id": "centrifugal-pump",
+      "title": "离心式抽水机",
+      "category": "力学与运动",
+      "description": "叶轮转动使液体获得动能并从出口排出。",
+      "file": "scenes/centrifugal-pump.json",
+      "svg": "rendered-scenes/centrifugal-pump.svg",
+      "nodes": 3
+    },
+    {
+      "id": "drinking-straw",
+      "title": "吸管喝饮料",
+      "category": "力学与运动",
+      "description": "吸管内压强降低，饮料在大气压作用下上升。",
+      "file": "scenes/drinking-straw.json",
+      "svg": "rendered-scenes/drinking-straw.svg",
+      "nodes": 3
+    },
+    {
+      "id": "infusion-bottle",
+      "title": "吊瓶输液",
+      "category": "力学与运动",
+      "description": "液面高度提供静液压，滴速受管路与调节夹影响。",
+      "file": "scenes/infusion-bottle.json",
+      "svg": "rendered-scenes/infusion-bottle.svg",
+      "nodes": 3
+    },
+    {
+      "id": "pressure-cooker",
+      "title": "高压锅：气压与沸点",
+      "category": "力学与运动",
+      "description": "密闭容器内压强升高，使液体沸点升高。",
+      "file": "scenes/pressure-cooker.json",
+      "svg": "rendered-scenes/pressure-cooker.svg",
+      "nodes": 3
+    },
+    {
+      "id": "sudden-braking",
+      "title": "汽车急刹：惯性前倾",
+      "category": "力学与运动",
+      "description": "车辆减速时乘员相对车厢向前倾，惯性方向与速度方向一致。",
+      "file": "scenes/sudden-braking.json",
+      "svg": "rendered-scenes/sudden-braking.svg",
+      "nodes": 2
+    },
+    {
+      "id": "seatbelt-principle",
+      "title": "安全带：减缓乘员前冲",
+      "category": "力学与运动",
+      "description": "安全带限制乘员相对车身继续前冲并延长作用时间。",
+      "file": "scenes/seatbelt-principle.json",
+      "svg": "rendered-scenes/seatbelt-principle.svg",
+      "nodes": 3
+    },
+    {
+      "id": "airbag-headrest",
+      "title": "安全气囊与头枕",
+      "category": "力学与运动",
+      "description": "碰撞缓冲与头枕支撑降低头颈部相对运动。",
+      "file": "scenes/airbag-headrest.json",
+      "svg": "rendered-scenes/airbag-headrest.svg",
+      "nodes": 3
+    },
+    {
+      "id": "long-jump-inertia",
+      "title": "跳远助跑与惯性",
+      "category": "力学与运动",
+      "description": "助跑积累的速度有助于起跳后继续向前运动。",
+      "file": "scenes/long-jump-inertia.json",
+      "svg": "rendered-scenes/long-jump-inertia.svg",
+      "nodes": 2
+    },
+    {
+      "id": "hammer-head-fit",
+      "title": "锤头套紧：撞击与惯性",
+      "category": "力学与运动",
+      "description": "手柄撞击地面时，锤头由于惯性相对运动而更紧密地套合。",
+      "file": "scenes/hammer-head-fit.json",
+      "svg": "rendered-scenes/hammer-head-fit.svg",
+      "nodes": 2
+    },
+    {
+      "id": "float-sink-conditions",
+      "title": "漂浮、悬浮与沉底",
+      "category": "力学与运动",
+      "description": "通过浮力和重力箭头比较表示三种状态的受力差异。",
+      "file": "scenes/float-sink-conditions.json",
+      "svg": "rendered-scenes/float-sink-conditions.svg",
+      "nodes": 2
+    },
+    {
+      "id": "hot-air-balloon",
+      "title": "热气球/飞艇浮沉",
+      "category": "力学与运动",
+      "description": "浮力与总重变化决定上升、悬浮或下降趋势。",
+      "file": "scenes/hot-air-balloon.json",
+      "svg": "rendered-scenes/hot-air-balloon.svg",
+      "nodes": 2
+    },
+    {
+      "id": "floating-object",
+      "title": "漂浮：浮力等于重力",
+      "category": "力学与运动",
+      "description": "漂浮时物体静止，浮力与重力大小相等、方向相反。",
+      "file": "scenes/floating-object.json",
+      "svg": "rendered-scenes/floating-object.svg",
+      "nodes": 2
+    },
+    {
+      "id": "suspended-object",
+      "title": "悬浮：浮力等于重力",
+      "category": "力学与运动",
+      "description": "悬浮时物体浸没且静止，浮力与重力平衡。",
+      "file": "scenes/suspended-object.json",
+      "svg": "rendered-scenes/suspended-object.svg",
+      "nodes": 2
+    },
+    {
+      "id": "sinking-object",
+      "title": "下沉：重力大于浮力",
+      "category": "力学与运动",
+      "description": "下沉时重力大于浮力，合力方向向下。",
+      "file": "scenes/sinking-object.json",
+      "svg": "rendered-scenes/sinking-object.svg",
+      "nodes": 2
+    },
+    {
+      "id": "submarine-ballast",
+      "title": "潜水艇水舱调节",
+      "category": "力学与运动",
+      "description": "水舱进水增大总重，排水则降低总重。",
+      "file": "scenes/submarine-ballast.json",
+      "svg": "rendered-scenes/submarine-ballast.svg",
+      "nodes": 2
+    },
+    {
+      "id": "ship-buoyancy",
+      "title": "轮船：空心法增大排水体积",
+      "category": "力学与运动",
+      "description": "船体排开足够多的水后，浮力可与重力平衡。",
+      "file": "scenes/ship-buoyancy.json",
+      "svg": "rendered-scenes/ship-buoyancy.svg",
+      "nodes": 2
+    },
+    {
+      "id": "hydrometer-principle",
+      "title": "密度计与液体密度",
+      "category": "力学与运动",
+      "description": "同一密度计在不同密度液体中的浸入深度不同。",
+      "file": "scenes/hydrometer-principle.json",
+      "svg": "rendered-scenes/hydrometer-principle.svg",
+      "nodes": 2
+    },
+    {
+      "id": "mountain-road",
+      "title": "盘山公路：斜面省力",
+      "category": "力学与运动",
+      "description": "延长路程、减小坡度可降低所需牵引力。",
+      "file": "scenes/mountain-road.json",
+      "svg": "rendered-scenes/mountain-road.svg",
+      "nodes": 2
+    },
+    {
+      "id": "screw-thread",
+      "title": "螺丝钉螺纹：绕斜面",
+      "category": "力学与运动",
+      "description": "螺纹可视作缠绕在圆柱上的斜面。",
+      "file": "scenes/screw-thread.json",
+      "svg": "rendered-scenes/screw-thread.svg",
+      "nodes": 2
+    },
+    {
+      "id": "wheelchair-ramp",
+      "title": "无障碍坡道",
+      "category": "力学与运动",
+      "description": "延长坡道、降低倾角可减小推行力。",
+      "file": "scenes/wheelchair-ramp.json",
+      "svg": "rendered-scenes/wheelchair-ramp.svg",
+      "nodes": 2
+    },
+    {
+      "id": "wheel-and-axle",
+      "title": "轮轴模型",
+      "category": "力学与运动",
+      "description": "大轮施力与小轴负载通过力矩联系。",
+      "file": "scenes/wheel-and-axle.json",
+      "svg": "rendered-scenes/wheel-and-axle.svg",
+      "nodes": 2
+    },
+    {
+      "id": "steering-wheel",
+      "title": "汽车方向盘",
+      "category": "力学与运动",
+      "description": "较大的转动半径可增大力矩。",
+      "file": "scenes/steering-wheel.json",
+      "svg": "rendered-scenes/steering-wheel.svg",
+      "nodes": 2
+    },
+    {
+      "id": "door-handle",
+      "title": "门把手与转轴",
+      "category": "力学与运动",
+      "description": "远离门轴施力通常更容易转动门。",
+      "file": "scenes/door-handle.json",
+      "svg": "rendered-scenes/door-handle.svg",
+      "nodes": 2
+    },
+    {
+      "id": "wrench-torque",
+      "title": "扳手与力矩",
+      "category": "力学与运动",
+      "description": "扳手有效长度和施力方向影响力矩。",
+      "file": "scenes/wrench-torque.json",
+      "svg": "rendered-scenes/wrench-torque.svg",
+      "nodes": 2
+    },
+    {
+      "id": "winch-drum",
+      "title": "卷扬机：轮轴与滑轮",
+      "category": "力学与运动",
+      "description": "卷筒收绳配合滑轮组提升重物。",
+      "file": "scenes/winch-drum.json",
+      "svg": "rendered-scenes/winch-drum.svg",
+      "nodes": 3
+    },
+    {
+      "id": "solid-pressure-block",
+      "title": "柱体/立方体对地面的压强",
+      "category": "力学与运动",
+      "description": "压力相同情况下，受力面积越小压强越大。",
+      "file": "scenes/solid-pressure-block.json",
+      "svg": "rendered-scenes/solid-pressure-block.svg",
+      "nodes": 2
+    },
+    {
+      "id": "backpack-straps",
+      "title": "书包宽背带",
+      "category": "力学与运动",
+      "description": "宽背带增大接触面积，减小肩部压强。",
+      "file": "scenes/backpack-straps.json",
+      "svg": "rendered-scenes/backpack-straps.svg",
+      "nodes": 2
+    },
+    {
+      "id": "knife-edge",
+      "title": "菜刀磨刃：减小受力面积",
+      "category": "力学与运动",
+      "description": "刀刃变锋利后，接触面积减小、压强增大。",
+      "file": "scenes/knife-edge.json",
+      "svg": "rendered-scenes/knife-edge.svg",
+      "nodes": 2
+    },
+    {
+      "id": "railway-sleepers",
+      "title": "铁轨下铺枕木",
+      "category": "力学与运动",
+      "description": "枕木增大与地面接触面积，减小地基压强。",
+      "file": "scenes/railway-sleepers.json",
+      "svg": "rendered-scenes/railway-sleepers.svg",
+      "nodes": 3
+    },
+    {
+      "id": "thumbtack",
+      "title": "图钉尖端与按帽",
+      "category": "力学与运动",
+      "description": "按帽面积大、尖端面积小，形成不同压强。",
+      "file": "scenes/thumbtack.json",
+      "svg": "rendered-scenes/thumbtack.svg",
+      "nodes": 2
+    },
+    {
+      "id": "parallel-circuit",
+      "title": "并联电路",
+      "category": "电与磁",
+      "description": "两条支路分别接入电源，元件两端电压相同。",
+      "file": "scenes/parallel-circuit.json",
+      "svg": "rendered-scenes/parallel-circuit.svg",
+      "nodes": 3
+    },
+    {
+      "id": "flashlight-circuit",
+      "title": "手电筒内部电路",
+      "category": "电与磁",
+      "description": "电池、开关和灯泡构成简单闭合回路。",
+      "file": "scenes/flashlight-circuit.json",
+      "svg": "rendered-scenes/flashlight-circuit.svg",
+      "nodes": 3
+    },
+    {
+      "id": "fuel-gauge",
+      "title": "水量表/油量表：浮子变阻",
+      "category": "电与磁",
+      "description": "浮子带动滑片改变电阻，从而改变仪表读数。",
+      "file": "scenes/fuel-gauge.json",
+      "svg": "rendered-scenes/fuel-gauge.svg",
+      "nodes": 3
+    },
+    {
+      "id": "resistor-box",
+      "title": "电阻箱内部结构",
+      "category": "电与磁",
+      "description": "通过开关选择不同电阻段，组合得到目标阻值。",
+      "file": "scenes/resistor-box.json",
+      "svg": "rendered-scenes/resistor-box.svg",
+      "nodes": 3
+    },
+    {
+      "id": "ammeter-voltmeter",
+      "title": "电流表串联、电压表并联",
+      "category": "电与磁",
+      "description": "电流表串联测电流，电压表并联测电压。",
+      "file": "scenes/ammeter-voltmeter.json",
+      "svg": "rendered-scenes/ammeter-voltmeter.svg",
+      "nodes": 4
+    },
+    {
+      "id": "household-wiring",
+      "title": "家庭电路：火线、零线、地线",
+      "category": "电与磁",
+      "description": "火线与零线供电，保护接地用于降低触电风险。",
+      "file": "scenes/household-wiring.json",
+      "svg": "rendered-scenes/household-wiring.svg",
+      "nodes": 3
+    },
+    {
+      "id": "lamp-holder",
+      "title": "螺口灯泡的安全接法",
+      "category": "电与磁",
+      "description": "开关应接在火线一侧，螺口外壳接零线一侧。",
+      "file": "scenes/lamp-holder.json",
+      "svg": "rendered-scenes/lamp-holder.svg",
+      "nodes": 3
+    },
+    {
+      "id": "leakage-breaker",
+      "title": "漏电保护器动作原理",
+      "category": "电与磁",
+      "description": "检测火线与零线电流差，异常时切断电源。",
+      "file": "scenes/leakage-breaker.json",
+      "svg": "rendered-scenes/leakage-breaker.svg",
+      "nodes": 3
+    },
+    {
+      "id": "overload-breaker",
+      "title": "空气开关：过载与短路",
+      "category": "电与磁",
+      "description": "电流超过保护阈值时，开关机构断开回路。",
+      "file": "scenes/overload-breaker.json",
+      "svg": "rendered-scenes/overload-breaker.svg",
+      "nodes": 3
+    },
+    {
+      "id": "three-pin-plug",
+      "title": "三脚插头内部连接",
+      "category": "电与磁",
+      "description": "火线、零线、保护地线分别连接到对应插脚。",
+      "file": "scenes/three-pin-plug.json",
+      "svg": "rendered-scenes/three-pin-plug.svg",
+      "nodes": 2
+    },
+    {
+      "id": "relay-control",
+      "title": "电磁继电器：控制电路与工作电路",
+      "category": "电与磁",
+      "description": "控制线圈吸引衔铁，使触点改变工作电路通断。",
+      "file": "scenes/relay-control.json",
+      "svg": "rendered-scenes/relay-control.svg",
+      "nodes": 3
+    },
+    {
+      "id": "water-level-alarm",
+      "title": "水位自动报警器",
+      "category": "电与磁",
+      "description": "水位接触探针后闭合控制回路，驱动电铃报警。",
+      "file": "scenes/water-level-alarm.json",
+      "svg": "rendered-scenes/water-level-alarm.svg",
+      "nodes": 3
+    },
+    {
+      "id": "greenhouse-alarm",
+      "title": "温度自动报警器",
+      "category": "电与磁",
+      "description": "温控元件达到设定状态后接通报警电路。",
+      "file": "scenes/greenhouse-alarm.json",
+      "svg": "rendered-scenes/greenhouse-alarm.svg",
+      "nodes": 3
+    },
+    {
+      "id": "burglar-alarm",
+      "title": "防盗报警：踏板触发",
+      "category": "电与磁",
+      "description": "踏板动作改变开关状态，继电器驱动报警器。",
+      "file": "scenes/burglar-alarm.json",
+      "svg": "rendered-scenes/burglar-alarm.svg",
+      "nodes": 3
+    },
+    {
+      "id": "electric-bell-cycle",
+      "title": "电铃的反复振动",
+      "category": "电与磁",
+      "description": "电磁铁吸引衔铁、锤击铃体，触点断开后循环复位。",
+      "file": "scenes/electric-bell-cycle.json",
+      "svg": "rendered-scenes/electric-bell-cycle.svg",
+      "nodes": 3
+    },
+    {
+      "id": "motor-force",
+      "title": "通电导体在磁场中受力",
+      "category": "电与磁",
+      "description": "磁场、导体和电流方向共同决定受力方向。",
+      "file": "scenes/motor-force.json",
+      "svg": "rendered-scenes/motor-force.svg",
+      "nodes": 3
+    },
+    {
+      "id": "motor-commutator",
+      "title": "直流电动机与换向器",
+      "category": "电与磁",
+      "description": "线圈转过半周后换向，使转动力矩方向保持一致。",
+      "file": "scenes/motor-commutator.json",
+      "svg": "rendered-scenes/motor-commutator.svg",
+      "nodes": 3
+    },
+    {
+      "id": "loudspeaker-principle",
+      "title": "扬声器：电信号转声音",
+      "category": "电与磁",
+      "description": "音频电流改变线圈受力，带动纸盆往复振动。",
+      "file": "scenes/loudspeaker-principle.json",
+      "svg": "rendered-scenes/loudspeaker-principle.svg",
+      "nodes": 2
+    },
+    {
+      "id": "dynamic-microphone",
+      "title": "动圈式话筒：声转电",
+      "category": "电与磁",
+      "description": "声波带动线圈切割磁感线，产生感应电流。",
+      "file": "scenes/dynamic-microphone.json",
+      "svg": "rendered-scenes/dynamic-microphone.svg",
+      "nodes": 2
+    },
+    {
+      "id": "induction-rod",
+      "title": "导体棒切割磁感线",
+      "category": "电与磁",
+      "description": "导体运动切割磁感线产生感应电流。",
+      "file": "scenes/induction-rod.json",
+      "svg": "rendered-scenes/induction-rod.svg",
+      "nodes": 3
+    },
+    {
+      "id": "hand-crank-generator",
+      "title": "手摇发电机",
+      "category": "电与磁",
+      "description": "机械转动转化为电能，可驱动小灯泡。",
+      "file": "scenes/hand-crank-generator.json",
+      "svg": "rendered-scenes/hand-crank-generator.svg",
+      "nodes": 3
+    },
+    {
+      "id": "jogging-light",
+      "title": "节能夜跑灯",
+      "category": "电与磁",
+      "description": "磁体往复运动在线圈中产生感应电流点亮 LED。",
+      "file": "scenes/jogging-light.json",
+      "svg": "rendered-scenes/jogging-light.svg",
+      "nodes": 3
+    },
+    {
+      "id": "pinhole-camera",
+      "title": "小孔成像：倒立实像",
+      "category": "光、热与声",
+      "description": "物体上下两端的光线通过小孔交叉到达屏幕。",
+      "file": "scenes/pinhole-camera.json",
+      "svg": "rendered-scenes/pinhole-camera.svg",
+      "nodes": 3
+    },
+    {
+      "id": "plane-mirror-image",
+      "title": "平面镜成像：等大虚像",
+      "category": "光、热与声",
+      "description": "像与物关于镜面对称，虚像位置以虚线表示。",
+      "file": "scenes/plane-mirror-image.json",
+      "svg": "rendered-scenes/plane-mirror-image.svg",
+      "nodes": 3
+    },
+    {
+      "id": "reflection-refraction",
+      "title": "光的反射与折射",
+      "category": "光、热与声",
+      "description": "显示入射光、反射光、折射光与法线。",
+      "file": "scenes/reflection-refraction.json",
+      "svg": "rendered-scenes/reflection-refraction.svg",
+      "nodes": 3
+    },
+    {
+      "id": "lens-three-rays",
+      "title": "凸透镜三条特殊光线",
+      "category": "光、热与声",
+      "description": "平行主光轴、过光心、过焦点的典型作图规则。",
+      "file": "scenes/lens-three-rays.json",
+      "svg": "rendered-scenes/lens-three-rays.svg",
+      "nodes": 4
+    },
+    {
+      "id": "tree-shadow-pinhole",
+      "title": "树荫下圆形光斑",
+      "category": "光、热与声",
+      "description": "树叶间小孔形成太阳的缩小像。",
+      "file": "scenes/tree-shadow-pinhole.json",
+      "svg": "rendered-scenes/tree-shadow-pinhole.svg",
+      "nodes": 3
+    },
+    {
+      "id": "eye-glasses",
+      "title": "眼睛与近视/远视矫正",
+      "category": "光、热与声",
+      "description": "用凹透镜或凸透镜调整光线会聚位置。",
+      "file": "scenes/eye-glasses.json",
+      "svg": "rendered-scenes/eye-glasses.svg",
+      "nodes": 3
+    },
+    {
+      "id": "camera-projector",
+      "title": "照相机/投影仪/放大镜",
+      "category": "光、热与声",
+      "description": "物距变化决定像距、像的大小和正倒。",
+      "file": "scenes/camera-projector.json",
+      "svg": "rendered-scenes/camera-projector.svg",
+      "nodes": 3
+    },
+    {
+      "id": "fiber-optics",
+      "title": "光纤通信：全反射",
+      "category": "光、热与声",
+      "description": "光线在光纤芯层与包层界面内多次反射传播。",
+      "file": "scenes/fiber-optics.json",
+      "svg": "rendered-scenes/fiber-optics.svg",
+      "nodes": 3
+    },
+    {
+      "id": "melting-curve",
+      "title": "晶体熔化/凝固温度曲线",
+      "category": "光、热与声",
+      "description": "温度随时间变化，熔化过程中出现平台。",
+      "file": "scenes/melting-curve.json",
+      "svg": "rendered-scenes/melting-curve.svg",
+      "nodes": 2
+    },
+    {
+      "id": "boiling-curve",
+      "title": "水沸腾实验温度曲线",
+      "category": "光、热与声",
+      "description": "持续吸热但沸腾期间水温近似保持不变。",
+      "file": "scenes/boiling-curve.json",
+      "svg": "rendered-scenes/boiling-curve.svg",
+      "nodes": 3
+    },
+    {
+      "id": "molecular-motion",
+      "title": "分子热运动",
+      "category": "光、热与声",
+      "description": "不同位置的小球与随机轨迹表示无规则热运动。",
+      "file": "scenes/molecular-motion.json",
+      "svg": "rendered-scenes/molecular-motion.svg",
+      "nodes": 4
+    },
+    {
+      "id": "white-vapor",
+      "title": "白气现象：液化小水滴",
+      "category": "光、热与声",
+      "description": "热水蒸气遇冷液化形成可见小水滴，方向受密度与气流影响。",
+      "file": "scenes/white-vapor.json",
+      "svg": "rendered-scenes/white-vapor.svg",
+      "nodes": 3
+    },
+    {
+      "id": "fridge-cycle",
+      "title": "冰箱制冷循环",
+      "category": "光、热与声",
+      "description": "制冷剂在蒸发器汽化吸热、冷凝器液化放热。",
+      "file": "scenes/fridge-cycle.json",
+      "svg": "rendered-scenes/fridge-cycle.svg",
+      "nodes": 4
+    },
+    {
+      "id": "rubbing-blowing-warmth",
+      "title": "搓手做功与哈气取暖",
+      "category": "光、热与声",
+      "description": "摩擦做功与热传递是改变内能的两种方式。",
+      "file": "scenes/rubbing-blowing-warmth.json",
+      "svg": "rendered-scenes/rubbing-blowing-warmth.svg",
+      "nodes": 3
+    },
+    {
+      "id": "four-stroke-engine",
+      "title": "四冲程内燃机",
+      "category": "光、热与声",
+      "description": "吸气、压缩、做功、排气四个冲程依次发生。",
+      "file": "scenes/four-stroke-engine.json",
+      "svg": "rendered-scenes/four-stroke-engine.svg",
+      "nodes": 4
+    },
+    {
+      "id": "engine-energy-flow",
+      "title": "热机效率与能量流向",
+      "category": "光、热与声",
+      "description": "燃料内能转为有用机械功，另有废气和散热损失。",
+      "file": "scenes/engine-energy-flow.json",
+      "svg": "rendered-scenes/engine-energy-flow.svg",
+      "nodes": 3
+    },
+    {
+      "id": "steam-turbine",
+      "title": "蒸汽轮机推动叶片",
+      "category": "光、热与声",
+      "description": "高温高压蒸汽推动涡轮叶片转动并输出机械能。",
+      "file": "scenes/steam-turbine.json",
+      "svg": "rendered-scenes/steam-turbine.svg",
+      "nodes": 3
+    },
+    {
+      "id": "reentry-heating",
+      "title": "火箭/返回舱摩擦生热",
+      "category": "光、热与声",
+      "description": "高速运动与空气相互作用导致表面剧烈加热。",
+      "file": "scenes/reentry-heating.json",
+      "svg": "rendered-scenes/reentry-heating.svg",
+      "nodes": 3
+    },
+    {
+      "id": "oscilloscope-tones",
+      "title": "音调、响度、音色波形对比",
+      "category": "光、热与声",
+      "description": "频率影响音调，振幅影响响度，波形反映音色差异。",
+      "file": "scenes/oscilloscope-tones.json",
+      "svg": "rendered-scenes/oscilloscope-tones.svg",
+      "nodes": 3
+    },
+    {
+      "id": "sound-wave-medium",
+      "title": "声波在介质中传播",
+      "category": "光、热与声",
+      "description": "疏密相间的纵波通过介质传递振动和能量。",
+      "file": "scenes/sound-wave-medium.json",
+      "svg": "rendered-scenes/sound-wave-medium.svg",
+      "nodes": 2
+    },
+    {
+      "id": "sonar-ranging",
+      "title": "回声测距/声呐/倒车雷达",
+      "category": "光、热与声",
+      "description": "通过发射与接收回声的往返时间估计距离。",
+      "file": "scenes/sonar-ranging.json",
+      "svg": "rendered-scenes/sonar-ranging.svg",
+      "nodes": 3
+    },
+    {
+      "id": "ultrasound-cleaner",
+      "title": "超声波清洗与碎石",
+      "category": "光、热与声",
+      "description": "高频振动使液体产生强烈扰动，或用于医疗碎石。",
+      "file": "scenes/ultrasound-cleaner.json",
+      "svg": "rendered-scenes/ultrasound-cleaner.svg",
+      "nodes": 3
+    },
+    {
+      "id": "string-pitch",
+      "title": "弦乐器：弦长与张力影响音调",
+      "category": "光、热与声",
+      "description": "弦更短或张力更大时，振动频率通常更高。",
+      "file": "scenes/string-pitch.json",
+      "svg": "rendered-scenes/string-pitch.svg",
+      "nodes": 3
+    },
+    {
+      "id": "lab-balance",
+      "title": "托盘天平：调平与称量",
+      "category": "实验操作",
+      "description": "通过横梁平衡比较物体质量。",
+      "file": "scenes/lab-balance.json",
+      "svg": "rendered-scenes/lab-balance.svg",
+      "nodes": 2
+    },
+    {
+      "id": "measuring-cylinder",
+      "title": "量筒：读取液体体积",
+      "category": "实验操作",
+      "description": "视线应与液体凹液面最低点水平。",
+      "file": "scenes/measuring-cylinder.json",
+      "svg": "rendered-scenes/measuring-cylinder.svg",
+      "nodes": 2
+    },
+    {
+      "id": "thermometer-types",
+      "title": "实验室温度计与体温计",
+      "category": "实验操作",
+      "description": "根据量程、分度值与结构选择正确读数方式。",
+      "file": "scenes/thermometer-types.json",
+      "svg": "rendered-scenes/thermometer-types.svg",
+      "nodes": 2
+    },
+    {
+      "id": "ruler-reading",
+      "title": "刻度尺估读",
+      "category": "实验操作",
+      "description": "读数包含准确刻度与估读位，读数前先认清零刻度。",
+      "file": "scenes/ruler-reading.json",
+      "svg": "rendered-scenes/ruler-reading.svg",
+      "nodes": 2
+    },
+    {
+      "id": "stopwatch-reading",
+      "title": "秒表计时",
+      "category": "实验操作",
+      "description": "启动、停止和复位后读取时间。",
+      "file": "scenes/stopwatch-reading.json",
+      "svg": "rendered-scenes/stopwatch-reading.svg",
+      "nodes": 2
+    },
+    {
+      "id": "spring-scale-reading",
+      "title": "弹簧测力计调零与读数",
+      "category": "实验操作",
+      "description": "沿受力方向使用测力计，读数时视线垂直刻度盘。",
+      "file": "scenes/spring-scale-reading.json",
+      "svg": "rendered-scenes/spring-scale-reading.svg",
+      "nodes": 2
+    },
+    {
+      "id": "electrical-meter-reading",
+      "title": "电流表与电压表量程接线",
+      "category": "实验操作",
+      "description": "电流表串联、电压表并联，均需选择合适量程。",
+      "file": "scenes/electrical-meter-reading.json",
+      "svg": "rendered-scenes/electrical-meter-reading.svg",
+      "nodes": 3
+    },
+    {
+      "id": "boiling-experiment-apparatus",
+      "title": "水沸腾实验装置",
+      "category": "实验操作",
+      "description": "酒精灯加热烧杯，温度计测水温并记录时间。",
+      "file": "scenes/boiling-experiment-apparatus.json",
+      "svg": "rendered-scenes/boiling-experiment-apparatus.svg",
+      "nodes": 4
+    },
+    {
+      "id": "friction-experiment",
+      "title": "滑动摩擦力探究",
+      "category": "实验操作",
+      "description": "弹簧测力计匀速拉动物块，比对木板、棉布与毛巾表面。",
+      "file": "scenes/friction-experiment.json",
+      "svg": "rendered-scenes/friction-experiment.svg",
+      "nodes": 3
+    },
+    {
+      "id": "liquid-pressure-probe",
+      "title": "液体压强探究",
+      "category": "实验操作",
+      "description": "U 形压强计探头的深度、方向和液体密度影响压强。",
+      "file": "scenes/liquid-pressure-probe.json",
+      "svg": "rendered-scenes/liquid-pressure-probe.svg",
+      "nodes": 3
+    },
+    {
+      "id": "buoyancy-weighing",
+      "title": "称重法测浮力",
+      "category": "实验操作",
+      "description": "测量金属块空气中重力及浸没液体后的示数差。",
+      "file": "scenes/buoyancy-weighing.json",
+      "svg": "rendered-scenes/buoyancy-weighing.svg",
+      "nodes": 3
+    },
+    {
+      "id": "lever-balance-experiment",
+      "title": "杠杆平衡条件探究",
+      "category": "实验操作",
+      "description": "改变动力、阻力和力臂，观察杠杆平衡。",
+      "file": "scenes/lever-balance-experiment.json",
+      "svg": "rendered-scenes/lever-balance-experiment.svg",
+      "nodes": 3
+    },
+    {
+      "id": "optics-bench-experiment",
+      "title": "凸透镜光具座实验",
+      "category": "实验操作",
+      "description": "蜡烛、凸透镜与光屏沿同一光轴布置。",
+      "file": "scenes/optics-bench-experiment.json",
+      "svg": "rendered-scenes/optics-bench-experiment.svg",
+      "nodes": 4
+    },
+    {
+      "id": "ohm-law-experiment",
+      "title": "伏安法测电阻/欧姆定律",
+      "category": "实验操作",
+      "description": "电流表串联，电压表并联，滑动变阻器调节电流。",
+      "file": "scenes/ohm-law-experiment.json",
+      "svg": "rendered-scenes/ohm-law-experiment.svg",
+      "nodes": 5
+    },
+    {
+      "id": "bulb-power-experiment",
+      "title": "测量小灯泡电功率",
+      "category": "实验操作",
+      "description": "调节滑动变阻器，测量小灯泡两端电压和通过电流。",
+      "file": "scenes/bulb-power-experiment.json",
+      "svg": "rendered-scenes/bulb-power-experiment.svg",
+      "nodes": 5
+    },
+    {
+      "id": "voltage-resistance-inquiry",
+      "title": "探究电流与电压、电阻关系",
+      "category": "实验操作",
+      "description": "保持变量控制条件，改变电压或电阻并记录电流。",
+      "file": "scenes/voltage-resistance-inquiry.json",
+      "svg": "rendered-scenes/voltage-resistance-inquiry.svg",
+      "nodes": 4
+    },
+    {
+      "id": "energy-flow-diagram",
+      "title": "能量流向：有用功与损失",
+      "category": "能量与工程实践",
+      "description": "输入能量分流为有用输出与散失能量。",
+      "file": "scenes/energy-flow-diagram.json",
+      "svg": "rendered-scenes/energy-flow-diagram.svg",
+      "nodes": 3
+    },
+    {
+      "id": "nuclear-fusion",
+      "title": "链式反应与核聚变示意",
+      "category": "能量与工程实践",
+      "description": "用能量模块表示核反应前后能量释放，不涉及真实比例。",
+      "file": "scenes/nuclear-fusion.json",
+      "svg": "rendered-scenes/nuclear-fusion.svg",
+      "nodes": 3
+    },
+    {
+      "id": "solar-hat",
+      "title": "太阳能凉帽：光伏驱动风扇",
+      "category": "能量与工程实践",
+      "description": "光能经太阳能电池转为电能，再转为风扇的机械能。",
+      "file": "scenes/solar-hat.json",
+      "svg": "rendered-scenes/solar-hat.svg",
+      "nodes": 3
+    },
+    {
+      "id": "hydropower-station",
+      "title": "水电站：水能转化为电能",
+      "category": "能量与工程实践",
+      "description": "高处水流推动水轮机，再带动发电机。",
+      "file": "scenes/hydropower-station.json",
+      "svg": "rendered-scenes/hydropower-station.svg",
+      "nodes": 3
+    },
+    {
+      "id": "electric-car-energy",
+      "title": "电动汽车与能量回收",
+      "category": "能量与工程实践",
+      "description": "电池电能驱动车轮，制动时部分机械能可回收到电池。",
+      "file": "scenes/electric-car-energy.json",
+      "svg": "rendered-scenes/electric-car-energy.svg",
+      "nodes": 3
+    },
+    {
+      "id": "dragon-bone-waterwheel",
+      "title": "龙骨水车：链传动与杠杆",
+      "category": "能量与工程实践",
+      "description": "人力经轮轴与链传动提升水流，体现机械能传递。",
+      "file": "scenes/dragon-bone-waterwheel.json",
+      "svg": "rendered-scenes/dragon-bone-waterwheel.svg",
+      "nodes": 3
+    },
+    {
+      "id": "piston-pump-engineering",
+      "title": "简易活塞式抽水机工程模型",
+      "category": "能量与工程实践",
+      "description": "摇柄带动活塞往复，单向阀控制吸水和排水方向。",
+      "file": "scenes/piston-pump-engineering.json",
+      "svg": "rendered-scenes/piston-pump-engineering.svg",
+      "nodes": 3
+    },
+    {
+      "id": "siphon-cup",
+      "title": "虹吸现象：公道杯/鱼菜共生",
+      "category": "能量与工程实践",
+      "description": "连续充液的弯管在出口较低时产生虹吸流动。",
+      "file": "scenes/siphon-cup.json",
+      "svg": "rendered-scenes/siphon-cup.svg",
+      "nodes": 3
+    },
+    {
+      "id": "night-running-light-engineering",
+      "title": "节能夜跑灯综合模型",
+      "category": "能量与工程实践",
+      "description": "运动带来磁体与线圈相对运动，感应电流点亮灯。",
+      "file": "scenes/night-running-light-engineering.json",
+      "svg": "rendered-scenes/night-running-light-engineering.svg",
+      "nodes": 4
+    }
+  ]
+}

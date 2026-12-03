@@ -1,0 +1,46 @@
+{
+  "id": "resistor-box",
+  "title": "电阻箱内部结构",
+  "category": "电与磁",
+  "description": "通过开关选择不同电阻段，组合得到目标阻值。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "resistor",
+      "type": "resistor",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "switch2",
+      "type": "switch",
+      "placement": {
+        "relativeTo": "resistor",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "resistor3",
+      "type": "resistor",
+      "placement": {
+        "relativeTo": "resistor",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "电阻箱内部结构",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

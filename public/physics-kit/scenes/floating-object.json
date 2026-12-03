@@ -1,0 +1,54 @@
+{
+  "id": "floating-object",
+  "title": "漂浮：浮力等于重力",
+  "category": "力学与运动",
+  "description": "漂浮时物体静止，浮力与重力大小相等、方向相反。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "vessel",
+      "type": "vessel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "block2",
+      "type": "block",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "漂浮：浮力等于重力",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "forces": [
+    {
+      "on": "block2",
+      "type": "gravity",
+      "anchor": "center",
+      "label": "G",
+      "length": 58,
+      "color": "#d94c4c"
+    },
+    {
+      "on": "block2",
+      "type": "normal-up",
+      "anchor": "center",
+      "label": "F浮",
+      "length": 58,
+      "color": "#2c9674"
+    }
+  ]
+}

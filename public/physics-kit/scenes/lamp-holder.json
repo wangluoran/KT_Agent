@@ -1,0 +1,46 @@
+{
+  "id": "lamp-holder",
+  "title": "螺口灯泡的安全接法",
+  "category": "电与磁",
+  "description": "开关应接在火线一侧，螺口外壳接零线一侧。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "lamp-house",
+      "type": "lamp-house",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "switch2",
+      "type": "switch",
+      "placement": {
+        "relativeTo": "lamp-house",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "battery3",
+      "type": "battery",
+      "placement": {
+        "relativeTo": "lamp-house",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "螺口灯泡的安全接法",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

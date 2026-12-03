@@ -1,0 +1,14 @@
+{
+  "id": "optics.convex",
+  "label": "凸透镜成像",
+  "kind": "optics",
+  "keywords": ["凸透镜", "凸透镜成像", "透镜成像", "三条特殊光线", "焦点"],
+  "when": "展示凸透镜、主光轴、焦点、物体、像和三条特殊光线；距离大于焦距时成倒立实像。",
+  "params": {
+    "focal": {"type": "number", "default": 1.5, "min": 0.6, "max": 4, "label": "焦距"},
+    "distance": {"type": "number", "default": 2.6, "min": 0.8, "max": 6, "label": "物距"},
+    "height": {"type": "number", "default": 0.9, "min": 0.2, "max": 1.6, "label": "物高"}
+  },
+  "example": {"focal": 1.5, "distance": 2.6, "height": 0.9},
+  "checks": ["三条特殊光线交于同一点", "物距大于焦距时像倒立", "焦点和主光轴标注清楚"]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "guillotine",
+  "title": "大铡刀：杠杆应用",
+  "category": "力学与运动",
+  "description": "刀柄施力绕铰链转动，刀刃切割物体。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "lever",
+      "type": "lever",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "pivot2",
+      "type": "pivot",
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "below",
+        "gap": 0,
+        "align": "axis",
+        "anchor": "apex"
+      }
+    },
+    {
+      "id": "block3",
+      "type": "block",
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "大铡刀：杠杆应用",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "leverDiagrams": [
+    {
+      "lever": "lever",
+      "pivot": "pivot2",
+      "forces": [
+        {
+          "at": "lever.leftEnd",
+          "vector": [
+            0,
+            -68
+          ],
+          "label": "F₁",
+          "color": "#d94c4c"
+        },
+        {
+          "at": "lever.rightEnd",
+          "vector": [
+            0,
+            62
+          ],
+          "label": "F₂",
+          "color": "#2c9674"
+        }
+      ],
+      "showArms": true
+    }
+  ]
+}

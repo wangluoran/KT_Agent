@@ -1,0 +1,46 @@
+{
+  "id": "white-vapor",
+  "title": "白气现象：液化小水滴",
+  "category": "光、热与声",
+  "description": "热水蒸气遇冷液化形成可见小水滴，方向受密度与气流影响。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "vessel",
+      "type": "vessel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "steam2",
+      "type": "steam",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "ice3",
+      "type": "ice",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "白气现象：液化小水滴",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

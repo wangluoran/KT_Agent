@@ -1,0 +1,36 @@
+{
+  "id": "loudspeaker-principle",
+  "title": "扬声器：电信号转声音",
+  "category": "电与磁",
+  "description": "音频电流改变线圈受力，带动纸盆往复振动。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "speaker",
+      "type": "speaker",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "motor2",
+      "type": "motor",
+      "placement": {
+        "relativeTo": "speaker",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "扬声器：电信号转声音",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

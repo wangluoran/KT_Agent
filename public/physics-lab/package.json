@@ -1,0 +1,6 @@
+{
+  "name": "kt-physics-lab",
+  "private": true,
+  "type": "module",
+  "description": "KT-Agent 物理实验台：71 个 PhET 物理实验的中文浏览器模块（本地运行，无外部依赖）"
+}

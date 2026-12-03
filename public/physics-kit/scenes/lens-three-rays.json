@@ -1,0 +1,72 @@
+{
+  "id": "lens-three-rays",
+  "title": "凸透镜三条特殊光线",
+  "category": "光、热与声",
+  "description": "平行主光轴、过光心、过焦点的典型作图规则。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "lens",
+      "type": "lens",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "object-arrow2",
+      "type": "object-arrow",
+      "placement": {
+        "relativeTo": "lens",
+        "relation": "leftOf",
+        "gap": 230,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "screen3",
+      "type": "screen",
+      "placement": {
+        "relativeTo": "lens",
+        "relation": "rightOf",
+        "gap": 210,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "image",
+      "type": "object-arrow",
+      "height": 42,
+      "label": "像",
+      "placement": {
+        "relativeTo": "lens",
+        "relation": "rightOf",
+        "gap": 200,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "凸透镜三条特殊光线",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "optics": [
+    {
+      "id": "thin-lens-rays",
+      "type": "convex-lens",
+      "lens": "lens",
+      "object": "object-arrow2",
+      "image": "image",
+      "focalLength": 70,
+      "rays": [
+        "parallel",
+        "center"
+      ]
+    }
+  ]
+}

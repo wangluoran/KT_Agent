@@ -1,0 +1,14 @@
+{
+  "id": "pulley.fixed",
+  "label": "定滑轮",
+  "kind": "pulley",
+  "mode": "fixed",
+  "view": "scene",
+  "keywords": ["定滑轮", "固定滑轮", "旗杆顶的滑轮"],
+  "when": "滑轮轴固定不动，绳子绕过滑轮，一端挂重物，另一端向下拉。适合讲“只改变方向、不省力”。",
+  "params": {
+    "mass_a": {"type": "number", "default": 4, "min": 0.1, "max": 1000, "label": "重物质量（kg）"}
+  },
+  "example": {"mass_a": 4},
+  "checks": ["滑轮固定在天花板/支架上", "左绳挂重物", "右绳自由端向下", "绳子连续绕滑轮"]
+}

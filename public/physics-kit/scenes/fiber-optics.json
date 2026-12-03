@@ -1,0 +1,46 @@
+{
+  "id": "fiber-optics",
+  "title": "光纤通信：全反射",
+  "category": "光、热与声",
+  "description": "光线在光纤芯层与包层界面内多次反射传播。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "ray",
+      "type": "ray",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "pipe2",
+      "type": "pipe",
+      "placement": {
+        "relativeTo": "ray",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "ray3",
+      "type": "ray",
+      "placement": {
+        "relativeTo": "ray",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "光纤通信：全反射",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

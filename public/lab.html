@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>物理实验台</title><link rel="stylesheet" href="/lab.css"></head>
+<body>
+<header><a href="/">← 学习空间</a><strong>物理实验台</strong><a href="/classroom.html">班级课堂</a></header>
+<main>
+  <section class="intro"><span>本地物理实验室</span><h1>把想法，放进实验里。</h1><p>先预测，再动手。改变一个条件，观察变化，找到自己的解释。</p><p class="badge">本地运行 · 无需生成课件</p></section>
+  <p id="summary" role="status"></p>
+  <div class="filters"><label for="search">查找实验</label><input id="search" type="search" placeholder="实验名称或知识点"><label for="category">分类</label><select id="category"><option value="">全部分类</option><option>力学</option><option>光学</option><option>波与声</option><option>热学</option><option>电与磁</option><option>近代物理</option></select></div>
+  <section id="catalog" aria-live="polite"><p>正在加载实验…</p></section>
+  <section id="workspace" hidden><div class="experiment-head"><div><span>正在探索</span><h2 id="title"></h2></div><button id="close" type="button">收起实验</button></div><p id="task"></p><iframe id="experiment" title="PhET 物理实验" allowfullscreen></iframe><div class="experiment-footer"><p id="credit"></p><a id="open" target="_blank" rel="noopener">在新窗口打开 ↗</a><a id="license" target="_blank" rel="noopener">许可说明</a></div><label for="notes">我的实验记录</label><textarea id="notes" rows="5" placeholder="我的预测：\n我改变了什么：\n我观察到了什么：\n我的解释："></textarea><small>记录保存在当前浏览器中。</small></section>
+</main><script src="/lab.js"></script>
+</body></html>

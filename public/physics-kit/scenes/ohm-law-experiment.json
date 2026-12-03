@@ -1,0 +1,66 @@
+{
+  "id": "ohm-law-experiment",
+  "title": "伏安法测电阻/欧姆定律",
+  "category": "实验操作",
+  "description": "电流表串联，电压表并联，滑动变阻器调节电流。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "battery",
+      "type": "battery",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "rheostat2",
+      "type": "rheostat",
+      "placement": {
+        "relativeTo": "battery",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "meter3",
+      "type": "meter",
+      "placement": {
+        "relativeTo": "battery",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "meter4",
+      "type": "meter",
+      "placement": {
+        "relativeTo": "battery",
+        "relation": "above",
+        "gap": 145,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "resistor5",
+      "type": "resistor",
+      "placement": {
+        "relativeTo": "battery",
+        "relation": "below",
+        "gap": 145,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "伏安法测电阻/欧姆定律",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

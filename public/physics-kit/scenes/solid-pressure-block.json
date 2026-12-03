@@ -1,0 +1,46 @@
+{
+  "id": "solid-pressure-block",
+  "title": "柱体/立方体对地面的压强",
+  "category": "力学与运动",
+  "description": "压力相同情况下，受力面积越小压强越大。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "block",
+      "type": "block",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "ground2",
+      "type": "ground",
+      "placement": {
+        "relativeTo": "block",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "柱体/立方体对地面的压强",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "forces": [
+    {
+      "on": "block",
+      "anchor": "bottom",
+      "type": "gravity",
+      "label": "F压",
+      "length": 55,
+      "color": "#d94c4c"
+    }
+  ]
+}

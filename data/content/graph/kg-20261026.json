@@ -1,0 +1,9247 @@
+{
+ "version": "kg-v1",
+ "hash": "00677bc9bfb6f8167ae3e28b4154d9f0626eb456",
+ "nodes": [
+  {
+   "id": "concept:串联和并联",
+   "type": "concept",
+   "label": "串联和并联",
+   "module": "九年级·电流和电路",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 53,
+   "prereqs": [
+    "电路"
+   ]
+  },
+  {
+   "id": "concept:二力平衡",
+   "type": "concept",
+   "label": "二力平衡",
+   "module": "八下·运动和力",
+   "source": "course",
+   "has_items": true,
+   "item_count": 7,
+   "order": 28,
+   "prereqs": [
+    "牛顿第一定律"
+   ]
+  },
+  {
+   "id": "concept:信息的传递",
+   "type": "concept",
+   "label": "信息的传递",
+   "module": "九年级·信息的传递",
+   "source": "course",
+   "has_items": true,
+   "item_count": 8,
+   "order": 68,
+   "prereqs": []
+  },
+  {
+   "id": "concept:光的反射",
+   "type": "concept",
+   "label": "光的反射",
+   "module": "八上·光现象",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 13,
+   "prereqs": [
+    "光的直线传播"
+   ]
+  },
+  {
+   "id": "concept:光的折射",
+   "type": "concept",
+   "label": "光的折射",
+   "module": "八上·光现象",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 15,
+   "prereqs": [
+    "平面镜成像"
+   ]
+  },
+  {
+   "id": "concept:光的直线传播",
+   "type": "concept",
+   "label": "光的直线传播",
+   "module": "八上·光现象",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 12,
+   "prereqs": []
+  },
+  {
+   "id": "concept:光的色散",
+   "type": "concept",
+   "label": "光的色散",
+   "module": "八上·光现象",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 16,
+   "prereqs": [
+    "光的折射"
+   ]
+  },
+  {
+   "id": "concept:内能",
+   "type": "concept",
+   "label": "内能",
+   "module": "九年级·内能",
+   "source": "course",
+   "has_items": true,
+   "item_count": 10,
+   "order": 45,
+   "prereqs": [
+    "分子热运动"
+   ]
+  },
+  {
+   "id": "concept:凸透镜成像的规律",
+   "type": "concept",
+   "label": "凸透镜成像的规律",
+   "module": "八上·透镜及其应用",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 19,
+   "prereqs": [
+    "生活中的透镜"
+   ]
+  },
+  {
+   "id": "concept:分子热运动",
+   "type": "concept",
+   "label": "分子热运动",
+   "module": "九年级·内能",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 44,
+   "prereqs": []
+  },
+  {
+   "id": "concept:力",
+   "type": "concept",
+   "label": "力",
+   "module": "八下·力",
+   "source": "course",
+   "has_items": true,
+   "item_count": 12,
+   "order": 24,
+   "prereqs": []
+  },
+  {
+   "id": "concept:功",
+   "type": "concept",
+   "label": "功",
+   "module": "八下·功和机械能",
+   "source": "course",
+   "has_items": true,
+   "item_count": 14,
+   "order": 37,
+   "prereqs": []
+  },
+  {
+   "id": "concept:功率",
+   "type": "concept",
+   "label": "功率",
+   "module": "八下·功和机械能",
+   "source": "course",
+   "has_items": true,
+   "item_count": 8,
+   "order": 38,
+   "prereqs": [
+    "功"
+   ]
+  },
+  {
+   "id": "concept:加速度计算",
+   "type": "concept",
+   "label": "加速度计算",
+   "module": "题库补充",
+   "source": "bank",
+   "has_items": true,
+   "item_count": 1,
+   "prereqs": []
+  },
+  {
+   "id": "concept:动能和势能",
+   "type": "concept",
+   "label": "动能和势能",
+   "module": "八下·功和机械能",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 39,
+   "prereqs": [
+    "功率"
+   ]
+  },
+  {
+   "id": "concept:升华和凝华",
+   "type": "concept",
+   "label": "升华和凝华",
+   "module": "八上·物态变化",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 11,
+   "prereqs": [
+    "汽化和液化"
+   ]
+  },
+  {
+   "id": "concept:压强",
+   "type": "concept",
+   "label": "压强",
+   "module": "八下·压强",
+   "source": "course",
+   "has_items": true,
+   "item_count": 12,
+   "order": 30,
+   "prereqs": []
+  },
+  {
+   "id": "concept:变阻器",
+   "type": "concept",
+   "label": "变阻器",
+   "module": "九年级·电压 电阻",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 56,
+   "prereqs": [
+    "电阻"
+   ]
+  },
+  {
+   "id": "concept:叠加计算",
+   "type": "concept",
+   "label": "叠加计算",
+   "module": "题库补充",
+   "source": "bank",
+   "has_items": true,
+   "item_count": 1,
+   "prereqs": []
+  },
+  {
+   "id": "concept:合力与加速度关系",
+   "type": "concept",
+   "label": "合力与加速度关系",
+   "module": "题库补充",
+   "source": "bank",
+   "has_items": true,
+   "item_count": 2,
+   "prereqs": []
+  },
+  {
+   "id": "concept:噪声的危害和控制",
+   "type": "concept",
+   "label": "噪声的危害和控制",
+   "module": "八上·声现象",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 6,
+   "prereqs": [
+    "声音的特性"
+   ]
+  },
+  {
+   "id": "concept:声的利用",
+   "type": "concept",
+   "label": "声的利用",
+   "module": "八上·声现象",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 7,
+   "prereqs": [
+    "噪声的危害和控制"
+   ]
+  },
+  {
+   "id": "concept:声音的产生与传播",
+   "type": "concept",
+   "label": "声音的产生与传播",
+   "module": "八上·声现象",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 4,
+   "prereqs": []
+  },
+  {
+   "id": "concept:声音的特性",
+   "type": "concept",
+   "label": "声音的特性",
+   "module": "八上·声现象",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 5,
+   "prereqs": [
+    "声音的产生与传播"
+   ]
+  },
+  {
+   "id": "concept:大气压强",
+   "type": "concept",
+   "label": "大气压强",
+   "module": "八下·压强",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 32,
+   "prereqs": [
+    "液体的压强"
+   ]
+  },
+  {
+   "id": "concept:定义式理解",
+   "type": "concept",
+   "label": "定义式理解",
+   "module": "题库补充",
+   "source": "bank",
+   "has_items": true,
+   "item_count": 2,
+   "prereqs": []
+  },
+  {
+   "id": "concept:密度",
+   "type": "concept",
+   "label": "密度",
+   "module": "八上·质量与密度",
+   "source": "course",
+   "has_items": true,
+   "item_count": 8,
+   "order": 22,
+   "prereqs": [
+    "质量"
+   ]
+  },
+  {
+   "id": "concept:平面镜成像",
+   "type": "concept",
+   "label": "平面镜成像",
+   "module": "八上·光现象",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 14,
+   "prereqs": [
+    "光的反射"
+   ]
+  },
+  {
+   "id": "concept:弹力",
+   "type": "concept",
+   "label": "弹力",
+   "module": "八下·力",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 25,
+   "prereqs": [
+    "力"
+   ]
+  },
+  {
+   "id": "concept:摩擦力",
+   "type": "concept",
+   "label": "摩擦力",
+   "module": "八下·运动和力",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 29,
+   "prereqs": [
+    "二力平衡"
+   ]
+  },
+  {
+   "id": "concept:方向判断",
+   "type": "concept",
+   "label": "方向判断",
+   "module": "题库补充",
+   "source": "bank",
+   "has_items": true,
+   "item_count": 1,
+   "prereqs": []
+  },
+  {
+   "id": "concept:机械效率",
+   "type": "concept",
+   "label": "机械效率",
+   "module": "八下·简单机械",
+   "source": "course",
+   "has_items": true,
+   "item_count": 8,
+   "order": 43,
+   "prereqs": [
+    "滑轮"
+   ]
+  },
+  {
+   "id": "concept:机械能及其转化",
+   "type": "concept",
+   "label": "机械能及其转化",
+   "module": "八下·功和机械能",
+   "source": "course",
+   "has_items": true,
+   "item_count": 8,
+   "order": 40,
+   "prereqs": [
+    "动能和势能"
+   ]
+  },
+  {
+   "id": "concept:杠杆",
+   "type": "concept",
+   "label": "杠杆",
+   "module": "八下·简单机械",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 41,
+   "prereqs": []
+  },
+  {
+   "id": "concept:欧姆定律",
+   "type": "concept",
+   "label": "欧姆定律",
+   "module": "九年级·欧姆定律",
+   "source": "course",
+   "has_items": true,
+   "item_count": 12,
+   "order": 58,
+   "prereqs": [
+    "电阻上的电流与电压的关系"
+   ]
+  },
+  {
+   "id": "concept:比热容",
+   "type": "concept",
+   "label": "比热容",
+   "module": "九年级·内能",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 46,
+   "prereqs": [
+    "内能"
+   ]
+  },
+  {
+   "id": "concept:汽化和液化",
+   "type": "concept",
+   "label": "汽化和液化",
+   "module": "八上·物态变化",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 10,
+   "prereqs": [
+    "熔化和凝固"
+   ]
+  },
+  {
+   "id": "concept:流体压强与流速的关系",
+   "type": "concept",
+   "label": "流体压强与流速的关系",
+   "module": "八下·压强",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 33,
+   "prereqs": [
+    "大气压强"
+   ]
+  },
+  {
+   "id": "concept:测量小灯泡的电功率",
+   "type": "concept",
+   "label": "测量小灯泡的电功率",
+   "module": "九年级·电功率",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 62,
+   "prereqs": [
+    "电功率"
+   ]
+  },
+  {
+   "id": "concept:测量平均速度",
+   "type": "concept",
+   "label": "测量平均速度",
+   "module": "八上·机械运动",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 3,
+   "prereqs": [
+    "运动的快慢"
+   ]
+  },
+  {
+   "id": "concept:测量物质的密度",
+   "type": "concept",
+   "label": "测量物质的密度",
+   "module": "八上·质量与密度",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 23,
+   "prereqs": [
+    "密度"
+   ]
+  },
+  {
+   "id": "concept:浮力",
+   "type": "concept",
+   "label": "浮力",
+   "module": "八下·浮力",
+   "source": "course",
+   "has_items": true,
+   "item_count": 12,
+   "order": 34,
+   "prereqs": []
+  },
+  {
+   "id": "concept:液体的压强",
+   "type": "concept",
+   "label": "液体的压强",
+   "module": "八下·压强",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 31,
+   "prereqs": [
+    "压强"
+   ]
+  },
+  {
+   "id": "concept:温度",
+   "type": "concept",
+   "label": "温度",
+   "module": "八上·物态变化",
+   "source": "course",
+   "has_items": true,
+   "item_count": 8,
+   "order": 8,
+   "prereqs": []
+  },
+  {
+   "id": "concept:滑轮",
+   "type": "concept",
+   "label": "滑轮",
+   "module": "八下·简单机械",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 42,
+   "prereqs": [
+    "杠杆"
+   ]
+  },
+  {
+   "id": "concept:点电荷场强",
+   "type": "concept",
+   "label": "点电荷场强",
+   "module": "题库补充",
+   "source": "bank",
+   "has_items": true,
+   "item_count": 1,
+   "prereqs": []
+  },
+  {
+   "id": "concept:热机",
+   "type": "concept",
+   "label": "热机",
+   "module": "九年级·内能的利用",
+   "source": "course",
+   "has_items": true,
+   "item_count": 10,
+   "order": 47,
+   "prereqs": []
+  },
+  {
+   "id": "concept:热机的效率",
+   "type": "concept",
+   "label": "热机的效率",
+   "module": "九年级·内能的利用",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 48,
+   "prereqs": [
+    "热机"
+   ]
+  },
+  {
+   "id": "concept:焦耳定律",
+   "type": "concept",
+   "label": "焦耳定律",
+   "module": "九年级·电功率",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 63,
+   "prereqs": [
+    "测量小灯泡的电功率"
+   ]
+  },
+  {
+   "id": "concept:熔化和凝固",
+   "type": "concept",
+   "label": "熔化和凝固",
+   "module": "八上·物态变化",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 9,
+   "prereqs": [
+    "温度"
+   ]
+  },
+  {
+   "id": "concept:牛顿第一定律",
+   "type": "concept",
+   "label": "牛顿第一定律",
+   "module": "八下·运动和力",
+   "source": "course",
+   "has_items": true,
+   "item_count": 7,
+   "order": 27,
+   "prereqs": []
+  },
+  {
+   "id": "concept:牛顿第二定律",
+   "type": "concept",
+   "label": "牛顿第二定律",
+   "module": "题库补充",
+   "source": "bank",
+   "has_items": true,
+   "item_count": 4,
+   "prereqs": []
+  },
+  {
+   "id": "concept:物体的浮沉条件及应用",
+   "type": "concept",
+   "label": "物体的浮沉条件及应用",
+   "module": "八下·浮力",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 36,
+   "prereqs": [
+    "阿基米德原理"
+   ]
+  },
+  {
+   "id": "concept:生活中的透镜",
+   "type": "concept",
+   "label": "生活中的透镜",
+   "module": "八上·透镜及其应用",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 18,
+   "prereqs": [
+    "透镜"
+   ]
+  },
+  {
+   "id": "concept:电功率",
+   "type": "concept",
+   "label": "电功率",
+   "module": "九年级·电功率",
+   "source": "course",
+   "has_items": true,
+   "item_count": 14,
+   "order": 61,
+   "prereqs": [
+    "电能 电功"
+   ]
+  },
+  {
+   "id": "concept:电压",
+   "type": "concept",
+   "label": "电压",
+   "module": "九年级·电压 电阻",
+   "source": "course",
+   "has_items": true,
+   "item_count": 10,
+   "order": 54,
+   "prereqs": []
+  },
+  {
+   "id": "concept:电场强度",
+   "type": "concept",
+   "label": "电场强度",
+   "module": "题库补充",
+   "source": "bank",
+   "has_items": true,
+   "item_count": 5,
+   "prereqs": []
+  },
+  {
+   "id": "concept:电流",
+   "type": "concept",
+   "label": "电流",
+   "module": "九年级·电流和电路",
+   "source": "course",
+   "has_items": true,
+   "item_count": 10,
+   "order": 51,
+   "prereqs": [
+    "电荷"
+   ]
+  },
+  {
+   "id": "concept:电生磁",
+   "type": "concept",
+   "label": "电生磁",
+   "module": "九年级·电与磁",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 65,
+   "prereqs": [
+    "磁现象 磁场"
+   ]
+  },
+  {
+   "id": "concept:电磁铁",
+   "type": "concept",
+   "label": "电磁铁",
+   "module": "九年级·电与磁",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 66,
+   "prereqs": [
+    "电生磁"
+   ]
+  },
+  {
+   "id": "concept:电能 电功",
+   "type": "concept",
+   "label": "电能 电功",
+   "module": "九年级·电功率",
+   "source": "course",
+   "has_items": true,
+   "item_count": 8,
+   "order": 60,
+   "prereqs": []
+  },
+  {
+   "id": "concept:电荷",
+   "type": "concept",
+   "label": "电荷",
+   "module": "九年级·电流和电路",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 50,
+   "prereqs": []
+  },
+  {
+   "id": "concept:电路",
+   "type": "concept",
+   "label": "电路",
+   "module": "九年级·电流和电路",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 52,
+   "prereqs": [
+    "电流"
+   ]
+  },
+  {
+   "id": "concept:电阻",
+   "type": "concept",
+   "label": "电阻",
+   "module": "九年级·电压 电阻",
+   "source": "course",
+   "has_items": true,
+   "item_count": 8,
+   "order": 55,
+   "prereqs": [
+    "电压"
+   ]
+  },
+  {
+   "id": "concept:电阻上的电流与电压的关系",
+   "type": "concept",
+   "label": "电阻上的电流与电压的关系",
+   "module": "九年级·欧姆定律",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 57,
+   "prereqs": []
+  },
+  {
+   "id": "concept:电阻的测量",
+   "type": "concept",
+   "label": "电阻的测量",
+   "module": "九年级·欧姆定律",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 59,
+   "prereqs": [
+    "欧姆定律"
+   ]
+  },
+  {
+   "id": "concept:相互作用力",
+   "type": "concept",
+   "label": "相互作用力",
+   "module": "题库补充",
+   "source": "bank",
+   "has_items": true,
+   "item_count": 2,
+   "prereqs": []
+  },
+  {
+   "id": "concept:眼睛和眼镜",
+   "type": "concept",
+   "label": "眼睛和眼镜",
+   "module": "八上·透镜及其应用",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 20,
+   "prereqs": [
+    "凸透镜成像的规律"
+   ]
+  },
+  {
+   "id": "concept:矢量性",
+   "type": "concept",
+   "label": "矢量性",
+   "module": "题库补充",
+   "source": "bank",
+   "has_items": true,
+   "item_count": 3,
+   "prereqs": []
+  },
+  {
+   "id": "concept:磁现象 磁场",
+   "type": "concept",
+   "label": "磁现象 磁场",
+   "module": "九年级·电与磁",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 64,
+   "prereqs": []
+  },
+  {
+   "id": "concept:磁生电",
+   "type": "concept",
+   "label": "磁生电",
+   "module": "九年级·电与磁",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 67,
+   "prereqs": [
+    "电磁铁"
+   ]
+  },
+  {
+   "id": "concept:能源与可持续发展",
+   "type": "concept",
+   "label": "能源与可持续发展",
+   "module": "九年级·能源",
+   "source": "course",
+   "has_items": true,
+   "item_count": 8,
+   "order": 69,
+   "prereqs": []
+  },
+  {
+   "id": "concept:能量的转化和守恒",
+   "type": "concept",
+   "label": "能量的转化和守恒",
+   "module": "九年级·内能的利用",
+   "source": "course",
+   "has_items": true,
+   "item_count": 8,
+   "order": 49,
+   "prereqs": [
+    "热机的效率"
+   ]
+  },
+  {
+   "id": "concept:计算与单位",
+   "type": "concept",
+   "label": "计算与单位",
+   "module": "题库补充",
+   "source": "bank",
+   "has_items": true,
+   "item_count": 1,
+   "prereqs": []
+  },
+  {
+   "id": "concept:质量",
+   "type": "concept",
+   "label": "质量",
+   "module": "八上·质量与密度",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 21,
+   "prereqs": []
+  },
+  {
+   "id": "concept:运动的快慢",
+   "type": "concept",
+   "label": "运动的快慢",
+   "module": "八上·机械运动",
+   "source": "course",
+   "has_items": true,
+   "item_count": 5,
+   "order": 2,
+   "prereqs": [
+    "运动的描述"
+   ]
+  },
+  {
+   "id": "concept:运动的描述",
+   "type": "concept",
+   "label": "运动的描述",
+   "module": "八上·机械运动",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 1,
+   "prereqs": [
+    "长度和时间的测量"
+   ]
+  },
+  {
+   "id": "concept:透镜",
+   "type": "concept",
+   "label": "透镜",
+   "module": "八上·透镜及其应用",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 17,
+   "prereqs": []
+  },
+  {
+   "id": "concept:重力",
+   "type": "concept",
+   "label": "重力",
+   "module": "八下·力",
+   "source": "course",
+   "has_items": true,
+   "item_count": 6,
+   "order": 26,
+   "prereqs": [
+    "弹力"
+   ]
+  },
+  {
+   "id": "concept:长度和时间的测量",
+   "type": "concept",
+   "label": "长度和时间的测量",
+   "module": "八上·机械运动",
+   "source": "course",
+   "has_items": true,
+   "item_count": 8,
+   "order": 0,
+   "prereqs": []
+  },
+  {
+   "id": "concept:阿基米德原理",
+   "type": "concept",
+   "label": "阿基米德原理",
+   "module": "八下·浮力",
+   "source": "course",
+   "has_items": true,
+   "item_count": 4,
+   "order": 35,
+   "prereqs": [
+    "浮力"
+   ]
+  },
+  {
+   "id": "question:Q_0072d08668",
+   "type": "question",
+   "label": "一个物体放在平面镜前0.5 m处，若将物体沿垂直于镜面的方向向平面镜靠近0.2 m，则像与物之间的距离将（　　）",
+   "difficulty": 0.55,
+   "concepts": [
+    "平面镜成像"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_00ab0a3808",
+   "type": "question",
+   "label": "在火车站站台上，人必须站在安全线以外的区域候车。这是因为列车驶过时，靠近列车一侧空气流速大，压强______，人受到外侧",
+   "difficulty": 0.5,
+   "concepts": [
+    "压强"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_02646b23f1",
+   "type": "question",
+   "label": "关于光的传播速度，下列说法正确的是",
+   "difficulty": 0.4,
+   "concepts": [
+    "光的直线传播"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_03a5d0979b",
+   "type": "question",
+   "label": "关于质量，下列说法正确的是（　　）",
+   "difficulty": 0.35,
+   "concepts": [
+    "质量"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_068a01deec",
+   "type": "question",
+   "label": "关于二力平衡的条件，下列说法正确的是（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "二力平衡"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_09186b7ca0",
+   "type": "question",
+   "label": "两个灯泡同时亮、同时灭，则它们的连接方式（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "电路"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_0a830e8225",
+   "type": "question",
+   "label": "关于超声波和次声波的应用，下列说法正确的是（　　）",
+   "difficulty": 0.55,
+   "concepts": [
+    "声的利用"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_0ac90a0b19",
+   "type": "question",
+   "label": "下列现象中，不能说明光在同种均匀介质中沿直线传播的是",
+   "difficulty": 0.3,
+   "concepts": [
+    "光的直线传播"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_0b3012b255",
+   "type": "question",
+   "label": "关于光的反射定律，下列说法正确的是（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "光的反射"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_0bb9315c9c",
+   "type": "question",
+   "label": "一块0℃的冰熔化成0℃的水，在此过程中（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "内能"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_0cc7da2776",
+   "type": "question",
+   "label": "某同学用 100 N 的水平推力推着小车，沿推力方向前进了 5 m，用时 10 s。推力做功的功率是",
+   "difficulty": 0.5,
+   "concepts": [
+    "功率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_0e2d229d52",
+   "type": "question",
+   "label": "夏天，在饮料中加入0℃的冰块比加入0℃的冷水冷却效果更好，其原因是",
+   "difficulty": 0.5,
+   "concepts": [
+    "熔化和凝固"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_0e4501de6b",
+   "type": "question",
+   "label": "关于电磁继电器，下列说法正确的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "电生磁"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_0e64c7966b",
+   "type": "question",
+   "label": "关于参照物的选择，下列说法正确的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "运动的描述"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_0fb2792202",
+   "type": "question",
+   "label": "小明家电能表上标有“3000 r/(kW·h)”的字样。他只让一台电热水壶工作，观察到电能表的转盘在5 min内转了30",
+   "difficulty": 0.55,
+   "concepts": [
+    "电能 电功"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_105ae44e89",
+   "type": "question",
+   "label": "某电磁铁与滑动变阻器、电源、开关串联组成电路。闭合开关后，要使该电磁铁的磁性增强，下列做法可行的是",
+   "difficulty": 0.55,
+   "concepts": [
+    "电磁铁"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_11aedd03b5",
+   "type": "question",
+   "label": "质量为 2 kg 的物体，受到 6 N 的合外力作用，它的加速度大小是（　　）",
+   "difficulty": 0.25,
+   "concepts": [
+    "牛顿第二定律",
+    "加速度计算"
+   ],
+   "source": "tutor-quiz"
+  },
+  {
+   "id": "question:Q_11d80ad379",
+   "type": "question",
+   "label": "一金属块的质量为 540 g，体积为 200 cm³，它的密度是（ ）",
+   "difficulty": 0.35,
+   "concepts": [
+    "密度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_12751267f5",
+   "type": "question",
+   "label": "关于力的三要素，下列说法正确的是",
+   "difficulty": 0.4,
+   "concepts": [
+    "力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_136cbf3bc0",
+   "type": "question",
+   "label": "验电器是检验物体是否带电的仪器，它的工作原理是（　　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "电荷"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_14380cd285",
+   "type": "question",
+   "label": "在探究产生感应电流条件的实验中，能使灵敏电流计指针发生偏转的操作是（ ）",
+   "difficulty": 0.6,
+   "concepts": [
+    "磁生电"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_1496d3003a",
+   "type": "question",
+   "label": "下列实例中，为了减小摩擦的是",
+   "difficulty": 0.3,
+   "concepts": [
+    "摩擦力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_15a4042b1d",
+   "type": "question",
+   "label": "关于光纤通信，下列说法正确的是",
+   "difficulty": 0.6,
+   "concepts": [
+    "信息的传递"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_168f8f063d",
+   "type": "question",
+   "label": "标有“220 V 100 W”的灯泡，在忽略温度对灯丝电阻影响的条件下，接在 110 V 的电源上，它的实际功率为（　　",
+   "difficulty": 0.6,
+   "concepts": [
+    "电功率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_176c673190",
+   "type": "question",
+   "label": "在探究平面镜成像特点的实验中，用玻璃板代替平面镜，其主要目的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "平面镜成像"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_17eab48faf",
+   "type": "question",
+   "label": "在空中加油过程中，加油机给受油机加油。若说受油机是静止的，则选择的参照物是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "运动的描述"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_1849c96b37",
+   "type": "question",
+   "label": "关于分子间的作用力，下列说法中正确的是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "分子热运动"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_194e24c136",
+   "type": "question",
+   "label": "在“伏安法测电阻”实验中，滑动变阻器的主要作用是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "电阻的测量"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_19d81ee43d",
+   "type": "question",
+   "label": "关于摩擦力，下列说法正确的是",
+   "difficulty": 0.5,
+   "concepts": [
+    "摩擦力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_19df68c4d0",
+   "type": "question",
+   "label": "某同学测量小灯泡的电功率时记录了三组数据：电压1.5V、电流0.2A；电压2.5V、电流0.3A；电压3.0V、电流0.",
+   "difficulty": 0.5,
+   "concepts": [
+    "测量小灯泡的电功率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_1a1107c140",
+   "type": "question",
+   "label": "关于机械效率，下列说法正确的是",
+   "difficulty": 0.3,
+   "concepts": [
+    "机械效率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_1a1873c332",
+   "type": "question",
+   "label": "关于声音的特性，下列说法正确的是",
+   "difficulty": 0.6,
+   "concepts": [
+    "声音的特性"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_1a5439a612",
+   "type": "question",
+   "label": "下列有关电路组成的说法中，正确的是（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "电路"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_1aa0ff08b8",
+   "type": "question",
+   "label": "关于能量守恒定律，下列说法正确的是（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "能量的转化和守恒"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_1c4cd30752",
+   "type": "question",
+   "label": "关于弹力，下列说法正确的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "弹力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_20ff364e81",
+   "type": "question",
+   "label": "关于电磁感应现象，下列说法正确的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "磁生电"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_2150cfccef",
+   "type": "question",
+   "label": "用动滑轮将重90N的物体匀速提高2m，所用拉力为60N，绳子自由端移动4m，该动滑轮的机械效率是",
+   "difficulty": 0.5,
+   "concepts": [
+    "机械效率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_21ebc95181",
+   "type": "question",
+   "label": "光从空气斜射入水中时，关于折射角与入射角的大小关系，下列说法正确的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "光的折射"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_23263b6ccb",
+   "type": "question",
+   "label": "关于物体的动能，下列说法正确的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "动能和势能"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_239f05fe7c",
+   "type": "question",
+   "label": "关于潜水艇的浮沉，下列说法正确的是",
+   "difficulty": 0.5,
+   "concepts": [
+    "物体的浮沉条件及应用"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_23a41dc1fb",
+   "type": "question",
+   "label": "一个物体静止放在水平桌面上，下列关于弹力的说法正确的是（　　）",
+   "difficulty": 0.6,
+   "concepts": [
+    "弹力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_23b28e3b85",
+   "type": "question",
+   "label": "下列物体中，处于平衡状态的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "二力平衡"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_23b7e3415e",
+   "type": "question",
+   "label": "关于平面镜成像，下列说法中正确的是（　　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "平面镜成像"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_2465c9c1ab",
+   "type": "question",
+   "label": "关于噪声的危害，下列说法正确的是",
+   "difficulty": 0.5,
+   "concepts": [
+    "噪声的危害和控制"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_251cbf04ab",
+   "type": "question",
+   "label": "关于微波通信和卫星通信，下列说法正确的是",
+   "difficulty": 0.5,
+   "concepts": [
+    "信息的传递"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_27b7a09a9c",
+   "type": "question",
+   "label": "把两只小灯泡连接在同一电路中，闭合开关后两灯都发光。若取下一只灯泡，另一只灯泡也立即熄灭。这两只灯泡的连接方式是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "串联和并联"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_27c33e05b7",
+   "type": "question",
+   "label": "甲、乙两个实心物体质量相等，体积之比 V甲:V乙=2:3，则它们的密度之比 ρ甲:ρ乙 为（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "密度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_27fd077abe",
+   "type": "question",
+   "label": "关于人眼的构造和成像，下列说法正确的是（　　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "眼睛和眼镜"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_29ceb20f4d",
+   "type": "question",
+   "label": "一个质量为 2 kg 的物体，受到的重力约为（g 取 10 N/kg）（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "重力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_2a6a2fad32",
+   "type": "question",
+   "label": "下列做法中，符合可持续发展要求的是（  ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "能源与可持续发展"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_2b0822901b",
+   "type": "question",
+   "label": "关于运动和静止的相对性，下列说法正确的是（　　）",
+   "difficulty": 0.6,
+   "concepts": [
+    "运动的描述"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_2dd6e4eef5",
+   "type": "question",
+   "label": "用照相机给同学拍全身像时，被拍摄的同学到照相机镜头的距离应满足的条件是（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "生活中的透镜"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_2e1cd299d3",
+   "type": "question",
+   "label": "关于电流表的使用，下列说法正确的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "电路"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_2e3a8c87ff",
+   "type": "question",
+   "label": "在托里拆利实验中，若把玻璃管适当倾斜（管口仍浸在水银槽内的水银面以下），则管内外水银面的高度差将（　　）",
+   "difficulty": 0.6,
+   "concepts": [
+    "大气压强"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_2e5eebd08e",
+   "type": "question",
+   "label": "使用动滑轮把重 200 N 的物体匀速提升 0.5 m，不计动滑轮重、绳重和摩擦，则拉力的大小和绳子自由端移动的距离分别",
+   "difficulty": 0.45,
+   "concepts": [
+    "滑轮"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_2ecaf0e029",
+   "type": "question",
+   "label": "滑动变阻器是通过改变接入电路中电阻线的下列哪个因素来改变电阻的（　　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "变阻器"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_2fc44e0382",
+   "type": "question",
+   "label": "一个通电螺线管，电流从右端流入，从左端流出，螺线管正面导线中的电流方向向下，则螺线管的左端是（ ）极。",
+   "difficulty": 0.6,
+   "concepts": [
+    "电生磁"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_2fdf60215c",
+   "type": "question",
+   "label": "关于功，下列说法中正确的是（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "功"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_3092a15ddc",
+   "type": "question",
+   "label": "在探究影响电磁铁磁性强弱的实验中，下列操作能增强电磁铁磁性的是（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "电生磁"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_311c9c1422",
+   "type": "question",
+   "label": "关于镜面反射和漫反射，下列说法正确的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "光的反射"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_31db038a7c",
+   "type": "question",
+   "label": "关于色光的三原色，下列说法正确的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "光的色散"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_33c0ae4ad6",
+   "type": "question",
+   "label": "关于重力势能，下列说法正确的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "动能和势能"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_340c928a41",
+   "type": "question",
+   "label": "2022年6月5日，神舟十四号飞船发射升空。飞船加速上升过程中，燃料燃烧释放的内能转化为飞船的机械能，同时有部分能量散失",
+   "difficulty": 0.6,
+   "concepts": [
+    "能量的转化和守恒"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_3412dd918f",
+   "type": "question",
+   "label": "某同学用伏安法测电阻，三次实验数据如下：第一次 U1=2.0V，I1=0.20A；第二次 U2=2.5V，I2=0.25",
+   "difficulty": 0.65,
+   "concepts": [
+    "电阻的测量"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_34810efe26",
+   "type": "question",
+   "label": "用同一热源给某固体物质加热，其温度随时间变化的情况是：前2min温度不断升高，第2min到第5min温度保持80℃不变，",
+   "difficulty": 0.65,
+   "concepts": [
+    "熔化和凝固"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_36e8e5efad",
+   "type": "question",
+   "label": "真空中有一个电荷量为 +2.0×10⁻⁸ C 的点电荷，则距它 0.3 m 处的电场强度大小约为（　）",
+   "difficulty": 0.45,
+   "concepts": [
+    "电场强度",
+    "点电荷场强",
+    "计算与单位"
+   ],
+   "source": "tutor-quiz"
+  },
+  {
+   "id": "question:Q_37ca6d9452",
+   "type": "question",
+   "label": "一个物体从高处自由下落（不计空气阻力），在下落过程中，它的：",
+   "difficulty": 0.4,
+   "concepts": [
+    "机械能及其转化"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_388ca5d4dd",
+   "type": "question",
+   "label": "夏天，小明在茂密的树下看到地面上有许多圆形的光斑，这些光斑是",
+   "difficulty": 0.6,
+   "concepts": [
+    "光的直线传播"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_38a7b6c476",
+   "type": "question",
+   "label": "用照相机拍照时，被拍摄的物体到镜头的距离应满足（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "透镜"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_38f7a50980",
+   "type": "question",
+   "label": "甲、乙两电阻的U-I图像都是过原点的直线，且甲的图线比乙的图线更陡，即U与I的比值更大。由此可知",
+   "difficulty": 0.55,
+   "concepts": [
+    "电阻上的电流与电压的关系"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_39f713f064",
+   "type": "question",
+   "label": "用托盘天平测量物体质量时，下列操作正确的是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "质量"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_3ac1d57796",
+   "type": "question",
+   "label": "关于磁现象，下列说法正确的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "磁现象 磁场"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_3c801cade7",
+   "type": "question",
+   "label": "对某一阻值不变的电阻，下列说法正确的是",
+   "difficulty": 0.4,
+   "concepts": [
+    "电阻上的电流与电压的关系"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_3dc7b5cfc3",
+   "type": "question",
+   "label": "关于电压表的使用，下列说法正确的是（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "电压"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_3eff6b99ce",
+   "type": "question",
+   "label": "关于近视眼及其矫正，下列说法正确的是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "透镜"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_40cbf0c9d1",
+   "type": "question",
+   "label": "某广播电台发射的电磁波频率为 100 MHz，它在真空中的波长是（c=3×10^8 m/s）",
+   "difficulty": 0.5,
+   "concepts": [
+    "信息的传递"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_40db5c7c8a",
+   "type": "question",
+   "label": "连接好测量小灯泡电功率的电路后，闭合开关，发现小灯泡不亮，电流表无示数，电压表有示数且接近电源电压，故障原因可能是（　　",
+   "difficulty": 0.6,
+   "concepts": [
+    "测量小灯泡的电功率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_4204688fe6",
+   "type": "question",
+   "label": "下列事例中，属于利用声传递能量的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "声的利用"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_4335a4f548",
+   "type": "question",
+   "label": "某同学用调节好的托盘天平测物体质量，加入最小砝码后，指针偏向分度盘中央刻度线的右侧，接下来他应该（　　）",
+   "difficulty": 0.6,
+   "concepts": [
+    "质量"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_4336eb555b",
+   "type": "question",
+   "label": "奥斯特实验揭示了电与磁之间的联系，该实验说明（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "电生磁"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_4380dcad86",
+   "type": "question",
+   "label": "用久的白炽灯泡，其玻璃泡内壁会变黑，这是因为（　　）",
+   "difficulty": 0.55,
+   "concepts": [
+    "升华和凝华"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_45be9c3a8c",
+   "type": "question",
+   "label": "某滑动变阻器上标有“20 Ω 1 A”字样，下列理解正确的是（　　）",
+   "difficulty": 0.35,
+   "concepts": [
+    "变阻器"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_462ed47087",
+   "type": "question",
+   "label": "把R1=10 Ω和R2=20 Ω两个电阻并联在电压不变的电源上，在相同时间内，电流通过R1和R2做的功之比W1∶W2为",
+   "difficulty": 0.6,
+   "concepts": [
+    "电能 电功"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_46bd71ae70",
+   "type": "question",
+   "label": "下列过程中，属于内能转化为机械能的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "能量的转化和守恒"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_479fe0f49b",
+   "type": "question",
+   "label": "关于定滑轮，下列说法正确的是",
+   "difficulty": 0.3,
+   "concepts": [
+    "滑轮"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_494a6db393",
+   "type": "question",
+   "label": "用量筒测量液体体积时，视线应与量筒内液体凹液面的最低处相平。若某同学仰视读数，则读出的液体体积与真实值相比（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "测量物质的密度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_4a3354ef18",
+   "type": "question",
+   "label": "某同学用伏安法测电阻，连接好电路后闭合开关，发现电流表无示数，电压表有示数且接近电源电压。若电路中只有一处故障，则故障可",
+   "difficulty": 0.55,
+   "concepts": [
+    "电阻的测量"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_4ad82fbb22",
+   "type": "question",
+   "label": "一根阻值为 5Ω 的电阻丝，通过它的电流为 2A，通电 10s 产生的热量是",
+   "difficulty": 0.4,
+   "concepts": [
+    "焦耳定律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_4bfcfe2617",
+   "type": "question",
+   "label": "关于弹簧测力计的使用，下列操作正确的是（　　）",
+   "difficulty": 0.45,
+   "concepts": [
+    "弹力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_4d295e14e6",
+   "type": "question",
+   "label": "向两张竖直平行悬挂的纸片中间用力吹气，两张纸片将",
+   "difficulty": 0.5,
+   "concepts": [
+    "流体压强与流速的关系"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_4d5b0d9ff5",
+   "type": "question",
+   "label": "在音乐会上，我们能分辨出钢琴和小提琴演奏的声音，主要是根据声音的",
+   "difficulty": 0.3,
+   "concepts": [
+    "声音的特性"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_4d623200bf",
+   "type": "question",
+   "label": "甲机器的功率为 2 kW，乙机器的功率为 500 W。它们都在额定功率下工作相同时间，则",
+   "difficulty": 0.4,
+   "concepts": [
+    "功率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_500a991c04",
+   "type": "question",
+   "label": "在“探究水沸腾时温度变化的特点”实验中，下列说法正确的是（　　）",
+   "difficulty": 0.45,
+   "concepts": [
+    "汽化和液化"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_510e16fd8f",
+   "type": "question",
+   "label": "两只灯泡并联接在电路中，通过灯泡L1的电流为0.3A，通过灯泡L2的电流为0.2A，则干路中的电流为（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "电流"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_522dc49aa3",
+   "type": "question",
+   "label": "关于温度，下列说法正确的是",
+   "difficulty": 0.3,
+   "concepts": [
+    "温度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_5244da2b81",
+   "type": "question",
+   "label": "关于误差，下列说法正确的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "长度和时间的测量"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_532c67966c",
+   "type": "question",
+   "label": "关于声速，下列说法正确的是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "声音的产生与传播"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_53656bd42c",
+   "type": "question",
+   "label": "在月球上，宇航员即使面对面也要用无线电通话，这是因为（　　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "声音的产生与传播"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_568d41ccbc",
+   "type": "question",
+   "label": "关于液化现象，下列说法正确的是（　　）",
+   "difficulty": 0.55,
+   "concepts": [
+    "汽化和液化"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_57cdc105a9",
+   "type": "question",
+   "label": "关于投影仪（幻灯机）成像，下列说法正确的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "生活中的透镜"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_5892e7bc32",
+   "type": "question",
+   "label": "关于决定导体电阻大小的因素，下列说法正确的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "电阻"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_598e939e95",
+   "type": "question",
+   "label": "关于导体的电阻，下列说法正确的是（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "电阻"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_5a5f584a1b",
+   "type": "question",
+   "label": "某导体两端电压为3V时，通过它的电流为0.3A；当该导体两端电压为0V时，它的电阻是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "欧姆定律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_5b4576805f",
+   "type": "question",
+   "label": "某导体两端电压为3 V，通过它的电流为0.2 A，通电1 min，电流通过该导体做的功是",
+   "difficulty": 0.5,
+   "concepts": [
+    "电能 电功"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_5c3001a334",
+   "type": "question",
+   "label": "把重500N的物体沿长5m、高2m的斜面匀速推到顶端，沿斜面的推力为250N，则这个斜面的机械效率是",
+   "difficulty": 0.5,
+   "concepts": [
+    "机械效率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_5c8d916bc7",
+   "type": "question",
+   "label": "下列单位换算正确的是（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "电流"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_5d6446f415",
+   "type": "question",
+   "label": "关于作用力与反作用力，下列说法正确的是（ ）",
+   "difficulty": 0.35,
+   "concepts": [
+    "相互作用力"
+   ],
+   "source": "tutor-quiz"
+  },
+  {
+   "id": "question:Q_5f670bda9b",
+   "type": "question",
+   "label": "下列生活中的杠杆，属于费力杠杆的是（ ）",
+   "difficulty": 0.45,
+   "concepts": [
+    "杠杆"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_600d001ab4",
+   "type": "question",
+   "label": "一束光垂直射到水面（空气与水界面）上，若入射角为0°，则折射角为（　　）",
+   "difficulty": 0.35,
+   "concepts": [
+    "光的折射"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_60884cd92d",
+   "type": "question",
+   "label": "关于阿基米德原理，下列说法正确的是（　　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "阿基米德原理"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_60b6945cf5",
+   "type": "question",
+   "label": "某汽油机在一段时间内消耗汽油2 kg，汽油的热值为4.6×10^7 J/kg，该汽油机对外做的有用功为1.84×10^7",
+   "difficulty": 0.5,
+   "concepts": [
+    "热机的效率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_60c2fa2e6a",
+   "type": "question",
+   "label": "下列估测数据中最接近实际情况的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "质量"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_612a274594",
+   "type": "question",
+   "label": "下列措施中，不能提高热机效率的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "热机的效率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_613e9324a9",
+   "type": "question",
+   "label": "下列估测值最接近实际的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "长度和时间的测量"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_616005f865",
+   "type": "question",
+   "label": "关于声音的产生，下列说法正确的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "声音的产生与传播"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_616b2beb0d",
+   "type": "question",
+   "label": "关于惯性，下列说法正确的是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "牛顿第一定律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_61737ded86",
+   "type": "question",
+   "label": "容器中装有水，水深20cm。A点距水面10cm，B点距容器底5cm。已知ρ水=1.0×10³ kg/m³，g取10N/k",
+   "difficulty": 0.5,
+   "concepts": [
+    "压强"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_6208929e1f",
+   "type": "question",
+   "label": "荡秋千时，若不计空气阻力和摩擦，秋千从最高点向最低点摆动的过程中，下列说法正确的是（ ）",
+   "difficulty": 0.6,
+   "concepts": [
+    "动能和势能"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_6408fd2612",
+   "type": "question",
+   "label": "关于晶体和非晶体，下列说法正确的是",
+   "difficulty": 0.4,
+   "concepts": [
+    "熔化和凝固"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_6463c303f9",
+   "type": "question",
+   "label": "实验中，斜面应保持较小坡度，其主要目的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "测量平均速度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_6556ea650d",
+   "type": "question",
+   "label": "关于大气压的变化，下列说法正确的是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "大气压强"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_660804c62e",
+   "type": "question",
+   "label": "下列关于静电现象的说法中，正确的是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "电荷"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_66454371db",
+   "type": "question",
+   "label": "下列有关永动机的说法正确的是（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "能量的转化和守恒"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_66c8d3e5ed",
+   "type": "question",
+   "label": "用条形磁体的N极去靠近一个原来没有磁性的铁钉，铁钉被吸引。下列关于铁钉的说法正确的是（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "磁现象 磁场"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_66f93e73e0",
+   "type": "question",
+   "label": "关于电能和电功，下列说法正确的是",
+   "difficulty": 0.35,
+   "concepts": [
+    "电能 电功"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_68f245c90b",
+   "type": "question",
+   "label": "某同学用天平和量筒测量盐水的密度，步骤如下：①用天平测出空烧杯的质量m1；②将盐水倒入烧杯中，用天平测出烧杯和盐水的总质",
+   "difficulty": 0.6,
+   "concepts": [
+    "测量物质的密度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_6939290813",
+   "type": "question",
+   "label": "小明连接了一个电路：闭合开关，两盏灯同时亮；断开开关，两盏灯同时灭。关于两盏灯的连接方式，下列说法正确的是（ ）",
+   "difficulty": 0.7,
+   "concepts": [
+    "串联和并联"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_6a823474c4",
+   "type": "question",
+   "label": "一只瓶子最多能装 500 g 水，用它最多能装酒精的质量是（ρ酒精=0.8×10³ kg/m³）（ ）",
+   "difficulty": 0.55,
+   "concepts": [
+    "密度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_6abe292494",
+   "type": "question",
+   "label": "太阳光通过三棱镜后能被分解成七种色光，这说明（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "光的色散"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_6b0ec7548a",
+   "type": "question",
+   "label": "关于并联电路的电压规律，下列说法正确的是（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "电压"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_6be4753ba7",
+   "type": "question",
+   "label": "关于蒸发和沸腾，下列说法正确的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "汽化和液化"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_6c2409bf18",
+   "type": "question",
+   "label": "在探究滑动摩擦力与压力大小关系的实验中，用弹簧测力计水平匀速拉动木块。下列说法正确的是",
+   "difficulty": 0.4,
+   "concepts": [
+    "摩擦力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_6c2bc763e9",
+   "type": "question",
+   "label": "下列现象中，不是利用声传递信息的是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "声的利用"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_6df8d6eb6e",
+   "type": "question",
+   "label": "下列情景中，人对物体做了功的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "功"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_6fdd2fa153",
+   "type": "question",
+   "label": "汽车上安装的倒车雷达，其工作原理是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "声的利用"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_71b25c20c3",
+   "type": "question",
+   "label": "下列物体中，具有弹性势能的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "动能和势能"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_72083043e3",
+   "type": "question",
+   "label": "用放大镜观察书页上较小的字时，放大镜到书页的距离应（ ）",
+   "difficulty": 0.35,
+   "concepts": [
+    "生活中的透镜"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_7463544a6f",
+   "type": "question",
+   "label": "已知标准大气压约为 1.0×10⁵ Pa，水的密度为 1.0×10³ kg/m³，g 取 10 N/kg。若用水代替水银",
+   "difficulty": 0.55,
+   "concepts": [
+    "大气压强"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_759eed360f",
+   "type": "question",
+   "label": "从环境保护的角度看，下列关于噪声的说法正确的是",
+   "difficulty": 0.55,
+   "concepts": [
+    "噪声的危害和控制"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_76560bcb6f",
+   "type": "question",
+   "label": "甲、乙两个用绝缘细线悬挂的轻质小球，相互靠近时互相排斥，则（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "电荷"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_76aa662990",
+   "type": "question",
+   "label": "在人工降雨中，飞机向云层中播撒干冰。干冰进入云层后发生的物态变化及作用是（　　）",
+   "difficulty": 0.6,
+   "concepts": [
+    "升华和凝华"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_77065d6197",
+   "type": "question",
+   "label": "在斜面底端放置金属片，其主要作用是（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "测量平均速度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_776c9aa718",
+   "type": "question",
+   "label": "杠杆调节水平平衡后，在支点左侧10cm处挂2个相同钩码，在支点右侧5cm处挂4个相同钩码，杠杆平衡。若在两侧钩码下各增加",
+   "difficulty": 0.6,
+   "concepts": [
+    "杠杆"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_77bb506a5c",
+   "type": "question",
+   "label": "关于物体的内能，下列说法正确的是（ ）",
+   "difficulty": 0.45,
+   "concepts": [
+    "内能"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_78ffa551e0",
+   "type": "question",
+   "label": "质量为2kg的水温度升高10℃，水吸收的热量是（　　）［c水=4.2×10³J/(kg·℃)］",
+   "difficulty": 0.5,
+   "concepts": [
+    "比热容"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_79341405a6",
+   "type": "question",
+   "label": "下列现象中，属于通过做功改变物体内能的是（ ）",
+   "difficulty": 0.35,
+   "concepts": [
+    "内能"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_79be5b8b90",
+   "type": "question",
+   "label": "下列做法中，能加快液体蒸发的是（　　）",
+   "difficulty": 0.35,
+   "concepts": [
+    "汽化和液化"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_7b114586b7",
+   "type": "question",
+   "label": "测量小车沿斜面下滑的平均速度的实验原理是（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "测量平均速度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_7c575d294f",
+   "type": "question",
+   "label": "关于弹力，下列说法正确的是",
+   "difficulty": 0.5,
+   "concepts": [
+    "力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_7c62db2627",
+   "type": "question",
+   "label": "将体积为2×10⁻³ m³的物体完全浸没在水中，g取10 N/kg，则物体受到的浮力是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "阿基米德原理"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_7ce7b2676f",
+   "type": "question",
+   "label": "近视眼的成因及其矫正方法，下列说法正确的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "眼睛和眼镜"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_7e30bd9165",
+   "type": "question",
+   "label": "下列能源中，属于可再生能源的是（  ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "能源与可持续发展"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_7f34df8b35",
+   "type": "question",
+   "label": "关于小孔成像，下列说法正确的是",
+   "difficulty": 0.5,
+   "concepts": [
+    "光的直线传播"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_7fcd9ea5d7",
+   "type": "question",
+   "label": "下列过程中，属于动能转化为重力势能的是：",
+   "difficulty": 0.5,
+   "concepts": [
+    "机械能及其转化"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_8182f2c71c",
+   "type": "question",
+   "label": "关于滑动变阻器的使用，下列说法错误的是（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "电阻"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_826a17fd8d",
+   "type": "question",
+   "label": "一个质量为60kg的人，双脚站立在水平地面上，鞋底与地面总接触面积约为400cm²，g取10N/kg。则人对地面的压强约",
+   "difficulty": 0.4,
+   "concepts": [
+    "压强"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_83075c5607",
+   "type": "question",
+   "label": "把同一支密度计分别放入甲、乙两种液体中，静止时密度计在甲液体中浸入的深度较大，则下列说法正确的是（　　）",
+   "difficulty": 0.6,
+   "concepts": [
+    "浮力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_83b3b12e4c",
+   "type": "question",
+   "label": "关于流体压强与流速的关系，下列说法正确的是",
+   "difficulty": 0.3,
+   "concepts": [
+    "流体压强与流速的关系"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_841df1e87b",
+   "type": "question",
+   "label": "在太阳光下，我们看到的红色不透明物体呈红色，这是因为（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "光的色散"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_86c290c6ce",
+   "type": "question",
+   "label": "下列现象中，不能说明大气压强存在的是",
+   "difficulty": 0.3,
+   "concepts": [
+    "压强"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_875d5097bf",
+   "type": "question",
+   "label": "为了使教室内的学生免受周围环境噪声的干扰，下列方法中有效且合理的是",
+   "difficulty": 0.5,
+   "concepts": [
+    "噪声的危害和控制"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_88723fd01a",
+   "type": "question",
+   "label": "关于透镜对光的作用，下列说法正确的是（　　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "透镜"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_88e2657991",
+   "type": "question",
+   "label": "一个电荷量为 q 的试探电荷放在电场中某点，受到的电场力为 F；若换成电荷量为 2q 的试探电荷放在同一点，则（　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "电场强度",
+    "定义式理解"
+   ],
+   "source": "tutor-quiz"
+  },
+  {
+   "id": "question:Q_890d9a74f1",
+   "type": "question",
+   "label": "一个小孩从滑梯上匀速滑下，在此过程中，他的：",
+   "difficulty": 0.5,
+   "concepts": [
+    "机械能及其转化"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_8a178590be",
+   "type": "question",
+   "label": "关于核能，下列说法正确的是（  ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "能源与可持续发展"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_8ab79782f6",
+   "type": "question",
+   "label": "把点燃的蜡烛放在凸透镜前，物距为30 cm，在透镜另一侧距透镜20 cm的光屏上得到清晰的像。则该凸透镜的焦距可能是（ ",
+   "difficulty": 0.55,
+   "concepts": [
+    "凸透镜成像的规律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_8ab861f1f6",
+   "type": "question",
+   "label": "真空中两个等量异种点电荷连线的中点处，合电场强度（　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "电场强度",
+    "矢量性",
+    "叠加计算"
+   ],
+   "source": "tutor-quiz"
+  },
+  {
+   "id": "question:Q_8d11cae973",
+   "type": "question",
+   "label": "小明想测量一个不吸水的小木块的密度，但小木块会漂浮在水面上。他先用天平测出小木块的质量为m，再在量筒中倒入适量的水，读出",
+   "difficulty": 0.5,
+   "concepts": [
+    "测量物质的密度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_8dd7e57b71",
+   "type": "question",
+   "label": "下列现象中，属于光的折射形成的是（　　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "光的折射"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_8ee7e970d9",
+   "type": "question",
+   "label": "用丝绸摩擦过的玻璃棒带正电，其原因是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "电荷"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_9264031beb",
+   "type": "question",
+   "label": "下列现象中，能说明力可以改变物体运动状态的是",
+   "difficulty": 0.3,
+   "concepts": [
+    "力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_9301526b95",
+   "type": "question",
+   "label": "测量小灯泡电功率的实验原理是（　　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "测量小灯泡的电功率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_96beff4d49",
+   "type": "question",
+   "label": "关于物体的重心，下列说法正确的是（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "重力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_97fd309b6d",
+   "type": "question",
+   "label": "关于浮力，下列说法正确的是（　　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "浮力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_992e6e6e69",
+   "type": "question",
+   "label": "甲物体的运动速度为 2 m/s，乙物体的运动速度为 7.2 km/h，比较甲、乙两物体的运动快慢，下列判断正确的是（　　",
+   "difficulty": 0.5,
+   "concepts": [
+    "运动的快慢"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_9a16396272",
+   "type": "question",
+   "label": "一台四冲程汽油机飞轮的转速为1800 r/min，则该汽油机每秒钟对外做功的次数是（　　）",
+   "difficulty": 0.7,
+   "concepts": [
+    "热机"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_9b37b0cc4f",
+   "type": "question",
+   "label": "关于物质的密度，下列说法正确的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "密度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_9d07c248cc",
+   "type": "question",
+   "label": "某同学用分度值为 1 mm 的刻度尺测量一物体的长度，记录结果为 2.35 cm，则下列说法正确的是（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "长度和时间的测量"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_9d8253f722",
+   "type": "question",
+   "label": "一个电阻为 10 Ω 的用电器，通过它的电流为 0.5 A，则它的电功率为（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "电功率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_9e88541a65",
+   "type": "question",
+   "label": "某用电器正常工作 10 min 消耗电能 0.3 kW·h，则该用电器的电功率为（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "电功率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_9ef85f488c",
+   "type": "question",
+   "label": "关于功率，下列说法正确的是",
+   "difficulty": 0.3,
+   "concepts": [
+    "功率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_9f0d46972f",
+   "type": "question",
+   "label": "在“探究液体内部压强”的实验中，使用U形管压强计（金属盒、橡皮膜）。下列操作中能使U形管两侧液面高度差变大的是（　　）",
+   "difficulty": 0.55,
+   "concepts": [
+    "液体的压强"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_a0b7c96aa5",
+   "type": "question",
+   "label": "一辆汽车在高速公路上行驶的速度为 72 km/h，这个速度相当于（　　）",
+   "difficulty": 0.45,
+   "concepts": [
+    "运动的快慢"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_a110ef994d",
+   "type": "question",
+   "label": "质量为 5 kg 的物体在水平面上运动，受到 20 N 的水平拉力，同时受到 5 N 的摩擦阻力。它的加速度大小是（　　",
+   "difficulty": 0.45,
+   "concepts": [
+    "牛顿第二定律",
+    "合力与加速度关系"
+   ],
+   "source": "tutor-quiz"
+  },
+  {
+   "id": "question:Q_a1b3722894",
+   "type": "question",
+   "label": "让同一小车从同一斜面的同一高度由静止滑下，分别在毛巾、棉布、木板表面上运动，观察到小车在木板表面上运动的距离最远。这一现",
+   "difficulty": 0.6,
+   "concepts": [
+    "牛顿第一定律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_a3f53342b1",
+   "type": "question",
+   "label": "一台机器在 10 s 内做了 3000 J 的功，它的功率是",
+   "difficulty": 0.3,
+   "concepts": [
+    "功率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_a6b63b23c1",
+   "type": "question",
+   "label": "在“比较不同物质的比热容”实验中，用两个相同的电加热器分别给质量相同的水和食用油加热相同的时间（不计热损失），下列说法正",
+   "difficulty": 0.6,
+   "concepts": [
+    "比热容"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_aad57c9166",
+   "type": "question",
+   "label": "用一根撬棒撬起一块重1200N的石头，若动力臂是阻力臂的4倍，则至少需要用力（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "杠杆"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_abe4b0cdbd",
+   "type": "question",
+   "label": "关于电流方向，下列说法正确的是（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "电流"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_abf0f4f322",
+   "type": "question",
+   "label": "关于重力，下列说法正确的是（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "重力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_ae4191b276",
+   "type": "question",
+   "label": "下列关于发电机的说法中，正确的是（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "磁生电"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_af6546e566",
+   "type": "question",
+   "label": "关于磁场和磁感线，下列说法正确的是（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "磁现象 磁场"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_b24d62233f",
+   "type": "question",
+   "label": "一个质量 1 kg 的物体，同时受到水平向东的力 3 N 和水平向北的力 4 N，它的加速度大小是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "牛顿第二定律",
+    "矢量性",
+    "合力与加速度关系"
+   ],
+   "source": "tutor-quiz"
+  },
+  {
+   "id": "question:Q_b274626e63",
+   "type": "question",
+   "label": "关于热机的效率，下列说法正确的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "热机的效率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_b4aec14bea",
+   "type": "question",
+   "label": "用相同的力敲击三个完全相同的瓶子，瓶中装有不同高度的水，水最多的瓶子发出声音的音调",
+   "difficulty": 0.6,
+   "concepts": [
+    "声音的特性"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_b54e4992f3",
+   "type": "question",
+   "label": "下列自然现象中，属于升华的是（　　）",
+   "difficulty": 0.35,
+   "concepts": [
+    "升华和凝华"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_b563e045d7",
+   "type": "question",
+   "label": "关于电磁铁，下列说法正确的是",
+   "difficulty": 0.35,
+   "concepts": [
+    "电磁铁"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_b619bf8b59",
+   "type": "question",
+   "label": "关于能量的转移和转化，下列说法正确的是（  ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "能源与可持续发展"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_b7ec493804",
+   "type": "question",
+   "label": "电炉工作时，电炉丝热得发红，而跟电炉丝相连的导线却不怎么热，其主要原因是",
+   "difficulty": 0.55,
+   "concepts": [
+    "焦耳定律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_b9380eb880",
+   "type": "question",
+   "label": "把一实心小球浸没在水中，松手后小球上浮，最后漂浮在水面上。下列判断正确的是",
+   "difficulty": 0.4,
+   "concepts": [
+    "物体的浮沉条件及应用"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_bb4d4fa393",
+   "type": "question",
+   "label": "在电场中某点放一个负点电荷，它受到的电场力方向向右，则该点的电场强度方向（　）",
+   "difficulty": 0.35,
+   "concepts": [
+    "电场强度",
+    "方向判断"
+   ],
+   "source": "tutor-quiz"
+  },
+  {
+   "id": "question:Q_bba033f399",
+   "type": "question",
+   "label": "在标准大气压下，关于摄氏温度的规定，下列说法正确的是",
+   "difficulty": 0.3,
+   "concepts": [
+    "温度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_bc15837a30",
+   "type": "question",
+   "label": "一本书静止放在水平桌面上。下列各对力中，属于一对平衡力的是（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "二力平衡"
+   ],
+   "source": "tutor-quiz"
+  },
+  {
+   "id": "question:Q_bc81e77c37",
+   "type": "question",
+   "label": "一支刻度均匀但读数不准的温度计，在标准大气压下放入冰水混合物中示数为4℃，放入沸水中示数为94℃。若将它放入某液体中示数",
+   "difficulty": 0.7,
+   "concepts": [
+    "温度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_bd506342b9",
+   "type": "question",
+   "label": "关于串联电路和并联电路中开关的作用，下列说法正确的是（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "串联和并联"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_be236ab840",
+   "type": "question",
+   "label": "晚上，在桌面上铺一张白纸，把一小块平面镜平放在白纸上，用手电筒垂直向下照射平面镜和白纸，从侧面观察，看到的现象是（ ）",
+   "difficulty": 0.6,
+   "concepts": [
+    "光的反射"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_bebcd9e27d",
+   "type": "question",
+   "label": "在探究声音产生原因的实验中，将正在发声的音叉紧靠悬线下的乒乓球，发现乒乓球被多次弹开。这一现象主要说明（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "声音的产生与传播"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_bfbe3aa8d6",
+   "type": "question",
+   "label": "在弹性限度内，弹簧测力计的弹簧伸长量与被测拉力之间的关系是（　　）",
+   "difficulty": 0.35,
+   "concepts": [
+    "弹力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_c00f8cb9d7",
+   "type": "question",
+   "label": "物体A重20N，在水平拉力F=5N作用下沿水平地面做匀速直线运动。若将水平拉力增大到8N，则物体A受到的滑动摩擦力大小是",
+   "difficulty": 0.6,
+   "concepts": [
+    "摩擦力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_c040de11b1",
+   "type": "question",
+   "label": "看电视时，调节音量旋钮，改变的是声音的",
+   "difficulty": 0.3,
+   "concepts": [
+    "声音的特性"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_c0b3a00e10",
+   "type": "question",
+   "label": "用滑轮组把重 400 N 的物体匀速提高 2 m，作用在绳子自由端的拉力为 250 N，绳子自由端移动的距离为 4 m，",
+   "difficulty": 0.65,
+   "concepts": [
+    "滑轮"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_c3191db323",
+   "type": "question",
+   "label": "一艘轮船从长江驶入东海，若它始终漂浮在水面上，则下列判断正确的是",
+   "difficulty": 0.6,
+   "concepts": [
+    "物体的浮沉条件及应用"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_c4c1d2afe1",
+   "type": "question",
+   "label": "在探究“电流与电压的关系”实验中，应保持不变的物理量是",
+   "difficulty": 0.4,
+   "concepts": [
+    "电阻上的电流与电压的关系"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_c5397d3b5f",
+   "type": "question",
+   "label": "关于升华和凝华，下列说法正确的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "升华和凝华"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_c562b9d0f8",
+   "type": "question",
+   "label": "关于电磁铁，下列说法正确的是",
+   "difficulty": 0.65,
+   "concepts": [
+    "电磁铁"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_c6f91acb23",
+   "type": "question",
+   "label": "小明上学途中，在前一半路程上的平均速度为 4 m/s，在后一半路程上的平均速度为 6 m/s，则小明在全程中的平均速度为",
+   "difficulty": 0.7,
+   "concepts": [
+    "运动的快慢"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_c75d730e94",
+   "type": "question",
+   "label": "关于焦耳定律，下列说法中正确的是",
+   "difficulty": 0.4,
+   "concepts": [
+    "焦耳定律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_c9a867fb0f",
+   "type": "question",
+   "label": "某定值电阻的阻值为10Ω，当它两端电压为2V时，通过的电流为0.2A。若把它两端电压增加到6V，该电阻的阻值和通过的电流",
+   "difficulty": 0.35,
+   "concepts": [
+    "电阻上的电流与电压的关系"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_c9b35dd632",
+   "type": "question",
+   "label": "我们看到池塘里的水比实际的浅，其原因是（　　）",
+   "difficulty": 0.65,
+   "concepts": [
+    "光的折射"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_ca32ef7c5a",
+   "type": "question",
+   "label": "关于杠杆的力臂，下列说法正确的是（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "杠杆"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_cb0361fb70",
+   "type": "question",
+   "label": "将同一支密度计先后放入水和盐水中，静止时密度计均漂浮。下列关于它所受浮力及浸入深度的说法，正确的是",
+   "difficulty": 0.5,
+   "concepts": [
+    "物体的浮沉条件及应用"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_cb6ac94a3f",
+   "type": "question",
+   "label": "关于熔化和凝固，下列说法正确的是",
+   "difficulty": 0.3,
+   "concepts": [
+    "熔化和凝固"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_cbf7b7e51a",
+   "type": "question",
+   "label": "四冲程汽油机工作时，将内能转化为机械能的冲程是（　　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "热机"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_cc66c665aa",
+   "type": "question",
+   "label": "一个物体以0.5 m/s的速度沿垂直于平面镜的方向向镜面运动，则它在镜中的像相对于物体的速度大小是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "平面镜成像"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_cd6b70f72b",
+   "type": "question",
+   "label": "关于牛顿第二定律 F=ma，下列说法正确的是（　　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "牛顿第二定律",
+    "矢量性"
+   ],
+   "source": "tutor-quiz"
+  },
+  {
+   "id": "question:Q_ce05d07376",
+   "type": "question",
+   "label": "关于电压，下列说法中正确的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "电压"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_cf3e2908b6",
+   "type": "question",
+   "label": "关于比热容，下列说法正确的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "比热容"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_cfcec80b84",
+   "type": "question",
+   "label": "飞机机翼能获得向上的升力，下列分析正确的是",
+   "difficulty": 0.4,
+   "concepts": [
+    "流体压强与流速的关系"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_d0f2542603",
+   "type": "question",
+   "label": "小车从斜面顶端由静止下滑，全程长1.2 m，用时4 s；通过上半段0.6 m用时2.5 s，则小车通过下半段的平均速度是",
+   "difficulty": 0.6,
+   "concepts": [
+    "测量平均速度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_d1a9347826",
+   "type": "question",
+   "label": "甲、乙两个容器底面积相同，分别盛有水和酒精，两液面相平（深度相同）。已知ρ水>ρ酒精，则液体对容器底部的压强p甲与p乙的",
+   "difficulty": 0.55,
+   "concepts": [
+    "液体的压强"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_d2a898df6c",
+   "type": "question",
+   "label": "教室里的两盏照明灯，其中一盏的灯丝断了，另一盏仍能正常发光。这两盏灯的连接方式是（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "串联和并联"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_d4c829cef0",
+   "type": "question",
+   "label": "把同一铁块分别浸没在水和煤油中，已知ρ水＞ρ煤油，则铁块受到的浮力（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "阿基米德原理"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_d4c84029fa",
+   "type": "question",
+   "label": "关于液体内部的压强，下列说法中正确的是（　　）",
+   "difficulty": 0.35,
+   "concepts": [
+    "液体的压强"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_d5b483cefd",
+   "type": "question",
+   "label": "两个电阻R1、R2串联接在电源两端，已知电源电压为6V，R1两端电压为2V，则R2两端电压为（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "电压"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_d603c92c6c",
+   "type": "question",
+   "label": "下列关于热机效率的说法中，正确的是（　　）",
+   "difficulty": 0.6,
+   "concepts": [
+    "热机"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_d6b903424c",
+   "type": "question",
+   "label": "一个体积为1×10⁻³ m³的物体完全浸没在水中，已知水的密度为1.0×10³ kg/m³，g取10 N/kg，则它受到",
+   "difficulty": 0.4,
+   "concepts": [
+    "浮力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_d721c248a8",
+   "type": "question",
+   "label": "把阻值分别为 R1=5Ω 和 R2=10Ω 的两个电阻串联接入电路，通电时间相同，它们产生的热量之比 Q1∶Q2 为",
+   "difficulty": 0.5,
+   "concepts": [
+    "焦耳定律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_d7c1523623",
+   "type": "question",
+   "label": "关于电流表的使用，下列操作正确的是（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "电流"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_d8a121df32",
+   "type": "question",
+   "label": "使用温度计测量液体温度时，下列操作正确的是",
+   "difficulty": 0.4,
+   "concepts": [
+    "温度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_d8d5f1f025",
+   "type": "question",
+   "label": "在“伏安法测量定值电阻阻值”的实验中，多次移动滑动变阻器的滑片，记录多组电压和电流值，并求出电阻的平均值，其目的是（　　",
+   "difficulty": 0.55,
+   "concepts": [
+    "欧姆定律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_d96781a15d",
+   "type": "question",
+   "label": "小明用停表测量某同学跑 400 m 的时间，停表小盘指针在 1 min 和 2 min 之间，且已过半分钟刻度线；大盘指",
+   "difficulty": 0.6,
+   "concepts": [
+    "长度和时间的测量"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_d9eaa24535",
+   "type": "question",
+   "label": "在“用滑动变阻器改变小灯泡亮度”的实验中，滑动变阻器的主要作用是（　　）",
+   "difficulty": 0.45,
+   "concepts": [
+    "变阻器"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_da1d60c9f7",
+   "type": "question",
+   "label": "某容器中盛有足量的水，测得容器底部所处的深度为0.5m。已知水的密度为1.0×10³kg/m³，g取10N/kg，则水对",
+   "difficulty": 0.45,
+   "concepts": [
+    "液体的压强"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_db155fe826",
+   "type": "question",
+   "label": "关于牛顿第一定律，下列说法正确的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "牛顿第一定律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_dbd39328dd",
+   "type": "question",
+   "label": "下列现象中，与水的比热容较大无关的是（　　）",
+   "difficulty": 0.55,
+   "concepts": [
+    "比热容"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_dbe4fea163",
+   "type": "question",
+   "label": "某用电器的电功率为 1000 W，它表示该用电器（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "电功率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_dccc9d246f",
+   "type": "question",
+   "label": "在空气中称某物体重5 N，将其浸没在水中称时，弹簧测力计的示数为3 N，g取10 N/kg。则该物体受到的浮力及排开水的",
+   "difficulty": 0.6,
+   "concepts": [
+    "阿基米德原理"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_ddab966fa7",
+   "type": "question",
+   "label": "关于分子的热运动，下列说法中正确的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "分子热运动"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_df048e33d0",
+   "type": "question",
+   "label": "一本书放在水平桌面上，下列各对力中属于平衡力的是（ ）",
+   "difficulty": 0.5,
+   "concepts": [
+    "二力平衡"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_df1248989a",
+   "type": "question",
+   "label": "关于速度，下列说法中正确的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "运动的快慢"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_df3f42b0dc",
+   "type": "question",
+   "label": "鸡蛋碰石头，鸡蛋碎了，而石头完好。下列说法正确的是（ ）",
+   "difficulty": 0.45,
+   "concepts": [
+    "相互作用力"
+   ],
+   "source": "tutor-quiz"
+  },
+  {
+   "id": "question:Q_df54951c0d",
+   "type": "question",
+   "label": "关于电话的工作原理，下列说法正确的是",
+   "difficulty": 0.4,
+   "concepts": [
+    "信息的传递"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_df8a1549b1",
+   "type": "question",
+   "label": "甲、乙两台汽油机，甲的热机效率比乙高，则下列说法正确的是（ ）",
+   "difficulty": 0.6,
+   "concepts": [
+    "热机的效率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_dfe22a27bc",
+   "type": "question",
+   "label": "关于地磁场，下列说法正确的是（ ）",
+   "difficulty": 0.6,
+   "concepts": [
+    "磁现象 磁场"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_e116146cd2",
+   "type": "question",
+   "label": "根据欧姆定律 I=U/R，下列说法中正确的是（　　）",
+   "difficulty": 0.45,
+   "concepts": [
+    "欧姆定律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_e1c24a87a1",
+   "type": "question",
+   "label": "牛顿第一定律是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "牛顿第一定律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_e21242ddfb",
+   "type": "question",
+   "label": "小明用 10 N 的水平推力推着小车在水平地面上前进 5 m，然后松开手，小车由于惯性又前进了 2 m。在小车前进的 7",
+   "difficulty": 0.6,
+   "concepts": [
+    "功"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_e23ae23390",
+   "type": "question",
+   "label": "某同学用 50 N 的水平推力，推着重为 200 N 的箱子在水平地面上前进 2 m。在此过程中，推力做的功和重力做的功",
+   "difficulty": 0.5,
+   "concepts": [
+    "功"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_e26a1b9db9",
+   "type": "question",
+   "label": "在“探究凸透镜成像规律”实验中，将蜡烛放在距凸透镜20 cm处，在透镜另一侧距透镜20 cm处的光屏上得到清晰等大的像，",
+   "difficulty": 0.35,
+   "concepts": [
+    "凸透镜成像的规律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_e413f8a1d9",
+   "type": "question",
+   "label": "用电压表和电流表测量定值电阻的阻值，实验原理是（　　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "电阻的测量"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_e55704016c",
+   "type": "question",
+   "label": "下列控制噪声的措施中，属于在传播过程中减弱噪声的是",
+   "difficulty": 0.45,
+   "concepts": [
+    "噪声的危害和控制"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_e5c487ed50",
+   "type": "question",
+   "label": "某凸透镜的焦距为10 cm，将物体放在距透镜15 cm处，则所成的像是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "透镜"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_e723e95d93",
+   "type": "question",
+   "label": "下列现象中，能说明分子在不停地做无规则运动的是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "分子热运动"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_e747a26f1e",
+   "type": "question",
+   "label": "投影仪能使屏幕上得到放大的、倒立的实像。投影片到投影仪凸透镜镜头的距离应满足（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "凸透镜成像的规律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_e81ca64c05",
+   "type": "question",
+   "label": "闭合电路的一部分导体在磁场中做切割磁感线运动时，若只改变导体运动方向，则感应电流方向______；若只改变磁场方向，则感",
+   "difficulty": 0.5,
+   "concepts": [
+    "磁生电"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_e81f416837",
+   "type": "question",
+   "label": "用放大镜观察邮票时，看到的是正立、放大的虚像。此时邮票到放大镜的距离应（ ）",
+   "difficulty": 0.35,
+   "concepts": [
+    "凸透镜成像的规律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_e872f9f73b",
+   "type": "question",
+   "label": "下列关于照相机、投影仪和放大镜成像的说法，正确的是（ ）",
+   "difficulty": 0.6,
+   "concepts": [
+    "生活中的透镜"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_e9cc17cc92",
+   "type": "question",
+   "label": "在测量小灯泡电功率的实验中，滑动变阻器的主要作用是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "测量小灯泡的电功率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_ea051ddaa8",
+   "type": "question",
+   "label": "关于汽油机和柴油机，下列说法正确的是（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "热机"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_ea2a977542",
+   "type": "question",
+   "label": "建筑工人常用重垂线检查墙壁是否竖直，这是利用了（ ）",
+   "difficulty": 0.4,
+   "concepts": [
+    "重力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_eb26b5f3f5",
+   "type": "question",
+   "label": "人眼能看清远近不同的物体，主要通过调节下列哪个结构来实现？（　　）",
+   "difficulty": 0.5,
+   "concepts": [
+    "眼睛和眼镜"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_eb616fa516",
+   "type": "question",
+   "label": "关于电场强度的定义式 E = F/q，下列说法正确的是（　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "电场强度",
+    "定义式理解"
+   ],
+   "source": "tutor-quiz"
+  },
+  {
+   "id": "question:Q_ec7921c15b",
+   "type": "question",
+   "label": "关于力，下列说法正确的是",
+   "difficulty": 0.4,
+   "concepts": [
+    "力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_ed58bb92ef",
+   "type": "question",
+   "label": "关于导体的电阻，下列说法正确的是（ ）",
+   "difficulty": 0.3,
+   "concepts": [
+    "电阻"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_ee589cb31a",
+   "type": "question",
+   "label": "在串联电路中，闭合开关后两灯均不亮。用一根导线并联在灯L1两端，发现灯L2亮，则故障可能是（ ）",
+   "difficulty": 0.6,
+   "concepts": [
+    "电路"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_ef4f36408c",
+   "type": "question",
+   "label": "用滑轮组把重 600 N 的物体匀速提高 1 m，动滑轮总重 30 N，不计绳重和摩擦。若承担物重的绳子有 3 段，则拉",
+   "difficulty": 0.6,
+   "concepts": [
+    "滑轮"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_f0a1756edb",
+   "type": "question",
+   "label": "甲、乙两个质量相同的实心物体，甲的密度大于乙的密度，把它们都浸没在水中，则它们受到的浮力（　　）",
+   "difficulty": 0.55,
+   "concepts": [
+    "浮力"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_f1dc69e0e4",
+   "type": "question",
+   "label": "在探究电磁铁磁性强弱与哪些因素有关的实验中，某同学把两个线圈匝数不同、其他都相同的电磁铁串联接入同一电路中，这样做的目的",
+   "difficulty": 0.5,
+   "concepts": [
+    "电磁铁"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_f2e4bf9c76",
+   "type": "question",
+   "label": "列车进站时，站台上的人必须站在安全线以外。这是因为列车驶过时，靠近列车一侧的空气流速变大，压强",
+   "difficulty": 0.4,
+   "concepts": [
+    "流体压强与流速的关系"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_f3e7295e41",
+   "type": "question",
+   "label": "在如图所示的电路中（电源电压保持不变），定值电阻R₁与滑动变阻器R₂串联，电流表测电路中的电流，电压表并联在滑动变阻器R",
+   "difficulty": 0.6,
+   "concepts": [
+    "欧姆定律"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_f463fb2bbd",
+   "type": "question",
+   "label": "小明用天平和量筒测量小石块的密度，下列实验步骤中最合理的顺序是（ ）①用天平测出小石块的质量m；②将小石块放入量筒中，测",
+   "difficulty": 0.4,
+   "concepts": [
+    "测量物质的密度"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_f4bab361de",
+   "type": "question",
+   "label": "关于扩散现象，下列说法中正确的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "分子热运动"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_f64f86c7a4",
+   "type": "question",
+   "label": "远视眼看不清近处物体，是因为像成在视网膜的哪个位置？应佩戴什么透镜矫正？（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "眼睛和眼镜"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_f6840c84c5",
+   "type": "question",
+   "label": "关于滑动变阻器的连接，下列说法正确的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "变阻器"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_f71318562e",
+   "type": "question",
+   "label": "坐在行驶汽车里的乘客，说自己是静止的，他选择的参照物可能是（　　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "运动的描述"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_f7cc234304",
+   "type": "question",
+   "label": "关于温度、热量和内能，下列说法正确的是（ ）",
+   "difficulty": 0.55,
+   "concepts": [
+    "内能"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_f7fa4cf3b6",
+   "type": "question",
+   "label": "下列现象中，不能说明大气压强存在的是（　　）",
+   "difficulty": 0.4,
+   "concepts": [
+    "大气压强"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_fb321766ee",
+   "type": "question",
+   "label": "一束光射到平面镜上，入射光线与镜面的夹角为30°，则反射角为（ ）",
+   "difficulty": 0.45,
+   "concepts": [
+    "光的反射"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_fb53143cc5",
+   "type": "question",
+   "label": "下列做法中，能提高滑轮组机械效率的是",
+   "difficulty": 0.4,
+   "concepts": [
+    "机械效率"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_fc39e16377",
+   "type": "question",
+   "label": "下列情况中，物体的机械能守恒的是：",
+   "difficulty": 0.6,
+   "concepts": [
+    "机械能及其转化"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_fc7050c5c4",
+   "type": "question",
+   "label": "太阳光通过三棱镜后，被分解成红、橙、黄、绿、蓝、靛、紫七种色光，这种现象叫做（　　）",
+   "difficulty": 0.3,
+   "concepts": [
+    "光的色散"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:Q_feb24af61a",
+   "type": "question",
+   "label": "在“探究二力平衡条件”的实验中，将系于小卡片两对角的细线分别跨过左右支架上的滑轮，在细线两端挂上钩码。下列操作中，能说明",
+   "difficulty": 0.6,
+   "concepts": [
+    "二力平衡"
+   ],
+   "source": "llm-gen"
+  },
+  {
+   "id": "question:cand-q-085d993fc1-1793007149-7afd67-0",
+   "type": "question",
+   "label": "用刻度尺和停表测甲、乙两辆小车从开始计时到通过2 m处的平均速度。甲车一直做匀速直线运动，10 s通过2 m；乙车先静止",
+   "difficulty": 0.75,
+   "concepts": [
+    "测量平均速度",
+    "牛顿第一定律"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-085d993fc1-1793007149-7afd67-1",
+   "type": "question",
+   "label": "小车从斜面同一高度由静止滑下，进入水平面后分别在毛巾和木板上滑行。用刻度尺测出：毛巾段滑行0.6 m，用停表测得用时3 ",
+   "difficulty": 0.72,
+   "concepts": [
+    "测量平均速度",
+    "牛顿第一定律"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-15b5787329-1793007699-e036a9-0",
+   "type": "question",
+   "label": "用滑轮组把一箱货物匀速提到高处，已知动滑轮重 20 N，货物重 180 N，绳子自由端移动距离是货物升高距离的 3 倍。",
+   "difficulty": 0.72,
+   "concepts": [
+    "机械效率",
+    "热机的效率"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-15b5787329-1793007699-e036a9-1",
+   "type": "question",
+   "label": "某四冲程汽油机的效率是 30%，它完全燃烧 2 kg 汽油（热值取 4.6×10^7 J/kg）对外做的有用功，恰好用来",
+   "difficulty": 0.82,
+   "concepts": [
+    "机械效率",
+    "热机的效率"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-18031da7e7-1793007664-e9b3a0-0",
+   "type": "question",
+   "label": "工人用一根长1.3 m的撬棒撬石头，支点距石头0.1 m，人在撬棒另一端竖直向下用力，把重600 N的石头缓慢撬高0.1",
+   "difficulty": 0.75,
+   "concepts": [
+    "杠杆",
+    "功"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-18031da7e7-1793007664-e9b3a0-1",
+   "type": "question",
+   "label": "一根轻质杠杆AB长1 m，可绕O点转动，AO＝0.2 m，OB＝0.8 m，B端挂一个重120 N的物体。在A端竖直向下",
+   "difficulty": 0.8,
+   "concepts": [
+    "杠杆",
+    "功"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-18954d67b7-1793007787-775cea-0",
+   "type": "question",
+   "label": "用毛皮摩擦过的橡胶棒A带负电，靠近轻小金属物体B时，B被吸引；再把B靠近条形磁铁的N极，B也被吸引。已知B不是磁体。下列",
+   "difficulty": 0.72,
+   "concepts": [
+    "磁现象 磁场",
+    "电荷"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-18954d67b7-1793007787-775cea-1",
+   "type": "question",
+   "label": "小明做了三个实验：①用毛皮摩擦过的橡胶棒靠近悬挂的轻质小球，小球被排斥；②把条形磁铁靠近静止的小磁针，小磁针偏转；③把通",
+   "difficulty": 0.76,
+   "concepts": [
+    "磁现象 磁场",
+    "电荷"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-19bd00cfa6-1793007556-4a5090-0",
+   "type": "question",
+   "label": "一个配有活塞的厚玻璃筒内封闭少量空气，筒底放一小团硝化棉。迅速压下活塞，筒内气体温度升高使硝化棉燃烧；随后高温气体把活塞",
+   "difficulty": 0.72,
+   "concepts": [
+    "内能",
+    "功"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-19bd00cfa6-1793007556-4a5090-1",
+   "type": "question",
+   "label": "一个绝热容器中装有适量水，用搅拌器搅拌一段时间，水温升高；停止搅拌后，立即把一块低温铁块投入水中，最终水和铁块温度相同。",
+   "difficulty": 0.76,
+   "concepts": [
+    "内能",
+    "功"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-2256fc8d54-1793007234-713845-0",
+   "type": "question",
+   "label": "一辆汽车行驶时，发动机效率为30%，共完全燃烧了0.1 kg汽油。已知汽油的热值为4.6×10^7 J/kg，发动机的冷",
+   "difficulty": 0.72,
+   "concepts": [
+    "比热容",
+    "热机"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-2256fc8d54-1793007234-713845-1",
+   "type": "question",
+   "label": "甲、乙两辆汽车使用相同质量的水作冷却液，并燃烧相同质量的同种汽油。甲车发动机效率为40%，乙车发动机效率为30%。若甲车",
+   "difficulty": 0.75,
+   "concepts": [
+    "比热容",
+    "热机"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-25c35aac68-1793007222-ae2d84-0",
+   "type": "question",
+   "label": "木块从粗糙斜面顶端沿斜面匀速下滑。关于这一过程，下列说法正确的是",
+   "difficulty": 0.78,
+   "concepts": [
+    "机械能及其转化",
+    "内能"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-25c35aac68-1793007222-ae2d84-1",
+   "type": "question",
+   "label": "小球从高处由静止下落，与地面碰撞后反弹，反弹高度明显低于原来的高度。若考虑空气阻力，且碰撞时也有能量损失，下列说法正确的",
+   "difficulty": 0.82,
+   "concepts": [
+    "机械能及其转化",
+    "内能"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-27af6a1a24-1793007405-684e96-0",
+   "type": "question",
+   "label": "甲、乙两艘船并排同向匀速航行，两船之间水的流速比船外侧大。下列说法正确的是",
+   "difficulty": 0.75,
+   "concepts": [
+    "流体压强与流速的关系",
+    "浮力"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-27af6a1a24-1793007405-684e96-1",
+   "type": "question",
+   "label": "水翼船船身下部装有水翼，高速航行时水翼上方水流速度比下方大。船在水中高速航行时，下列说法正确的是",
+   "difficulty": 0.8,
+   "concepts": [
+    "流体压强与流速的关系",
+    "浮力"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-340a4daf37-1793007256-fef3aa-0",
+   "type": "question",
+   "label": "一台直流电动机接在6V电源上，通过线圈的电流为2A，正常工作10s，把质量为1kg的重物匀速提升3m。g取10N/kg。",
+   "difficulty": 0.75,
+   "concepts": [
+    "能量的转化和守恒",
+    "电能 电功"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-340a4daf37-1793007256-fef3aa-1",
+   "type": "question",
+   "label": "某抽水蓄能电站夜间用多余电能抽水，电动机两端电压为220V，通过电动机的电流为50A，工作1h，把水抽到50m高处。抽水",
+   "difficulty": 0.8,
+   "concepts": [
+    "能量的转化和守恒",
+    "电能 电功"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-37f38b72bc-1793007196-11f3e3-0",
+   "type": "question",
+   "label": "建筑工人用滑轮组把重480N的货物匀速提高3m，所用拉力为300N，绳子自由端移动了9m，用时10s。拉力做功的功率和该",
+   "difficulty": 0.72,
+   "concepts": [
+    "功率",
+    "机械效率"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-37f38b72bc-1793007196-11f3e3-1",
+   "type": "question",
+   "label": "工人沿长5m、高2m的斜面，用250N的拉力把重600N的箱子从底端匀速拉到顶端，用时20s。拉力做功的功率和箱子受到的",
+   "difficulty": 0.78,
+   "concepts": [
+    "功率",
+    "机械效率"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-37f38b72bc-1793007451-3cfb08-0",
+   "type": "question",
+   "label": "某电动机接在220V的电路中，通过的电流为5A，用它把质量为100kg的货物在10s内匀速提升6m。g取10N/kg，求",
+   "difficulty": 0.75,
+   "concepts": [
+    "功率",
+    "电功率"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-37f38b72bc-1793007451-3cfb08-1",
+   "type": "question",
+   "label": "小明家电能表上标有“3000r/(kW·h)”。他只让一个电热水壶单独工作，3min内电能表转盘转了300转，同时把1k",
+   "difficulty": 0.75,
+   "concepts": [
+    "功率",
+    "电功率"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-41b873cca7-1793007168-d5228d-0",
+   "type": "question",
+   "label": "小明用30N的水平推力推着重200N的木箱，木箱在水平地面上匀速前进了5m，松手后木箱又向前滑行了1m才停下来。关于这一",
+   "difficulty": 0.72,
+   "concepts": [
+    "摩擦力",
+    "功"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-41b873cca7-1793007168-d5228d-1",
+   "type": "question",
+   "label": "同一物体放在同一水平桌面上。第一次用5N的水平拉力拉它，物体做匀速直线运动，前进了2m；第二次用8N的水平拉力拉它，物体",
+   "difficulty": 0.72,
+   "concepts": [
+    "摩擦力",
+    "功"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-44dd43b289-1793007144-e14f71-0",
+   "type": "question",
+   "label": "小明用50N的水平推力推着重200N的箱子，在水平地面上匀速前进了4m后松手，箱子又向前滑行了1m才停下。下列说法正确的",
+   "difficulty": 0.72,
+   "concepts": [
+    "力",
+    "功"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-44dd43b289-1793007144-e14f71-1",
+   "type": "question",
+   "label": "小明用30N的水平推力推着质量20kg的小车，在水平路面上匀速前进10m，接着把小车搬到高0.5m的台阶上。g取10N/",
+   "difficulty": 0.75,
+   "concepts": [
+    "力",
+    "功"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-44dd43b289-1793007146-798a81-0",
+   "type": "question",
+   "label": "A、B两个实心正方体叠放在水平桌面上，A叠在B上面。A重10 N，底面积100 cm²；B重20 N，底面积200 cm",
+   "difficulty": 0.75,
+   "concepts": [
+    "力",
+    "压强"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-44dd43b289-1793007146-798a81-1",
+   "type": "question",
+   "label": "小明体重500 N，双脚站立时与水平地面的接触总面积为400 cm²，行走时单脚着地面积为200 cm²。则小明双脚站立",
+   "difficulty": 0.72,
+   "concepts": [
+    "力",
+    "压强"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-458c22f6be-1793007641-c44086-0",
+   "type": "question",
+   "label": "圆柱形容器放在水平桌面上，里面装有水。一块木块漂浮在水面上，木块上放一个小铁块后，木块仍漂浮且水未溢出。下列说法正确的是",
+   "difficulty": 0.78,
+   "concepts": [
+    "压强",
+    "浮力"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-458c22f6be-1793007641-c44086-1",
+   "type": "question",
+   "label": "一个内部包有小铁块的冰块漂浮在盛水的圆柱形容器中，冰完全熔化后铁块沉到容器底，水没有溢出。关于水对容器底的压强和容器对桌",
+   "difficulty": 0.82,
+   "concepts": [
+    "压强",
+    "浮力"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-63aa3ef8c5-1793007580-6e43e8-0",
+   "type": "question",
+   "label": "小明骑电动自行车上学，电动机两端电压为48 V，通过电动机的电流为5 A，电动机的效率是80%，匀速行驶了10 min。",
+   "difficulty": 0.75,
+   "concepts": [
+    "电功率",
+    "热机"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-63aa3ef8c5-1793007580-6e43e8-1",
+   "type": "question",
+   "label": "野外露营时，用一台小型汽油发电机给额定功率为1100 W的电热水壶供电，电热水壶正常工作10 min。已知汽油机的效率为",
+   "difficulty": 0.8,
+   "concepts": [
+    "电功率",
+    "热机"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-6cbff79cdf-1793007866-27fc6c-0",
+   "type": "question",
+   "label": "小明用带小孔的纸板做小孔成像实验。他用分度值为 1 mm 的刻度尺测得蜡烛火焰的高度为 3.00 cm，蜡烛到小孔的距离",
+   "difficulty": 0.72,
+   "concepts": [
+    "光的直线传播",
+    "长度和时间的测量"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-6cbff79cdf-1793007866-27fc6c-1",
+   "type": "question",
+   "label": "晴天，阳光透过树叶间的缝隙，在地面上形成许多圆形光斑。小明用分度值为 1 mm 的刻度尺测得其中一个光斑的直径为 7 c",
+   "difficulty": 0.75,
+   "concepts": [
+    "光的直线传播",
+    "长度和时间的测量"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-6fa6a578f4-1793007395-c8ce54-0",
+   "type": "question",
+   "label": "一个质量为2.7 kg、棱长10 cm的正方体铝块放在水平桌面上，铝块上面再放一个质量为0.9 kg的小铁块，小铁块与铝",
+   "difficulty": 0.72,
+   "concepts": [
+    "重力",
+    "压强"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-6fa6a578f4-1793007395-c8ce54-1",
+   "type": "question",
+   "label": "一个质量为60 kg的人穿着质量为2 kg的滑雪板站在水平雪地上，每块滑雪板与雪地的接触面积为0.15 m²。g取10 ",
+   "difficulty": 0.75,
+   "concepts": [
+    "重力",
+    "压强"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-7b8e48ad35-1793007323-fd417c-0",
+   "type": "question",
+   "label": "小明用电磁铁（铁芯加线圈）吸引大头针，电路里还接了滑动变阻器和电流表。他先把滑片P向右移动，发现吸引的大头针数目减少；然",
+   "difficulty": 0.72,
+   "concepts": [
+    "电生磁",
+    "电流"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-7b8e48ad35-1793007323-fd417c-1",
+   "type": "question",
+   "label": "两个电磁铁A、B串联在同一电路中，A的线圈匝数比B多，铁芯相同。闭合开关后，A吸引的大头针比B多。若将滑动变阻器的滑片向",
+   "difficulty": 0.75,
+   "concepts": [
+    "电生磁",
+    "电流"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-86eb776807-1793007271-eb28b3-0",
+   "type": "question",
+   "label": "小明把两个规格不同的小灯泡L1、L2串联接在电压恒为6V的电源两端。闭合开关后，电压表测L1两端电压，示数为2.5V；电",
+   "difficulty": 0.75,
+   "concepts": [
+    "电流",
+    "电压"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-86eb776807-1793007271-eb28b3-1",
+   "type": "question",
+   "label": "两个小灯泡L1、L2并联接在电压恒为3V的电源上。电流表A1测干路电流，示数为0.8A；电流表A2测通过L1的电流，示数",
+   "difficulty": 0.8,
+   "concepts": [
+    "电流",
+    "电压"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-86eb776807-1793007431-75a48a-0",
+   "type": "question",
+   "label": "小明家电能表上标着“3000 r/(kW·h)”。他只让一台电热水壶工作，观察到3 min内电能表转盘转了180转。已知",
+   "difficulty": 0.76,
+   "concepts": [
+    "电流",
+    "电能 电功"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-86eb776807-1793007431-75a48a-1",
+   "type": "question",
+   "label": "家里一盏灯和一台电风扇并联在220 V电路中，通过灯的电流是0.25 A，通过电风扇的电流是0.75 A。它们同时工作2",
+   "difficulty": 0.72,
+   "concepts": [
+    "电流",
+    "电能 电功"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-8bfe6209c3-1793007377-94db03-0",
+   "type": "question",
+   "label": "甲物体在地球上质量是2kg，乙物体在月球上用弹簧测力计测得重力为3.2N。已知g地取10N/kg，g月取1.6N/kg，",
+   "difficulty": 0.75,
+   "concepts": [
+    "质量",
+    "力"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-8bfe6209c3-1793007377-94db03-1",
+   "type": "question",
+   "label": "小明用弹簧测力计竖直悬挂一个金属块，金属块静止时示数为4.9N。取下金属块放在水平桌面上，用3N的水平力推它但没有推动，",
+   "difficulty": 0.78,
+   "concepts": [
+    "质量",
+    "力"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-8c16357a5e-1793007368-cbb707-0",
+   "type": "question",
+   "label": "甲、乙两杯水温度都是60℃，甲杯水的质量大于乙杯水；丙杯水的质量与乙杯水相同，温度是80℃。下列说法正确的是",
+   "difficulty": 0.78,
+   "concepts": [
+    "温度",
+    "内能"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-8c16357a5e-1793007368-cbb707-1",
+   "type": "question",
+   "label": "一块0℃的冰全部熔化成0℃的水后，再把这杯水加热到10℃（质量不变）。比较这三者内能大小，正确的是",
+   "difficulty": 0.82,
+   "concepts": [
+    "温度",
+    "内能"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-8c16357a5e-1793007378-9030fc-0",
+   "type": "question",
+   "label": "甲、乙是两个由同种金属制成的金属块，甲的温度是80℃，乙的温度是20℃，把甲、乙紧贴在一起且不对外散热。关于刚接触后的一",
+   "difficulty": 0.72,
+   "concepts": [
+    "温度",
+    "分子热运动"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-8c16357a5e-1793007378-9030fc-1",
+   "type": "question",
+   "label": "小明用同一支温度计先后测得甲、乙两杯质量相同的水温度分别为30℃和70℃，然后各滴入一滴红墨水，发现乙杯中的红墨水更快均",
+   "difficulty": 0.74,
+   "concepts": [
+    "温度",
+    "分子热运动"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-8e498380e3-1793007328-ae0a94-0",
+   "type": "question",
+   "label": "学校广播站用动圈式话筒把主持人的声音变成电信号，再通过扩音机送到扬声器；同时，直播信号又通过手机以电磁波发给校外的同学。",
+   "difficulty": 0.72,
+   "concepts": [
+    "信息的传递",
+    "磁生电"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-8e498380e3-1793007328-ae0a94-1",
+   "type": "question",
+   "label": "小华戴了一款自发电运动手环：手环里的线圈随手臂摆动在固定磁体间来回运动，给电池充电；手环再把测到的心率数据通过蓝牙发给手",
+   "difficulty": 0.78,
+   "concepts": [
+    "信息的传递",
+    "磁生电"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-8e498380e3-1793007482-ce498f-0",
+   "type": "question",
+   "label": "科考船用声呐向海底发射超声波，经4 s收到回声，随后通过无线电把测得深度发回岸上。已知海水中声速约1500 m/s，无线",
+   "difficulty": 0.76,
+   "concepts": [
+    "信息的传递",
+    "声的利用"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-8e498380e3-1793007482-ce498f-1",
+   "type": "question",
+   "label": "某汽车倒车雷达向后方障碍物发射超声波，0.02 s后收到回声，同时车载无线模块把“距离过近”的报警信息通过手机网络发送到",
+   "difficulty": 0.72,
+   "concepts": [
+    "信息的传递",
+    "声的利用"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-97538cc525-1793007346-147924-0",
+   "type": "question",
+   "label": "某家庭屋顶安装太阳能热水器，晴天把100 kg水从20℃加热到50℃，当天太阳能热水器有效接收太阳能1.68×10^7 ",
+   "difficulty": 0.78,
+   "concepts": [
+    "能源与可持续发展",
+    "能量的转化和守恒"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-97538cc525-1793007346-147924-1",
+   "type": "question",
+   "label": "某家庭比较燃油车和电动车行驶100 km的能源消耗：燃油车消耗汽油8 kg，汽油热值取4.6×10^7 J/kg，发动机",
+   "difficulty": 0.82,
+   "concepts": [
+    "能源与可持续发展",
+    "能量的转化和守恒"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-97538cc525-1793007500-51b01f-0",
+   "type": "question",
+   "label": "某汽油机的效率是30%，它完全燃烧2 kg汽油（汽油热值约4.6×10^7 J/kg）对外做有用功。关于这辆汽车和所用能",
+   "difficulty": 0.75,
+   "concepts": [
+    "能源与可持续发展",
+    "热机"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-97538cc525-1793007500-51b01f-1",
+   "type": "question",
+   "label": "某燃油汽车行驶100 km消耗汽油6 kg，汽油热值约4.6×10^7 J/kg，发动机效率为30%；同样行驶100 k",
+   "difficulty": 0.8,
+   "concepts": [
+    "能源与可持续发展",
+    "热机"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-9a2183eb17-1793007173-63084c-0",
+   "type": "question",
+   "label": "质量相等的甲、乙两个实心球，甲的密度是2ρ水，乙的密度是0.5ρ水。把它们都放入足够深的水中，静止后比较它们受到的浮力，",
+   "difficulty": 0.75,
+   "concepts": [
+    "浮力",
+    "密度"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-9a2183eb17-1793007173-63084c-1",
+   "type": "question",
+   "label": "一个物体挂在弹簧测力计下，在空气中示数为8N；把它浸没在水中时，示数为6N；把它浸没在另一种液体中时，示数为5.6N。g",
+   "difficulty": 0.72,
+   "concepts": [
+    "浮力",
+    "密度"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-9a2183eb17-1793007506-cd55f3-0",
+   "type": "question",
+   "label": "水平桌面上的柱形容器里装着水，一个木球漂在水面上，球重 6 N。现在用一个竖直向下的力 F 把木球刚好全部压入水中（球没",
+   "difficulty": 0.78,
+   "concepts": [
+    "浮力",
+    "二力平衡"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-9a2183eb17-1793007506-cd55f3-1",
+   "type": "question",
+   "label": "两个完全相同的柱形容器放在水平桌面上，甲中装水，乙中装酒精（酒精密度 0.8×10³ kg/m³）。把同一个实心小球分别",
+   "difficulty": 0.82,
+   "concepts": [
+    "浮力",
+    "二力平衡"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-a1eb1a777e-1793007322-c9dba5-0",
+   "type": "question",
+   "label": "电源电压恒为9V，定值电阻R1=30Ω与滑动变阻器R2（规格“20Ω 1A”）串联，电压表测R1两端电压。闭合开关，滑片",
+   "difficulty": 0.75,
+   "concepts": [
+    "串联和并联",
+    "欧姆定律"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-a1eb1a777e-1793007322-c9dba5-1",
+   "type": "question",
+   "label": "电阻R1=20Ω和R2并联接在电源两端，电流表A1测通过R1的电流，电流表A测干路电流。闭合开关后，A1的示数为0.3A",
+   "difficulty": 0.72,
+   "concepts": [
+    "串联和并联",
+    "欧姆定律"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-a77ae30492-1793007197-209be0-0",
+   "type": "question",
+   "label": "一个物块沿粗糙斜面匀速下滑，关于它受到的力做功和机械能变化，下列说法正确的是",
+   "difficulty": 0.75,
+   "concepts": [
+    "功",
+    "机械能及其转化"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-a77ae30492-1793007197-209be0-1",
+   "type": "question",
+   "label": "两个完全相同的小球A、B从同一高度由静止释放，A沿光滑斜面下滑，B沿粗糙斜面下滑，最后到达同一水平面。下列说法正确的是",
+   "difficulty": 0.8,
+   "concepts": [
+    "功",
+    "机械能及其转化"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-c1aa25af7c-1793007586-2a66b2-0",
+   "type": "question",
+   "label": "小华用分度值为1mm的刻度尺测出钢尺伸出桌边的长度为15.00cm，用秒表测得钢尺在10s内振动了200次；他又把钢尺伸",
+   "difficulty": 0.72,
+   "concepts": [
+    "声音的特性",
+    "长度和时间的测量"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-c1aa25af7c-1793007586-2a66b2-1",
+   "type": "question",
+   "label": "小明用刻度尺测出吉他某根弦的长度为0.650m，用秒表测得这根弦在4s内振动了1200次；换用另一根更细的同材质弦，长度",
+   "difficulty": 0.75,
+   "concepts": [
+    "声音的特性",
+    "长度和时间的测量"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-c6c5a8b20e-1793007349-3edd5e-0",
+   "type": "question",
+   "label": "小明用一个凸透镜在阳光下测焦距：把透镜正对太阳，在下方10 cm处的白纸上得到一个最小最亮的光斑。接着他用这个透镜做实验",
+   "difficulty": 0.75,
+   "concepts": [
+    "光的折射",
+    "透镜"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-c6c5a8b20e-1793007349-3edd5e-1",
+   "type": "question",
+   "label": "如图所示，一束激光从空气斜射到水面，在水面处同时发生反射和折射。若保持入射点不变，只把入射角增大一些，则下列说法正确的是",
+   "difficulty": 0.72,
+   "concepts": [
+    "光的折射",
+    "透镜"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-d4a1fbc77c-1793007280-31784a-0",
+   "type": "question",
+   "label": "电源电压恒为6V，定值电阻R0=10Ω与一个滑动变阻器串联，电压表并联在R0两端。闭合开关后，电压表示数为2V。此时滑动",
+   "difficulty": 0.72,
+   "concepts": [
+    "电压",
+    "欧姆定律"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-d4a1fbc77c-1793007280-31784a-1",
+   "type": "question",
+   "label": "把R1=20Ω和R2=30Ω两个定值电阻并联接在电源两端，电流表A1与R1串联，测得通过R1的电流为0.3A。关于电源电",
+   "difficulty": 0.75,
+   "concepts": [
+    "电压",
+    "欧姆定律"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-d4a1fbc77c-1793007457-4f56a1-0",
+   "type": "question",
+   "label": "把标有“6V 3W”的灯泡L1和标有“6V 6W”的灯泡L2串联后接在9V的电源上，忽略温度对灯丝电阻的影响。闭合开关后",
+   "difficulty": 0.75,
+   "concepts": [
+    "电压",
+    "电功率"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-d4a1fbc77c-1793007457-4f56a1-1",
+   "type": "question",
+   "label": "定值电阻R0=10Ω与一个滑动变阻器串联接在电压恒为8V的电源上，电压表并联在R0两端。闭合开关后电压表示数为3V。此时",
+   "difficulty": 0.72,
+   "concepts": [
+    "电压",
+    "电功率"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-dab5f52f9d-1793007104-8eac55-0",
+   "type": "question",
+   "label": "小明让同一小车从同一斜面同一高度由静止滑下，分别经过毛巾、棉布、木板表面，记录小车从进入水平面到停止滑行的距离和时间：毛",
+   "difficulty": 0.75,
+   "concepts": [
+    "运动的快慢",
+    "牛顿第一定律"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-e5c6bba705-1793007297-198631-0",
+   "type": "question",
+   "label": "甲乙两根完全相同的均匀电阻丝，电阻均为R。把甲直接接到电压为U的电源两端；把乙对折成双股后接到同一电源两端。忽略温度影响",
+   "difficulty": 0.72,
+   "concepts": [
+    "电阻",
+    "欧姆定律"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-e5c6bba705-1793007297-198631-1",
+   "type": "question",
+   "label": "定值电阻R0与滑动变阻器R串联接在电源两端，电源电压保持不变。电压表测滑动变阻器两端电压，电流表测电路中的电流。滑片在A",
+   "difficulty": 0.78,
+   "concepts": [
+    "电阻",
+    "欧姆定律"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-e5c6bba705-1793007476-0fae6d-0",
+   "type": "question",
+   "label": "两根镍铬合金丝甲、乙，材料相同。甲长2 m、横截面积0.5 mm²；乙长1 m、横截面积1 mm²。把它们并联接在同一电",
+   "difficulty": 0.75,
+   "concepts": [
+    "电阻",
+    "电功率"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-e5c6bba705-1793007476-0fae6d-1",
+   "type": "question",
+   "label": "甲灯标有“6 V 3 W”，乙灯标有“6 V 6 W”，忽略温度对灯丝电阻的影响。把它们串联后接在6 V电源上，比较两灯",
+   "difficulty": 0.78,
+   "concepts": [
+    "电阻",
+    "电功率"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-eef517fe04-1793007353-5e4a89-0",
+   "type": "question",
+   "label": "在玻璃钟罩内用细线悬挂一个正在发声的电铃，电铃保持静止。用抽气机逐渐抽出罩内空气，听到铃声逐渐变小。忽略空气浮力和细线质",
+   "difficulty": 0.74,
+   "concepts": [
+    "声音的产生与传播",
+    "力"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-eef517fe04-1793007353-5e4a89-1",
+   "type": "question",
+   "label": "小明用锤子敲击一根装满水的长铁管的一端，小红在另一端贴着管壁听。关于敲击时的力和听到的声音，下列说法正确的是",
+   "difficulty": 0.8,
+   "concepts": [
+    "声音的产生与传播",
+    "力"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-fcfbc6098e-1793007304-c5a263-0",
+   "type": "question",
+   "label": "一个小灯泡标有“6V 3W”，灯丝电阻不随温度变化。把它和一个阻值为10Ω的定值电阻串联后接在9V的电源两端，闭合开关，",
+   "difficulty": 0.72,
+   "concepts": [
+    "欧姆定律",
+    "电功率"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-fcfbc6098e-1793007304-c5a263-1",
+   "type": "question",
+   "label": "两个定值电阻R1=6Ω、R2=12Ω，允许通过的最大电流分别为0.5A和0.3A。把它们串联后接在可调电源上，为保证两个",
+   "difficulty": 0.72,
+   "concepts": [
+    "欧姆定律",
+    "电功率"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-fdd6b47c7a-1793007494-7fd4e3-0",
+   "type": "question",
+   "label": "两个完全相同的实心正方体A、B放在水平桌面上，A是铁块，B是铝块（ρ铁>ρ铝）。它们对桌面的压强相等。现在把A、B都切去",
+   "difficulty": 0.72,
+   "concepts": [
+    "密度",
+    "压强"
+   ],
+   "source": "user"
+  },
+  {
+   "id": "question:cand-q-fdd6b47c7a-1793007494-7fd4e3-1",
+   "type": "question",
+   "label": "一个瓶子装满水时总质量是400g，装满酒精时总质量是350g（ρ酒精=0.8g/cm³）。把这个瓶子装满某种未知液体，总",
+   "difficulty": 0.75,
+   "concepts": [
+    "密度",
+    "压强"
+   ],
+   "source": "user"
+  }
+ ],
+ "edges": [
+  {
+   "source": "concept:串联和并联",
+   "target": "concept:欧姆定律",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:二力平衡",
+   "target": "concept:摩擦力",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:二力平衡",
+   "target": "concept:浮力",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:信息的传递",
+   "target": "concept:声的利用",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:信息的传递",
+   "target": "concept:磁生电",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:光的反射",
+   "target": "concept:平面镜成像",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:光的折射",
+   "target": "concept:光的色散",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:光的折射",
+   "target": "concept:透镜",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:光的直线传播",
+   "target": "concept:光的反射",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:光的直线传播",
+   "target": "concept:长度和时间的测量",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:内能",
+   "target": "concept:功",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:内能",
+   "target": "concept:机械能及其转化",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:内能",
+   "target": "concept:比热容",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:内能",
+   "target": "concept:温度",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:凸透镜成像的规律",
+   "target": "concept:眼睛和眼镜",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:分子热运动",
+   "target": "concept:内能",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:分子热运动",
+   "target": "concept:温度",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:力",
+   "target": "concept:功",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:力",
+   "target": "concept:压强",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:力",
+   "target": "concept:声音的产生与传播",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:力",
+   "target": "concept:弹力",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:力",
+   "target": "concept:质量",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:功",
+   "target": "concept:功率",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:功",
+   "target": "concept:摩擦力",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:功",
+   "target": "concept:机械能及其转化",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": false
+  },
+  {
+   "source": "concept:功",
+   "target": "concept:杠杆",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:功率",
+   "target": "concept:动能和势能",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:功率",
+   "target": "concept:机械效率",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:功率",
+   "target": "concept:电功率",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:加速度计算",
+   "target": "concept:牛顿第二定律",
+   "rel": "related_to",
+   "weight": 1.0,
+   "undirected": true,
+   "cross_chapter": false
+  },
+  {
+   "source": "concept:动能和势能",
+   "target": "concept:机械能及其转化",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:压强",
+   "target": "concept:密度",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:压强",
+   "target": "concept:浮力",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:压强",
+   "target": "concept:液体的压强",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:压强",
+   "target": "concept:重力",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:叠加计算",
+   "target": "concept:电场强度",
+   "rel": "related_to",
+   "weight": 1.0,
+   "undirected": true,
+   "cross_chapter": false
+  },
+  {
+   "source": "concept:叠加计算",
+   "target": "concept:矢量性",
+   "rel": "related_to",
+   "weight": 1.0,
+   "undirected": true,
+   "cross_chapter": false
+  },
+  {
+   "source": "concept:合力与加速度关系",
+   "target": "concept:牛顿第二定律",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": false
+  },
+  {
+   "source": "concept:合力与加速度关系",
+   "target": "concept:矢量性",
+   "rel": "related_to",
+   "weight": 1.0,
+   "undirected": true,
+   "cross_chapter": false
+  },
+  {
+   "source": "concept:噪声的危害和控制",
+   "target": "concept:声的利用",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:声音的产生与传播",
+   "target": "concept:力",
+   "rel": "related_to",
+   "weight": 1.2,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "振动与力"
+   }
+  },
+  {
+   "source": "concept:声音的产生与传播",
+   "target": "concept:声音的特性",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:声音的特性",
+   "target": "concept:噪声的危害和控制",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:声音的特性",
+   "target": "concept:长度和时间的测量",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:大气压强",
+   "target": "concept:流体压强与流速的关系",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:大气压强",
+   "target": "concept:浮力",
+   "rel": "related_to",
+   "weight": 1.3,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "大气压与浮力"
+   }
+  },
+  {
+   "source": "concept:定义式理解",
+   "target": "concept:电场强度",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": false
+  },
+  {
+   "source": "concept:密度",
+   "target": "concept:压强",
+   "rel": "related_to",
+   "weight": 1.4,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "密度与压强综合"
+   }
+  },
+  {
+   "source": "concept:密度",
+   "target": "concept:测量物质的密度",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:密度",
+   "target": "concept:浮力",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:平面镜成像",
+   "target": "concept:光的折射",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:弹力",
+   "target": "concept:重力",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:摩擦力",
+   "target": "concept:功",
+   "rel": "related_to",
+   "weight": 1.4,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "克服摩擦做功"
+   }
+  },
+  {
+   "source": "concept:方向判断",
+   "target": "concept:电场强度",
+   "rel": "related_to",
+   "weight": 1.0,
+   "undirected": true,
+   "cross_chapter": false
+  },
+  {
+   "source": "concept:机械效率",
+   "target": "concept:热机的效率",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:机械能及其转化",
+   "target": "concept:内能",
+   "rel": "related_to",
+   "weight": 1.5,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "机械能与内能转化"
+   }
+  },
+  {
+   "source": "concept:杠杆",
+   "target": "concept:功",
+   "rel": "related_to",
+   "weight": 1.2,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "杠杆做功"
+   }
+  },
+  {
+   "source": "concept:杠杆",
+   "target": "concept:机械能及其转化",
+   "rel": "related_to",
+   "weight": 1.2,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "简单机械与机械能"
+   }
+  },
+  {
+   "source": "concept:杠杆",
+   "target": "concept:滑轮",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:欧姆定律",
+   "target": "concept:电功率",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:欧姆定律",
+   "target": "concept:电压",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:欧姆定律",
+   "target": "concept:电阻",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:欧姆定律",
+   "target": "concept:电阻的测量",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:比热容",
+   "target": "concept:热机",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:汽化和液化",
+   "target": "concept:升华和凝华",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:流体压强与流速的关系",
+   "target": "concept:浮力",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:测量小灯泡的电功率",
+   "target": "concept:焦耳定律",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:测量平均速度",
+   "target": "concept:牛顿第一定律",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:浮力",
+   "target": "concept:二力平衡",
+   "rel": "related_to",
+   "weight": 1.4,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "浮沉与平衡条件"
+   }
+  },
+  {
+   "source": "concept:浮力",
+   "target": "concept:密度",
+   "rel": "related_to",
+   "weight": 1.6,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "密度与浮沉条件"
+   }
+  },
+  {
+   "source": "concept:浮力",
+   "target": "concept:阿基米德原理",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:液体的压强",
+   "target": "concept:大气压强",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:温度",
+   "target": "concept:内能",
+   "rel": "related_to",
+   "weight": 1.4,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "温度与内能"
+   }
+  },
+  {
+   "source": "concept:温度",
+   "target": "concept:分子热运动",
+   "rel": "related_to",
+   "weight": 1.3,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "温度与分子运动"
+   }
+  },
+  {
+   "source": "concept:温度",
+   "target": "concept:熔化和凝固",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:滑轮",
+   "target": "concept:机械效率",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:点电荷场强",
+   "target": "concept:电场强度",
+   "rel": "related_to",
+   "weight": 1.0,
+   "undirected": true,
+   "cross_chapter": false
+  },
+  {
+   "source": "concept:点电荷场强",
+   "target": "concept:计算与单位",
+   "rel": "related_to",
+   "weight": 1.0,
+   "undirected": true,
+   "cross_chapter": false
+  },
+  {
+   "source": "concept:热机",
+   "target": "concept:热机的效率",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:热机",
+   "target": "concept:电功率",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:热机",
+   "target": "concept:能源与可持续发展",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:热机的效率",
+   "target": "concept:能量的转化和守恒",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:熔化和凝固",
+   "target": "concept:汽化和液化",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:牛顿第一定律",
+   "target": "concept:二力平衡",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:牛顿第一定律",
+   "target": "concept:运动的快慢",
+   "rel": "related_to",
+   "weight": 1.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:牛顿第二定律",
+   "target": "concept:矢量性",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": false
+  },
+  {
+   "source": "concept:生活中的透镜",
+   "target": "concept:凸透镜成像的规律",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:电功率",
+   "target": "concept:测量小灯泡的电功率",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:电功率",
+   "target": "concept:热机",
+   "rel": "related_to",
+   "weight": 1.2,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "能量转化与功率"
+   }
+  },
+  {
+   "source": "concept:电功率",
+   "target": "concept:电压",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:电功率",
+   "target": "concept:电阻",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:电压",
+   "target": "concept:欧姆定律",
+   "rel": "related_to",
+   "weight": 1.5,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "电压、电流与电阻关系"
+   }
+  },
+  {
+   "source": "concept:电压",
+   "target": "concept:电功率",
+   "rel": "related_to",
+   "weight": 1.3,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "电压与电功率"
+   }
+  },
+  {
+   "source": "concept:电压",
+   "target": "concept:电流",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:电压",
+   "target": "concept:电阻",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:电场强度",
+   "target": "concept:矢量性",
+   "rel": "related_to",
+   "weight": 1.0,
+   "undirected": true,
+   "cross_chapter": false
+  },
+  {
+   "source": "concept:电场强度",
+   "target": "concept:计算与单位",
+   "rel": "related_to",
+   "weight": 1.0,
+   "undirected": true,
+   "cross_chapter": false
+  },
+  {
+   "source": "concept:电流",
+   "target": "concept:电压",
+   "rel": "related_to",
+   "weight": 1.4,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "电流与电压"
+   }
+  },
+  {
+   "source": "concept:电流",
+   "target": "concept:电生磁",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:电流",
+   "target": "concept:电能 电功",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:电流",
+   "target": "concept:电路",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:电生磁",
+   "target": "concept:电流",
+   "rel": "related_to",
+   "weight": 1.4,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "电流的磁效应"
+   }
+  },
+  {
+   "source": "concept:电生磁",
+   "target": "concept:电磁铁",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:电磁铁",
+   "target": "concept:磁生电",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:电能 电功",
+   "target": "concept:电功率",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:电能 电功",
+   "target": "concept:能量的转化和守恒",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:电荷",
+   "target": "concept:电流",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:电荷",
+   "target": "concept:磁现象 磁场",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:电路",
+   "target": "concept:串联和并联",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:电阻",
+   "target": "concept:变阻器",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:电阻",
+   "target": "concept:欧姆定律",
+   "rel": "related_to",
+   "weight": 1.5,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "电阻对电流的阻碍"
+   }
+  },
+  {
+   "source": "concept:电阻",
+   "target": "concept:电功率",
+   "rel": "related_to",
+   "weight": 1.3,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "电阻与电功率"
+   }
+  },
+  {
+   "source": "concept:电阻上的电流与电压的关系",
+   "target": "concept:欧姆定律",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:磁现象 磁场",
+   "target": "concept:电生磁",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:磁现象 磁场",
+   "target": "concept:电荷",
+   "rel": "related_to",
+   "weight": 1.2,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "场与相互作用"
+   }
+  },
+  {
+   "source": "concept:能源与可持续发展",
+   "target": "concept:热机",
+   "rel": "related_to",
+   "weight": 1.2,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "能源利用与热机"
+   }
+  },
+  {
+   "source": "concept:能源与可持续发展",
+   "target": "concept:能量的转化和守恒",
+   "rel": "related_to",
+   "weight": 2.0,
+   "undirected": true,
+   "cross_chapter": true
+  },
+  {
+   "source": "concept:能量的转化和守恒",
+   "target": "concept:电能 电功",
+   "rel": "related_to",
+   "weight": 1.4,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "能量转化与电功"
+   }
+  },
+  {
+   "source": "concept:质量",
+   "target": "concept:力",
+   "rel": "related_to",
+   "weight": 1.3,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "质量与重力"
+   }
+  },
+  {
+   "source": "concept:质量",
+   "target": "concept:密度",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:运动的快慢",
+   "target": "concept:测量平均速度",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:运动的快慢",
+   "target": "concept:牛顿第一定律",
+   "rel": "related_to",
+   "weight": 1.4,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "运动状态改变与力的关系"
+   }
+  },
+  {
+   "source": "concept:运动的描述",
+   "target": "concept:运动的快慢",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:透镜",
+   "target": "concept:生活中的透镜",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:重力",
+   "target": "concept:压强",
+   "rel": "related_to",
+   "weight": 1.4,
+   "undirected": true,
+   "cross_chapter": true,
+   "provenance": {
+    "kind": "curated_cross",
+    "reason": "重力与压力作用效果"
+   }
+  },
+  {
+   "source": "concept:长度和时间的测量",
+   "target": "concept:运动的描述",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "concept:阿基米德原理",
+   "target": "concept:物体的浮沉条件及应用",
+   "rel": "prereq_of",
+   "weight": 1.0,
+   "provenance": {
+    "kind": "course",
+    "version": "kg-v1"
+   }
+  },
+  {
+   "source": "question:Q_0072d08668",
+   "target": "concept:平面镜成像",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_00ab0a3808",
+   "target": "concept:压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_02646b23f1",
+   "target": "concept:光的直线传播",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_03a5d0979b",
+   "target": "concept:质量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_068a01deec",
+   "target": "concept:二力平衡",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_09186b7ca0",
+   "target": "concept:电路",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_0a830e8225",
+   "target": "concept:声的利用",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_0ac90a0b19",
+   "target": "concept:光的直线传播",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_0b3012b255",
+   "target": "concept:光的反射",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_0bb9315c9c",
+   "target": "concept:内能",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_0cc7da2776",
+   "target": "concept:功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_0e2d229d52",
+   "target": "concept:熔化和凝固",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_0e4501de6b",
+   "target": "concept:电生磁",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_0e64c7966b",
+   "target": "concept:运动的描述",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_0fb2792202",
+   "target": "concept:电能 电功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_105ae44e89",
+   "target": "concept:电磁铁",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_11aedd03b5",
+   "target": "concept:加速度计算",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_11aedd03b5",
+   "target": "concept:牛顿第二定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_11d80ad379",
+   "target": "concept:密度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_12751267f5",
+   "target": "concept:力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_136cbf3bc0",
+   "target": "concept:电荷",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_14380cd285",
+   "target": "concept:磁生电",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_1496d3003a",
+   "target": "concept:摩擦力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_15a4042b1d",
+   "target": "concept:信息的传递",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_168f8f063d",
+   "target": "concept:电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_176c673190",
+   "target": "concept:平面镜成像",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_17eab48faf",
+   "target": "concept:运动的描述",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_1849c96b37",
+   "target": "concept:分子热运动",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_194e24c136",
+   "target": "concept:电阻的测量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_19d81ee43d",
+   "target": "concept:摩擦力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_19df68c4d0",
+   "target": "concept:测量小灯泡的电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_1a1107c140",
+   "target": "concept:机械效率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_1a1873c332",
+   "target": "concept:声音的特性",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_1a5439a612",
+   "target": "concept:电路",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_1aa0ff08b8",
+   "target": "concept:能量的转化和守恒",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_1c4cd30752",
+   "target": "concept:弹力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_20ff364e81",
+   "target": "concept:磁生电",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_2150cfccef",
+   "target": "concept:机械效率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_21ebc95181",
+   "target": "concept:光的折射",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_23263b6ccb",
+   "target": "concept:动能和势能",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_239f05fe7c",
+   "target": "concept:物体的浮沉条件及应用",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_23a41dc1fb",
+   "target": "concept:弹力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_23b28e3b85",
+   "target": "concept:二力平衡",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_23b7e3415e",
+   "target": "concept:平面镜成像",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_2465c9c1ab",
+   "target": "concept:噪声的危害和控制",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_251cbf04ab",
+   "target": "concept:信息的传递",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_27b7a09a9c",
+   "target": "concept:串联和并联",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_27c33e05b7",
+   "target": "concept:密度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_27fd077abe",
+   "target": "concept:眼睛和眼镜",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_29ceb20f4d",
+   "target": "concept:重力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_2a6a2fad32",
+   "target": "concept:能源与可持续发展",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_2b0822901b",
+   "target": "concept:运动的描述",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_2dd6e4eef5",
+   "target": "concept:生活中的透镜",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_2e1cd299d3",
+   "target": "concept:电路",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_2e3a8c87ff",
+   "target": "concept:大气压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_2e5eebd08e",
+   "target": "concept:滑轮",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_2ecaf0e029",
+   "target": "concept:变阻器",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_2fc44e0382",
+   "target": "concept:电生磁",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_2fdf60215c",
+   "target": "concept:功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_3092a15ddc",
+   "target": "concept:电生磁",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_311c9c1422",
+   "target": "concept:光的反射",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_31db038a7c",
+   "target": "concept:光的色散",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_33c0ae4ad6",
+   "target": "concept:动能和势能",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_340c928a41",
+   "target": "concept:能量的转化和守恒",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_3412dd918f",
+   "target": "concept:电阻的测量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_34810efe26",
+   "target": "concept:熔化和凝固",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_36e8e5efad",
+   "target": "concept:点电荷场强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_36e8e5efad",
+   "target": "concept:电场强度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_36e8e5efad",
+   "target": "concept:计算与单位",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_37ca6d9452",
+   "target": "concept:机械能及其转化",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_388ca5d4dd",
+   "target": "concept:光的直线传播",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_38a7b6c476",
+   "target": "concept:透镜",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_38f7a50980",
+   "target": "concept:电阻上的电流与电压的关系",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_39f713f064",
+   "target": "concept:质量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_3ac1d57796",
+   "target": "concept:磁现象 磁场",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_3c801cade7",
+   "target": "concept:电阻上的电流与电压的关系",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_3dc7b5cfc3",
+   "target": "concept:电压",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_3eff6b99ce",
+   "target": "concept:透镜",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_40cbf0c9d1",
+   "target": "concept:信息的传递",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_40db5c7c8a",
+   "target": "concept:测量小灯泡的电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_4204688fe6",
+   "target": "concept:声的利用",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_4335a4f548",
+   "target": "concept:质量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_4336eb555b",
+   "target": "concept:电生磁",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_4380dcad86",
+   "target": "concept:升华和凝华",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_45be9c3a8c",
+   "target": "concept:变阻器",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_462ed47087",
+   "target": "concept:电能 电功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_46bd71ae70",
+   "target": "concept:能量的转化和守恒",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_479fe0f49b",
+   "target": "concept:滑轮",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_494a6db393",
+   "target": "concept:测量物质的密度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_4a3354ef18",
+   "target": "concept:电阻的测量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_4ad82fbb22",
+   "target": "concept:焦耳定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_4bfcfe2617",
+   "target": "concept:弹力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_4d295e14e6",
+   "target": "concept:流体压强与流速的关系",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_4d5b0d9ff5",
+   "target": "concept:声音的特性",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_4d623200bf",
+   "target": "concept:功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_500a991c04",
+   "target": "concept:汽化和液化",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_510e16fd8f",
+   "target": "concept:电流",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_522dc49aa3",
+   "target": "concept:温度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_5244da2b81",
+   "target": "concept:长度和时间的测量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_532c67966c",
+   "target": "concept:声音的产生与传播",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_53656bd42c",
+   "target": "concept:声音的产生与传播",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_568d41ccbc",
+   "target": "concept:汽化和液化",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_57cdc105a9",
+   "target": "concept:生活中的透镜",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_5892e7bc32",
+   "target": "concept:电阻",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_598e939e95",
+   "target": "concept:电阻",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_5a5f584a1b",
+   "target": "concept:欧姆定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_5b4576805f",
+   "target": "concept:电能 电功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_5c3001a334",
+   "target": "concept:机械效率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_5c8d916bc7",
+   "target": "concept:电流",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_5d6446f415",
+   "target": "concept:相互作用力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_5f670bda9b",
+   "target": "concept:杠杆",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_600d001ab4",
+   "target": "concept:光的折射",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_60884cd92d",
+   "target": "concept:阿基米德原理",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_60b6945cf5",
+   "target": "concept:热机的效率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_60c2fa2e6a",
+   "target": "concept:质量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_612a274594",
+   "target": "concept:热机的效率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_613e9324a9",
+   "target": "concept:长度和时间的测量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_616005f865",
+   "target": "concept:声音的产生与传播",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_616b2beb0d",
+   "target": "concept:牛顿第一定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_61737ded86",
+   "target": "concept:压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_6208929e1f",
+   "target": "concept:动能和势能",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_6408fd2612",
+   "target": "concept:熔化和凝固",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_6463c303f9",
+   "target": "concept:测量平均速度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_6556ea650d",
+   "target": "concept:大气压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_660804c62e",
+   "target": "concept:电荷",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_66454371db",
+   "target": "concept:能量的转化和守恒",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_66c8d3e5ed",
+   "target": "concept:磁现象 磁场",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_66f93e73e0",
+   "target": "concept:电能 电功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_68f245c90b",
+   "target": "concept:测量物质的密度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_6939290813",
+   "target": "concept:串联和并联",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_6a823474c4",
+   "target": "concept:密度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_6abe292494",
+   "target": "concept:光的色散",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_6b0ec7548a",
+   "target": "concept:电压",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_6be4753ba7",
+   "target": "concept:汽化和液化",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_6c2409bf18",
+   "target": "concept:摩擦力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_6c2bc763e9",
+   "target": "concept:声的利用",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_6df8d6eb6e",
+   "target": "concept:功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_6fdd2fa153",
+   "target": "concept:声的利用",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_71b25c20c3",
+   "target": "concept:动能和势能",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_72083043e3",
+   "target": "concept:生活中的透镜",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_7463544a6f",
+   "target": "concept:大气压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_759eed360f",
+   "target": "concept:噪声的危害和控制",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_76560bcb6f",
+   "target": "concept:电荷",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_76aa662990",
+   "target": "concept:升华和凝华",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_77065d6197",
+   "target": "concept:测量平均速度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_776c9aa718",
+   "target": "concept:杠杆",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_77bb506a5c",
+   "target": "concept:内能",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_78ffa551e0",
+   "target": "concept:比热容",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_79341405a6",
+   "target": "concept:内能",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_79be5b8b90",
+   "target": "concept:汽化和液化",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_7b114586b7",
+   "target": "concept:测量平均速度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_7c575d294f",
+   "target": "concept:力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_7c62db2627",
+   "target": "concept:阿基米德原理",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_7ce7b2676f",
+   "target": "concept:眼睛和眼镜",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_7e30bd9165",
+   "target": "concept:能源与可持续发展",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_7f34df8b35",
+   "target": "concept:光的直线传播",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_7fcd9ea5d7",
+   "target": "concept:机械能及其转化",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_8182f2c71c",
+   "target": "concept:电阻",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_826a17fd8d",
+   "target": "concept:压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_83075c5607",
+   "target": "concept:浮力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_83b3b12e4c",
+   "target": "concept:流体压强与流速的关系",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_841df1e87b",
+   "target": "concept:光的色散",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_86c290c6ce",
+   "target": "concept:压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_875d5097bf",
+   "target": "concept:噪声的危害和控制",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_88723fd01a",
+   "target": "concept:透镜",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_88e2657991",
+   "target": "concept:定义式理解",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_88e2657991",
+   "target": "concept:电场强度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_890d9a74f1",
+   "target": "concept:机械能及其转化",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_8a178590be",
+   "target": "concept:能源与可持续发展",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_8ab79782f6",
+   "target": "concept:凸透镜成像的规律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_8ab861f1f6",
+   "target": "concept:叠加计算",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_8ab861f1f6",
+   "target": "concept:电场强度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_8ab861f1f6",
+   "target": "concept:矢量性",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_8d11cae973",
+   "target": "concept:测量物质的密度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_8dd7e57b71",
+   "target": "concept:光的折射",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_8ee7e970d9",
+   "target": "concept:电荷",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_9264031beb",
+   "target": "concept:力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_9301526b95",
+   "target": "concept:测量小灯泡的电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_96beff4d49",
+   "target": "concept:重力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_97fd309b6d",
+   "target": "concept:浮力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_992e6e6e69",
+   "target": "concept:运动的快慢",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_9a16396272",
+   "target": "concept:热机",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_9b37b0cc4f",
+   "target": "concept:密度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_9d07c248cc",
+   "target": "concept:长度和时间的测量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_9d8253f722",
+   "target": "concept:电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_9e88541a65",
+   "target": "concept:电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_9ef85f488c",
+   "target": "concept:功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_9f0d46972f",
+   "target": "concept:液体的压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_a0b7c96aa5",
+   "target": "concept:运动的快慢",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_a110ef994d",
+   "target": "concept:合力与加速度关系",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_a110ef994d",
+   "target": "concept:牛顿第二定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_a1b3722894",
+   "target": "concept:牛顿第一定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_a3f53342b1",
+   "target": "concept:功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_a6b63b23c1",
+   "target": "concept:比热容",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_aad57c9166",
+   "target": "concept:杠杆",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_abe4b0cdbd",
+   "target": "concept:电流",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_abf0f4f322",
+   "target": "concept:重力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_ae4191b276",
+   "target": "concept:磁生电",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_af6546e566",
+   "target": "concept:磁现象 磁场",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_b24d62233f",
+   "target": "concept:合力与加速度关系",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_b24d62233f",
+   "target": "concept:牛顿第二定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_b24d62233f",
+   "target": "concept:矢量性",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_b274626e63",
+   "target": "concept:热机的效率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_b4aec14bea",
+   "target": "concept:声音的特性",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_b54e4992f3",
+   "target": "concept:升华和凝华",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_b563e045d7",
+   "target": "concept:电磁铁",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_b619bf8b59",
+   "target": "concept:能源与可持续发展",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_b7ec493804",
+   "target": "concept:焦耳定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_b9380eb880",
+   "target": "concept:物体的浮沉条件及应用",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_bb4d4fa393",
+   "target": "concept:方向判断",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_bb4d4fa393",
+   "target": "concept:电场强度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_bba033f399",
+   "target": "concept:温度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_bc15837a30",
+   "target": "concept:二力平衡",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_bc81e77c37",
+   "target": "concept:温度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_bd506342b9",
+   "target": "concept:串联和并联",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_be236ab840",
+   "target": "concept:光的反射",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_bebcd9e27d",
+   "target": "concept:声音的产生与传播",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_bfbe3aa8d6",
+   "target": "concept:弹力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_c00f8cb9d7",
+   "target": "concept:摩擦力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_c040de11b1",
+   "target": "concept:声音的特性",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_c0b3a00e10",
+   "target": "concept:滑轮",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_c3191db323",
+   "target": "concept:物体的浮沉条件及应用",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_c4c1d2afe1",
+   "target": "concept:电阻上的电流与电压的关系",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_c5397d3b5f",
+   "target": "concept:升华和凝华",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_c562b9d0f8",
+   "target": "concept:电磁铁",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_c6f91acb23",
+   "target": "concept:运动的快慢",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_c75d730e94",
+   "target": "concept:焦耳定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_c9a867fb0f",
+   "target": "concept:电阻上的电流与电压的关系",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_c9b35dd632",
+   "target": "concept:光的折射",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_ca32ef7c5a",
+   "target": "concept:杠杆",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_cb0361fb70",
+   "target": "concept:物体的浮沉条件及应用",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_cb6ac94a3f",
+   "target": "concept:熔化和凝固",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_cbf7b7e51a",
+   "target": "concept:热机",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_cc66c665aa",
+   "target": "concept:平面镜成像",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_cd6b70f72b",
+   "target": "concept:牛顿第二定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_cd6b70f72b",
+   "target": "concept:矢量性",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_ce05d07376",
+   "target": "concept:电压",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_cf3e2908b6",
+   "target": "concept:比热容",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_cfcec80b84",
+   "target": "concept:流体压强与流速的关系",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_d0f2542603",
+   "target": "concept:测量平均速度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_d1a9347826",
+   "target": "concept:液体的压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_d2a898df6c",
+   "target": "concept:串联和并联",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_d4c829cef0",
+   "target": "concept:阿基米德原理",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_d4c84029fa",
+   "target": "concept:液体的压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_d5b483cefd",
+   "target": "concept:电压",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_d603c92c6c",
+   "target": "concept:热机",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_d6b903424c",
+   "target": "concept:浮力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_d721c248a8",
+   "target": "concept:焦耳定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_d7c1523623",
+   "target": "concept:电流",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_d8a121df32",
+   "target": "concept:温度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_d8d5f1f025",
+   "target": "concept:欧姆定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_d96781a15d",
+   "target": "concept:长度和时间的测量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_d9eaa24535",
+   "target": "concept:变阻器",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_da1d60c9f7",
+   "target": "concept:液体的压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_db155fe826",
+   "target": "concept:牛顿第一定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_dbd39328dd",
+   "target": "concept:比热容",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_dbe4fea163",
+   "target": "concept:电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_dccc9d246f",
+   "target": "concept:阿基米德原理",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_ddab966fa7",
+   "target": "concept:分子热运动",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_df048e33d0",
+   "target": "concept:二力平衡",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_df1248989a",
+   "target": "concept:运动的快慢",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_df3f42b0dc",
+   "target": "concept:相互作用力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_df54951c0d",
+   "target": "concept:信息的传递",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_df8a1549b1",
+   "target": "concept:热机的效率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_dfe22a27bc",
+   "target": "concept:磁现象 磁场",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_e116146cd2",
+   "target": "concept:欧姆定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_e1c24a87a1",
+   "target": "concept:牛顿第一定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_e21242ddfb",
+   "target": "concept:功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_e23ae23390",
+   "target": "concept:功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_e26a1b9db9",
+   "target": "concept:凸透镜成像的规律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_e413f8a1d9",
+   "target": "concept:电阻的测量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_e55704016c",
+   "target": "concept:噪声的危害和控制",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_e5c487ed50",
+   "target": "concept:透镜",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_e723e95d93",
+   "target": "concept:分子热运动",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_e747a26f1e",
+   "target": "concept:凸透镜成像的规律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_e81ca64c05",
+   "target": "concept:磁生电",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_e81f416837",
+   "target": "concept:凸透镜成像的规律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_e872f9f73b",
+   "target": "concept:生活中的透镜",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_e9cc17cc92",
+   "target": "concept:测量小灯泡的电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_ea051ddaa8",
+   "target": "concept:热机",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_ea2a977542",
+   "target": "concept:重力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_eb26b5f3f5",
+   "target": "concept:眼睛和眼镜",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_eb616fa516",
+   "target": "concept:定义式理解",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_eb616fa516",
+   "target": "concept:电场强度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_ec7921c15b",
+   "target": "concept:力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_ed58bb92ef",
+   "target": "concept:电阻",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_ee589cb31a",
+   "target": "concept:电路",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_ef4f36408c",
+   "target": "concept:滑轮",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_f0a1756edb",
+   "target": "concept:浮力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_f1dc69e0e4",
+   "target": "concept:电磁铁",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_f2e4bf9c76",
+   "target": "concept:流体压强与流速的关系",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_f3e7295e41",
+   "target": "concept:欧姆定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_f463fb2bbd",
+   "target": "concept:测量物质的密度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_f4bab361de",
+   "target": "concept:分子热运动",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_f64f86c7a4",
+   "target": "concept:眼睛和眼镜",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_f6840c84c5",
+   "target": "concept:变阻器",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_f71318562e",
+   "target": "concept:运动的描述",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_f7cc234304",
+   "target": "concept:内能",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_f7fa4cf3b6",
+   "target": "concept:大气压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_fb321766ee",
+   "target": "concept:光的反射",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_fb53143cc5",
+   "target": "concept:机械效率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_fc39e16377",
+   "target": "concept:机械能及其转化",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_fc7050c5c4",
+   "target": "concept:光的色散",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:Q_feb24af61a",
+   "target": "concept:二力平衡",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-085d993fc1-1793007149-7afd67-0",
+   "target": "concept:测量平均速度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-085d993fc1-1793007149-7afd67-0",
+   "target": "concept:牛顿第一定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-085d993fc1-1793007149-7afd67-1",
+   "target": "concept:测量平均速度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-085d993fc1-1793007149-7afd67-1",
+   "target": "concept:牛顿第一定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-15b5787329-1793007699-e036a9-0",
+   "target": "concept:机械效率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-15b5787329-1793007699-e036a9-0",
+   "target": "concept:热机的效率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-15b5787329-1793007699-e036a9-1",
+   "target": "concept:机械效率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-15b5787329-1793007699-e036a9-1",
+   "target": "concept:热机的效率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-18031da7e7-1793007664-e9b3a0-0",
+   "target": "concept:功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-18031da7e7-1793007664-e9b3a0-0",
+   "target": "concept:杠杆",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-18031da7e7-1793007664-e9b3a0-1",
+   "target": "concept:功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-18031da7e7-1793007664-e9b3a0-1",
+   "target": "concept:杠杆",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-18954d67b7-1793007787-775cea-0",
+   "target": "concept:电荷",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-18954d67b7-1793007787-775cea-0",
+   "target": "concept:磁现象 磁场",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-18954d67b7-1793007787-775cea-1",
+   "target": "concept:电荷",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-18954d67b7-1793007787-775cea-1",
+   "target": "concept:磁现象 磁场",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-19bd00cfa6-1793007556-4a5090-0",
+   "target": "concept:内能",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-19bd00cfa6-1793007556-4a5090-0",
+   "target": "concept:功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-19bd00cfa6-1793007556-4a5090-1",
+   "target": "concept:内能",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-19bd00cfa6-1793007556-4a5090-1",
+   "target": "concept:功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-2256fc8d54-1793007234-713845-0",
+   "target": "concept:比热容",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-2256fc8d54-1793007234-713845-0",
+   "target": "concept:热机",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-2256fc8d54-1793007234-713845-1",
+   "target": "concept:比热容",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-2256fc8d54-1793007234-713845-1",
+   "target": "concept:热机",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-25c35aac68-1793007222-ae2d84-0",
+   "target": "concept:内能",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-25c35aac68-1793007222-ae2d84-0",
+   "target": "concept:机械能及其转化",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-25c35aac68-1793007222-ae2d84-1",
+   "target": "concept:内能",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-25c35aac68-1793007222-ae2d84-1",
+   "target": "concept:机械能及其转化",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-27af6a1a24-1793007405-684e96-0",
+   "target": "concept:流体压强与流速的关系",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-27af6a1a24-1793007405-684e96-0",
+   "target": "concept:浮力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-27af6a1a24-1793007405-684e96-1",
+   "target": "concept:流体压强与流速的关系",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-27af6a1a24-1793007405-684e96-1",
+   "target": "concept:浮力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-340a4daf37-1793007256-fef3aa-0",
+   "target": "concept:电能 电功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-340a4daf37-1793007256-fef3aa-0",
+   "target": "concept:能量的转化和守恒",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-340a4daf37-1793007256-fef3aa-1",
+   "target": "concept:电能 电功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-340a4daf37-1793007256-fef3aa-1",
+   "target": "concept:能量的转化和守恒",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-37f38b72bc-1793007196-11f3e3-0",
+   "target": "concept:功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-37f38b72bc-1793007196-11f3e3-0",
+   "target": "concept:机械效率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-37f38b72bc-1793007196-11f3e3-1",
+   "target": "concept:功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-37f38b72bc-1793007196-11f3e3-1",
+   "target": "concept:机械效率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-37f38b72bc-1793007451-3cfb08-0",
+   "target": "concept:功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-37f38b72bc-1793007451-3cfb08-0",
+   "target": "concept:电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-37f38b72bc-1793007451-3cfb08-1",
+   "target": "concept:功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-37f38b72bc-1793007451-3cfb08-1",
+   "target": "concept:电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-41b873cca7-1793007168-d5228d-0",
+   "target": "concept:功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-41b873cca7-1793007168-d5228d-0",
+   "target": "concept:摩擦力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-41b873cca7-1793007168-d5228d-1",
+   "target": "concept:功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-41b873cca7-1793007168-d5228d-1",
+   "target": "concept:摩擦力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-44dd43b289-1793007144-e14f71-0",
+   "target": "concept:力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-44dd43b289-1793007144-e14f71-0",
+   "target": "concept:功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-44dd43b289-1793007144-e14f71-1",
+   "target": "concept:力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-44dd43b289-1793007144-e14f71-1",
+   "target": "concept:功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-44dd43b289-1793007146-798a81-0",
+   "target": "concept:力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-44dd43b289-1793007146-798a81-0",
+   "target": "concept:压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-44dd43b289-1793007146-798a81-1",
+   "target": "concept:力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-44dd43b289-1793007146-798a81-1",
+   "target": "concept:压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-458c22f6be-1793007641-c44086-0",
+   "target": "concept:压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-458c22f6be-1793007641-c44086-0",
+   "target": "concept:浮力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-458c22f6be-1793007641-c44086-1",
+   "target": "concept:压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-458c22f6be-1793007641-c44086-1",
+   "target": "concept:浮力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-63aa3ef8c5-1793007580-6e43e8-0",
+   "target": "concept:热机",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-63aa3ef8c5-1793007580-6e43e8-0",
+   "target": "concept:电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-63aa3ef8c5-1793007580-6e43e8-1",
+   "target": "concept:热机",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-63aa3ef8c5-1793007580-6e43e8-1",
+   "target": "concept:电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-6cbff79cdf-1793007866-27fc6c-0",
+   "target": "concept:光的直线传播",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-6cbff79cdf-1793007866-27fc6c-0",
+   "target": "concept:长度和时间的测量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-6cbff79cdf-1793007866-27fc6c-1",
+   "target": "concept:光的直线传播",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-6cbff79cdf-1793007866-27fc6c-1",
+   "target": "concept:长度和时间的测量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-6fa6a578f4-1793007395-c8ce54-0",
+   "target": "concept:压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-6fa6a578f4-1793007395-c8ce54-0",
+   "target": "concept:重力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-6fa6a578f4-1793007395-c8ce54-1",
+   "target": "concept:压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-6fa6a578f4-1793007395-c8ce54-1",
+   "target": "concept:重力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-7b8e48ad35-1793007323-fd417c-0",
+   "target": "concept:电流",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-7b8e48ad35-1793007323-fd417c-0",
+   "target": "concept:电生磁",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-7b8e48ad35-1793007323-fd417c-1",
+   "target": "concept:电流",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-7b8e48ad35-1793007323-fd417c-1",
+   "target": "concept:电生磁",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-86eb776807-1793007271-eb28b3-0",
+   "target": "concept:电压",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-86eb776807-1793007271-eb28b3-0",
+   "target": "concept:电流",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-86eb776807-1793007271-eb28b3-1",
+   "target": "concept:电压",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-86eb776807-1793007271-eb28b3-1",
+   "target": "concept:电流",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-86eb776807-1793007431-75a48a-0",
+   "target": "concept:电流",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-86eb776807-1793007431-75a48a-0",
+   "target": "concept:电能 电功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-86eb776807-1793007431-75a48a-1",
+   "target": "concept:电流",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-86eb776807-1793007431-75a48a-1",
+   "target": "concept:电能 电功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8bfe6209c3-1793007377-94db03-0",
+   "target": "concept:力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8bfe6209c3-1793007377-94db03-0",
+   "target": "concept:质量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8bfe6209c3-1793007377-94db03-1",
+   "target": "concept:力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8bfe6209c3-1793007377-94db03-1",
+   "target": "concept:质量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8c16357a5e-1793007368-cbb707-0",
+   "target": "concept:内能",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8c16357a5e-1793007368-cbb707-0",
+   "target": "concept:温度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8c16357a5e-1793007368-cbb707-1",
+   "target": "concept:内能",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8c16357a5e-1793007368-cbb707-1",
+   "target": "concept:温度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8c16357a5e-1793007378-9030fc-0",
+   "target": "concept:分子热运动",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8c16357a5e-1793007378-9030fc-0",
+   "target": "concept:温度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8c16357a5e-1793007378-9030fc-1",
+   "target": "concept:分子热运动",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8c16357a5e-1793007378-9030fc-1",
+   "target": "concept:温度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8e498380e3-1793007328-ae0a94-0",
+   "target": "concept:信息的传递",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8e498380e3-1793007328-ae0a94-0",
+   "target": "concept:磁生电",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8e498380e3-1793007328-ae0a94-1",
+   "target": "concept:信息的传递",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8e498380e3-1793007328-ae0a94-1",
+   "target": "concept:磁生电",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8e498380e3-1793007482-ce498f-0",
+   "target": "concept:信息的传递",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8e498380e3-1793007482-ce498f-0",
+   "target": "concept:声的利用",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8e498380e3-1793007482-ce498f-1",
+   "target": "concept:信息的传递",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-8e498380e3-1793007482-ce498f-1",
+   "target": "concept:声的利用",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-97538cc525-1793007346-147924-0",
+   "target": "concept:能源与可持续发展",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-97538cc525-1793007346-147924-0",
+   "target": "concept:能量的转化和守恒",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-97538cc525-1793007346-147924-1",
+   "target": "concept:能源与可持续发展",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-97538cc525-1793007346-147924-1",
+   "target": "concept:能量的转化和守恒",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-97538cc525-1793007500-51b01f-0",
+   "target": "concept:热机",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-97538cc525-1793007500-51b01f-0",
+   "target": "concept:能源与可持续发展",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-97538cc525-1793007500-51b01f-1",
+   "target": "concept:热机",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-97538cc525-1793007500-51b01f-1",
+   "target": "concept:能源与可持续发展",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-9a2183eb17-1793007173-63084c-0",
+   "target": "concept:密度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-9a2183eb17-1793007173-63084c-0",
+   "target": "concept:浮力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-9a2183eb17-1793007173-63084c-1",
+   "target": "concept:密度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-9a2183eb17-1793007173-63084c-1",
+   "target": "concept:浮力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-9a2183eb17-1793007506-cd55f3-0",
+   "target": "concept:二力平衡",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-9a2183eb17-1793007506-cd55f3-0",
+   "target": "concept:浮力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-9a2183eb17-1793007506-cd55f3-1",
+   "target": "concept:二力平衡",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-9a2183eb17-1793007506-cd55f3-1",
+   "target": "concept:浮力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-a1eb1a777e-1793007322-c9dba5-0",
+   "target": "concept:串联和并联",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-a1eb1a777e-1793007322-c9dba5-0",
+   "target": "concept:欧姆定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-a1eb1a777e-1793007322-c9dba5-1",
+   "target": "concept:串联和并联",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-a1eb1a777e-1793007322-c9dba5-1",
+   "target": "concept:欧姆定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-a77ae30492-1793007197-209be0-0",
+   "target": "concept:功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-a77ae30492-1793007197-209be0-0",
+   "target": "concept:机械能及其转化",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-a77ae30492-1793007197-209be0-1",
+   "target": "concept:功",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-a77ae30492-1793007197-209be0-1",
+   "target": "concept:机械能及其转化",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-c1aa25af7c-1793007586-2a66b2-0",
+   "target": "concept:声音的特性",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-c1aa25af7c-1793007586-2a66b2-0",
+   "target": "concept:长度和时间的测量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-c1aa25af7c-1793007586-2a66b2-1",
+   "target": "concept:声音的特性",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-c1aa25af7c-1793007586-2a66b2-1",
+   "target": "concept:长度和时间的测量",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-c6c5a8b20e-1793007349-3edd5e-0",
+   "target": "concept:光的折射",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-c6c5a8b20e-1793007349-3edd5e-0",
+   "target": "concept:透镜",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-c6c5a8b20e-1793007349-3edd5e-1",
+   "target": "concept:光的折射",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-c6c5a8b20e-1793007349-3edd5e-1",
+   "target": "concept:透镜",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-d4a1fbc77c-1793007280-31784a-0",
+   "target": "concept:欧姆定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-d4a1fbc77c-1793007280-31784a-0",
+   "target": "concept:电压",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-d4a1fbc77c-1793007280-31784a-1",
+   "target": "concept:欧姆定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-d4a1fbc77c-1793007280-31784a-1",
+   "target": "concept:电压",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-d4a1fbc77c-1793007457-4f56a1-0",
+   "target": "concept:电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-d4a1fbc77c-1793007457-4f56a1-0",
+   "target": "concept:电压",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-d4a1fbc77c-1793007457-4f56a1-1",
+   "target": "concept:电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-d4a1fbc77c-1793007457-4f56a1-1",
+   "target": "concept:电压",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-dab5f52f9d-1793007104-8eac55-0",
+   "target": "concept:牛顿第一定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-dab5f52f9d-1793007104-8eac55-0",
+   "target": "concept:运动的快慢",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-e5c6bba705-1793007297-198631-0",
+   "target": "concept:欧姆定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-e5c6bba705-1793007297-198631-0",
+   "target": "concept:电阻",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-e5c6bba705-1793007297-198631-1",
+   "target": "concept:欧姆定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-e5c6bba705-1793007297-198631-1",
+   "target": "concept:电阻",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-e5c6bba705-1793007476-0fae6d-0",
+   "target": "concept:电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-e5c6bba705-1793007476-0fae6d-0",
+   "target": "concept:电阻",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-e5c6bba705-1793007476-0fae6d-1",
+   "target": "concept:电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-e5c6bba705-1793007476-0fae6d-1",
+   "target": "concept:电阻",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-eef517fe04-1793007353-5e4a89-0",
+   "target": "concept:力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-eef517fe04-1793007353-5e4a89-0",
+   "target": "concept:声音的产生与传播",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-eef517fe04-1793007353-5e4a89-1",
+   "target": "concept:力",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-eef517fe04-1793007353-5e4a89-1",
+   "target": "concept:声音的产生与传播",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-fcfbc6098e-1793007304-c5a263-0",
+   "target": "concept:欧姆定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-fcfbc6098e-1793007304-c5a263-0",
+   "target": "concept:电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-fcfbc6098e-1793007304-c5a263-1",
+   "target": "concept:欧姆定律",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-fcfbc6098e-1793007304-c5a263-1",
+   "target": "concept:电功率",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-fdd6b47c7a-1793007494-7fd4e3-0",
+   "target": "concept:压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-fdd6b47c7a-1793007494-7fd4e3-0",
+   "target": "concept:密度",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-fdd6b47c7a-1793007494-7fd4e3-1",
+   "target": "concept:压强",
+   "rel": "assesses",
+   "weight": 1.0
+  },
+  {
+   "source": "question:cand-q-fdd6b47c7a-1793007494-7fd4e3-1",
+   "target": "concept:密度",
+   "rel": "assesses",
+   "weight": 1.0
+  }
+ ],
+ "issues": [],
+ "stats": {
+  "nodes": 456,
+  "edges": 597,
+  "node_types": {
+   "concept": 81,
+   "question": 375
+  },
+  "edge_rels": {
+   "related_to": 78,
+   "prereq_of": 49,
+   "assesses": 470
+  },
+  "concepts": 81,
+  "course_concepts": 70,
+  "bank_only_concepts": 11,
+  "roots": 32,
+  "course_roots": 21,
+  "modules": 22,
+  "questions": 375,
+  "mapped_questions": 375,
+  "mapping_rate": 1.0,
+  "cross_chapter_edges": 65,
+  "issues": 0
+ },
+ "validation": {
+  "ok": true,
+  "issues": [],
+  "cycles": [],
+  "prereq_edges": 49,
+  "assesses_edges": 470,
+  "course_concepts_without_items": 0,
+  "mapping_rate": 1.0
+ },
+ "layout": {
+  "modules": [
+   "九年级·信息的传递",
+   "九年级·内能",
+   "九年级·内能的利用",
+   "九年级·欧姆定律",
+   "九年级·电与磁",
+   "九年级·电功率",
+   "九年级·电压 电阻",
+   "九年级·电流和电路",
+   "九年级·能源",
+   "八上·光现象",
+   "八上·声现象",
+   "八上·机械运动",
+   "八上·物态变化",
+   "八上·质量与密度",
+   "八上·透镜及其应用",
+   "八下·力",
+   "八下·功和机械能",
+   "八下·压强",
+   "八下·浮力",
+   "八下·简单机械",
+   "八下·运动和力",
+   "题库补充"
+  ],
+  "nodes": {
+   "concept:串联和并联": {
+    "level": 3,
+    "lane": 7
+   },
+   "concept:二力平衡": {
+    "level": 1,
+    "lane": 20
+   },
+   "concept:信息的传递": {
+    "level": 0,
+    "lane": 0
+   },
+   "concept:光的反射": {
+    "level": 1,
+    "lane": 9
+   },
+   "concept:光的折射": {
+    "level": 3,
+    "lane": 9
+   },
+   "concept:光的直线传播": {
+    "level": 0,
+    "lane": 9
+   },
+   "concept:光的色散": {
+    "level": 4,
+    "lane": 9
+   },
+   "concept:内能": {
+    "level": 1,
+    "lane": 1
+   },
+   "concept:凸透镜成像的规律": {
+    "level": 2,
+    "lane": 14
+   },
+   "concept:分子热运动": {
+    "level": 0,
+    "lane": 1
+   },
+   "concept:力": {
+    "level": 0,
+    "lane": 15
+   },
+   "concept:功": {
+    "level": 0,
+    "lane": 16
+   },
+   "concept:功率": {
+    "level": 1,
+    "lane": 16
+   },
+   "concept:加速度计算": {
+    "level": 0,
+    "lane": 21
+   },
+   "concept:动能和势能": {
+    "level": 2,
+    "lane": 16
+   },
+   "concept:升华和凝华": {
+    "level": 3,
+    "lane": 12
+   },
+   "concept:压强": {
+    "level": 0,
+    "lane": 17
+   },
+   "concept:变阻器": {
+    "level": 2,
+    "lane": 6
+   },
+   "concept:叠加计算": {
+    "level": 0,
+    "lane": 21
+   },
+   "concept:合力与加速度关系": {
+    "level": 0,
+    "lane": 21
+   },
+   "concept:噪声的危害和控制": {
+    "level": 2,
+    "lane": 10
+   },
+   "concept:声的利用": {
+    "level": 3,
+    "lane": 10
+   },
+   "concept:声音的产生与传播": {
+    "level": 0,
+    "lane": 10
+   },
+   "concept:声音的特性": {
+    "level": 1,
+    "lane": 10
+   },
+   "concept:大气压强": {
+    "level": 2,
+    "lane": 17
+   },
+   "concept:定义式理解": {
+    "level": 0,
+    "lane": 21
+   },
+   "concept:密度": {
+    "level": 1,
+    "lane": 13
+   },
+   "concept:平面镜成像": {
+    "level": 2,
+    "lane": 9
+   },
+   "concept:弹力": {
+    "level": 1,
+    "lane": 15
+   },
+   "concept:摩擦力": {
+    "level": 2,
+    "lane": 20
+   },
+   "concept:方向判断": {
+    "level": 0,
+    "lane": 21
+   },
+   "concept:机械效率": {
+    "level": 2,
+    "lane": 19
+   },
+   "concept:机械能及其转化": {
+    "level": 3,
+    "lane": 16
+   },
+   "concept:杠杆": {
+    "level": 0,
+    "lane": 19
+   },
+   "concept:欧姆定律": {
+    "level": 1,
+    "lane": 3
+   },
+   "concept:比热容": {
+    "level": 2,
+    "lane": 1
+   },
+   "concept:汽化和液化": {
+    "level": 2,
+    "lane": 12
+   },
+   "concept:流体压强与流速的关系": {
+    "level": 3,
+    "lane": 17
+   },
+   "concept:测量小灯泡的电功率": {
+    "level": 2,
+    "lane": 5
+   },
+   "concept:测量平均速度": {
+    "level": 3,
+    "lane": 11
+   },
+   "concept:测量物质的密度": {
+    "level": 2,
+    "lane": 13
+   },
+   "concept:浮力": {
+    "level": 0,
+    "lane": 18
+   },
+   "concept:液体的压强": {
+    "level": 1,
+    "lane": 17
+   },
+   "concept:温度": {
+    "level": 0,
+    "lane": 12
+   },
+   "concept:滑轮": {
+    "level": 1,
+    "lane": 19
+   },
+   "concept:点电荷场强": {
+    "level": 0,
+    "lane": 21
+   },
+   "concept:热机": {
+    "level": 0,
+    "lane": 2
+   },
+   "concept:热机的效率": {
+    "level": 1,
+    "lane": 2
+   },
+   "concept:焦耳定律": {
+    "level": 3,
+    "lane": 5
+   },
+   "concept:熔化和凝固": {
+    "level": 1,
+    "lane": 12
+   },
+   "concept:牛顿第一定律": {
+    "level": 0,
+    "lane": 20
+   },
+   "concept:牛顿第二定律": {
+    "level": 0,
+    "lane": 21
+   },
+   "concept:物体的浮沉条件及应用": {
+    "level": 2,
+    "lane": 18
+   },
+   "concept:生活中的透镜": {
+    "level": 1,
+    "lane": 14
+   },
+   "concept:电功率": {
+    "level": 1,
+    "lane": 5
+   },
+   "concept:电压": {
+    "level": 0,
+    "lane": 6
+   },
+   "concept:电场强度": {
+    "level": 0,
+    "lane": 21
+   },
+   "concept:电流": {
+    "level": 1,
+    "lane": 7
+   },
+   "concept:电生磁": {
+    "level": 1,
+    "lane": 4
+   },
+   "concept:电磁铁": {
+    "level": 2,
+    "lane": 4
+   },
+   "concept:电能 电功": {
+    "level": 0,
+    "lane": 5
+   },
+   "concept:电荷": {
+    "level": 0,
+    "lane": 7
+   },
+   "concept:电路": {
+    "level": 2,
+    "lane": 7
+   },
+   "concept:电阻": {
+    "level": 1,
+    "lane": 6
+   },
+   "concept:电阻上的电流与电压的关系": {
+    "level": 0,
+    "lane": 3
+   },
+   "concept:电阻的测量": {
+    "level": 2,
+    "lane": 3
+   },
+   "concept:相互作用力": {
+    "level": 0,
+    "lane": 21
+   },
+   "concept:眼睛和眼镜": {
+    "level": 3,
+    "lane": 14
+   },
+   "concept:矢量性": {
+    "level": 0,
+    "lane": 21
+   },
+   "concept:磁现象 磁场": {
+    "level": 0,
+    "lane": 4
+   },
+   "concept:磁生电": {
+    "level": 3,
+    "lane": 4
+   },
+   "concept:能源与可持续发展": {
+    "level": 0,
+    "lane": 8
+   },
+   "concept:能量的转化和守恒": {
+    "level": 2,
+    "lane": 2
+   },
+   "concept:计算与单位": {
+    "level": 0,
+    "lane": 21
+   },
+   "concept:质量": {
+    "level": 0,
+    "lane": 13
+   },
+   "concept:运动的快慢": {
+    "level": 2,
+    "lane": 11
+   },
+   "concept:运动的描述": {
+    "level": 1,
+    "lane": 11
+   },
+   "concept:透镜": {
+    "level": 0,
+    "lane": 14
+   },
+   "concept:重力": {
+    "level": 2,
+    "lane": 15
+   },
+   "concept:长度和时间的测量": {
+    "level": 0,
+    "lane": 11
+   },
+   "concept:阿基米德原理": {
+    "level": 1,
+    "lane": 18
+   }
+  }
+ }
+}

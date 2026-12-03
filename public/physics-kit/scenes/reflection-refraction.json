@@ -1,0 +1,46 @@
+{
+  "id": "reflection-refraction",
+  "title": "光的反射与折射",
+  "category": "光、热与声",
+  "description": "显示入射光、反射光、折射光与法线。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "prism",
+      "type": "prism",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "ray2",
+      "type": "ray",
+      "placement": {
+        "relativeTo": "prism",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "angle-arc3",
+      "type": "angle-arc",
+      "placement": {
+        "relativeTo": "prism",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "光的反射与折射",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

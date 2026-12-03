@@ -1,0 +1,46 @@
+{
+  "id": "piston-pump-engineering",
+  "title": "简易活塞式抽水机工程模型",
+  "category": "能量与工程实践",
+  "description": "摇柄带动活塞往复，单向阀控制吸水和排水方向。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "lever",
+      "type": "lever",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "pump2",
+      "type": "pump",
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "valve3",
+      "type": "valve",
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "简易活塞式抽水机工程模型",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

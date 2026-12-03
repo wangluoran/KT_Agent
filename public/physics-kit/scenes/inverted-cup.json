@@ -1,0 +1,46 @@
+{
+  "id": "inverted-cup",
+  "title": "覆杯实验",
+  "category": "力学与运动",
+  "description": "大气压托住倒置杯中的水和纸片。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "vessel",
+      "type": "vessel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "text2",
+      "type": "text",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "force-arrow3",
+      "type": "force-arrow",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "覆杯实验",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

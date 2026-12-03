@@ -1,0 +1,102 @@
+{
+  "id": "flagpole-pulley",
+  "title": "旗杆顶部定滑轮",
+  "category": "力学与运动",
+  "description": "旗杆顶端定滑轮改变拉力方向，旗帜沿杆升降。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "pole",
+      "type": "retort-stand",
+      "width": 72,
+      "height": 390,
+      "params": {
+        "width": 72,
+        "height": 390
+      },
+      "placement": {
+        "region": "left",
+        "margin": 45
+      }
+    },
+    {
+      "id": "P",
+      "type": "pulley",
+      "radius": 28,
+      "fixed": true,
+      "params": {
+        "radius": 28,
+        "fixed": true
+      },
+      "placement": {
+        "relativeTo": "pole",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      },
+      "attach": {
+        "to": "supportBeam",
+        "at": 0.7,
+        "attachAnchor": "mount"
+      }
+    },
+    {
+      "id": "flag",
+      "type": "block",
+      "width": 60,
+      "height": 44,
+      "mass": "旗帜",
+      "label": "旗帜",
+      "params": {
+        "width": 60,
+        "height": 44,
+        "mass": "旗帜",
+        "label": "旗帜"
+      },
+      "placement": {
+        "relativeTo": "pole",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      },
+      "hangingFrom": {
+        "node": "P",
+        "anchor": "right",
+        "drop": 150,
+        "attachAnchor": "top"
+      }
+    },
+    {
+      "id": "supportBeam",
+      "type": "ceiling",
+      "length": 360,
+      "placement": {
+        "region": "top",
+        "margin": 72
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "旗杆顶部定滑轮",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "ropes": [
+    {
+      "id": "pulley-line",
+      "type": "pulley-wrap",
+      "pulley": "P",
+      "wrap": "top",
+      "fixedEnd": {
+        "node": "supportBeam"
+      },
+      "fixedSide": "left",
+      "freeEnd": "flag.top"
+    }
+  ]
+}

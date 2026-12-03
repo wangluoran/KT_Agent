@@ -1,0 +1,46 @@
+{
+  "id": "liquid-pressure-probe",
+  "title": "液体压强探究",
+  "category": "实验操作",
+  "description": "U 形压强计探头的深度、方向和液体密度影响压强。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "manometer",
+      "type": "manometer",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "vessel2",
+      "type": "vessel",
+      "placement": {
+        "relativeTo": "manometer",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "ruler3",
+      "type": "ruler",
+      "placement": {
+        "relativeTo": "manometer",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "液体压强探究",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

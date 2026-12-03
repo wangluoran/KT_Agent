@@ -1,0 +1,14 @@
+{
+  "id": "pulley.movable",
+  "label": "动滑轮",
+  "kind": "pulley",
+  "mode": "movable",
+  "view": "scene",
+  "keywords": ["动滑轮", "移动滑轮", "随物体上升的滑轮"],
+  "when": "绳子一端固定，绕过随重物一起上升的滑轮，另一端向上拉。适合讲“省一半力、费一倍距离”。",
+  "params": {
+    "mass": {"type": "number", "default": 2, "min": 0.1, "max": 1000, "label": "重物质量（kg）"}
+  },
+  "example": {"mass": 2},
+  "checks": ["绳子一端固定", "绳子绕过滑轮底部", "自由端向上", "重物挂在滑轮轴正下方"]
+}

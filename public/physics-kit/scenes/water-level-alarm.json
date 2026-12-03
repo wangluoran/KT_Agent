@@ -1,0 +1,46 @@
+{
+  "id": "water-level-alarm",
+  "title": "水位自动报警器",
+  "category": "电与磁",
+  "description": "水位接触探针后闭合控制回路，驱动电铃报警。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "vessel",
+      "type": "vessel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "electromagnet2",
+      "type": "electromagnet",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "bell3",
+      "type": "bell",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "水位自动报警器",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

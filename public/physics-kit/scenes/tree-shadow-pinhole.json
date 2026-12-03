@@ -1,0 +1,62 @@
+{
+  "id": "tree-shadow-pinhole",
+  "title": "树荫下圆形光斑",
+  "category": "光、热与声",
+  "description": "树叶间小孔形成太阳的缩小像。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "aperture",
+      "type": "aperture",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "object-arrow2",
+      "type": "object-arrow",
+      "placement": {
+        "relativeTo": "aperture",
+        "relation": "leftOf",
+        "gap": 220,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "screen3",
+      "type": "screen",
+      "placement": {
+        "relativeTo": "aperture",
+        "relation": "rightOf",
+        "gap": 220,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "树荫下圆形光斑",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "connectors": [
+    {
+      "from": "object-arrow2.tip",
+      "to": "aperture.hole",
+      "route": "direct",
+      "color": "#de7b36",
+      "strokeWidth": 2
+    },
+    {
+      "from": "aperture.hole",
+      "to": "screen3.center",
+      "route": "direct",
+      "color": "#2f73c8",
+      "strokeWidth": 2
+    }
+  ]
+}

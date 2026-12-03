@@ -1,0 +1,36 @@
+{
+  "id": "stopwatch-reading",
+  "title": "秒表计时",
+  "category": "实验操作",
+  "description": "启动、停止和复位后读取时间。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "stopwatch",
+      "type": "stopwatch",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "text2",
+      "type": "text",
+      "placement": {
+        "relativeTo": "stopwatch",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "秒表计时",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

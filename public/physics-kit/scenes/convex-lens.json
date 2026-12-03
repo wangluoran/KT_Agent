@@ -1,0 +1,63 @@
+{
+  "id": "convex-lens",
+  "title": "凸透镜成像：薄透镜公式自动布局",
+  "description": "物距、焦距决定像的位置与大小；两条典型光线由物像锚点生成。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "L",
+      "type": "lens",
+      "height": 190,
+      "bulge": 28,
+      "focalLength": 72,
+      "placement": {
+        "region": "center",
+        "align": "center"
+      }
+    },
+    {
+      "id": "O",
+      "type": "object-arrow",
+      "height": 76,
+      "label": "物体",
+      "placement": {
+        "relativeTo": "L",
+        "relation": "leftOf",
+        "gap": 205,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "I",
+      "type": "object-arrow",
+      "height": 40,
+      "label": "像",
+      "color": "#2c9674"
+    }
+  ],
+  "optics": [
+    {
+      "id": "optical-rays",
+      "type": "convex-lens",
+      "lens": "L",
+      "object": "O",
+      "image": "I",
+      "focalLength": 72,
+      "rays": [
+        "parallel",
+        "center"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "text": "凸透镜成像（实像倒立）",
+      "fontSize": 18,
+      "place": "top"
+    }
+  ],
+  "category": "光、热与声"
+}

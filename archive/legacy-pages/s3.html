@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S3 隔离原型 · 初中物理学习</title>
+<style>
+  :root{
+    --bg:#f7f7f5; --surface:#fff; --surface-2:#fbfbf9;
+    --ink:#1c1f23; --ink-muted:#5d6470; --ink-faint:#8b919b;
+    --line:#e4e4df; --line-strong:#cfd0c9;
+    --brand:#2f6f6a; --brand-strong:#245753; --brand-weak:#e8f2f0;
+    --ok:#2e7d5b; --ok-bg:#e9f5ef; --warn:#a86a1f; --warn-bg:#fbf2e3;
+    --danger:#b03a2e; --danger-bg:#fbeae8;
+    --force-gravity:#b03a2e; --force-normal:#2f6f9f; --force-pressure:#2e7d5b;
+    --force-ground:#5b6b8a; --force-desk:#8a6d3b;
+    --r-sm:8px; --r-md:12px; --r-lg:16px;
+    --shadow:0 1px 2px rgba(20,25,30,.04), 0 10px 30px rgba(20,25,30,.06);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7}
+  button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+  button{cursor:pointer}
+  .hidden{display:none !important}
+  .muted{color:var(--ink-muted)} .faint{color:var(--ink-faint)}
+  .small{font-size:14px} .tiny{font-size:12.5px}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+  .btn{border:1px solid var(--line-strong);background:var(--surface);padding:9px 15px;border-radius:var(--r-sm);min-height:40px;transition:border-color .15s,background .15s}
+  .btn:hover{border-color:var(--brand)}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:var(--brand-strong)}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--ink-muted)}
+  .btn.ghost:hover{background:var(--surface-2);color:var(--ink)}
+  .btn.sm{min-height:34px;padding:5px 11px;font-size:13px}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px}
+  .chip.sel{background:var(--brand-weak);border-color:var(--brand);color:var(--brand-strong);font-weight:600}
+  .pill{display:inline-flex;align-items:center;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-muted)}
+  .pill.ok{background:var(--ok-bg);border-color:transparent;color:var(--ok)}
+  .pill.warn{background:var(--warn-bg);border-color:transparent;color:var(--warn)}
+  .pill.bad{background:var(--danger-bg);border-color:transparent;color:var(--danger)}
+
+  /* 顶栏 */
+  .nav{height:56px;display:flex;align-items:center;gap:10px;padding:0 18px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+  .logo{width:28px;height:28px;border-radius:8px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+  .brandname{font-weight:650;margin-right:8px}
+  .navlink{padding:7px 11px;border-radius:var(--r-sm);color:var(--ink-muted);text-decoration:none;font-size:14px}
+  .navlink.active{background:var(--brand-weak);color:var(--brand-strong);font-weight:600}
+  .nav .spacer{flex:1}
+  .who{font-size:13px;color:var(--ink-muted)}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 90px}
+  .h1{font-size:28px;font-weight:700;margin:0 0 6px;line-height:1.3}
+  .lead{color:var(--ink-muted);margin:0 0 24px}
+  .grid2{display:grid;grid-template-columns:1.45fr 1fr;gap:20px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px 22px}
+  .card h3{margin:0 0 12px;font-size:16px;font-weight:650}
+  .row{display:flex;align-items:center;gap:12px}
+  .row.between{justify-content:space-between}
+  .row.wrap{flex-wrap:wrap}
+  .divider{height:1px;background:var(--line);margin:14px 0}
+  .lesson-row{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+  .lesson-row:first-child{border-top:0}
+  .lesson-row .grow{flex:1;min-width:0}
+  .lesson-row .name{font-weight:600}
+  .bar{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0 5px}
+  .bar > i{display:block;height:100%;background:var(--brand)}
+
+  /* 课堂 */
+  #classroom{height:100vh;display:flex;flex-direction:column}
+  .topbar{height:56px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+  .topbar .title{font-weight:650;font-size:15px}
+  .topbar .crumb{font-size:12px;color:var(--ink-faint)}
+  .topbar .spacer{flex:1}
+  .save{font-size:12.5px;color:var(--ink-faint);display:inline-flex;align-items:center;gap:8px}
+  .work{flex:1;display:flex;min-height:0}
+  .side{width:240px;flex:none;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  .side .head{padding:16px 18px 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);font-weight:650}
+  .pages{overflow-y:auto;padding:0 10px 18px}
+  .pg{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:var(--r-sm);color:var(--ink-muted);cursor:pointer;border:1px solid transparent;font-size:13.5px;min-height:42px}
+  .pg:hover{background:var(--surface-2)}
+  .pg.active{background:var(--brand-weak);border-color:#cfe2df;color:var(--brand-strong);font-weight:600}
+  .pg .n{width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid var(--line-strong);display:grid;place-items:center;font-size:11px;color:var(--ink-faint)}
+  .pg.active .n{border-color:var(--brand);color:var(--brand);background:#fff}
+  .pg.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+  .stage{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .scene{flex:1;min-height:0;overflow-y:auto;padding:26px 22px}
+  .paper{max-width:700px;margin:0 auto}
+  .paper h2{font-size:20px;margin:0 0 14px;line-height:1.4}
+  .paper p{margin:0 0 14px}
+  .b-ul{margin:0 0 14px;padding-left:22px}
+  .b-ul li{margin:6px 0}
+  .callout{border-radius:var(--r-md);padding:13px 16px;margin:0 0 16px;font-size:14.5px;border-left:3px solid var(--brand);background:var(--brand-weak);color:var(--brand-strong)}
+  .callout.tip{border-left-color:var(--warn);background:var(--warn-bg);color:#7a5210}
+  .callout.warn{border-left-color:var(--danger);background:var(--danger-bg);color:#7d2a22}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}
+  .cmp .col{border:1px solid var(--line);border-radius:var(--r-md);padding:14px;background:var(--surface)}
+  .cmp h4{margin:0 0 8px;font-size:14px}
+  .cmp .note{margin-top:8px;font-size:13px;color:var(--ink-muted)}
+  .steps{margin:0 0 16px}
+  .stepx{border-left:3px solid var(--brand);padding:4px 0 12px 14px;margin-left:4px}
+  .stepx:last-child{padding-bottom:0}
+  .stepx .st{font-weight:600;font-size:14px;margin-bottom:2px}
+  .stepx .sx{font-size:14px;color:var(--ink-muted)}
+  .taskbar{flex:none;border-top:1px solid var(--line);background:var(--surface);padding:12px 18px;display:flex;gap:12px;align-items:center}
+  .taskbar .pos{flex:1;font-size:13px;color:var(--ink-muted);text-align:center}
+  .help{width:320px;flex:none;background:var(--surface);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  .help .hh{padding:16px 18px 10px;border-bottom:1px solid var(--line);font-weight:650;display:flex;align-items:center;justify-content:space-between}
+  .help .hb{overflow-y:auto;padding:16px 18px;flex:1}
+  .refchip{display:inline-block;border:1px dashed var(--line-strong);color:var(--ink-muted);border-radius:var(--r-sm);padding:6px 10px;font-size:12.5px;margin-bottom:12px}
+  .fb{border-radius:var(--r-md);padding:12px 14px;font-size:13.5px;margin-top:10px}
+  .fb.ok{background:var(--ok-bg);color:#12583a}
+  .fb.bad{background:var(--danger-bg);color:#8c2b21}
+  .fb.wait{background:var(--surface-2);color:var(--ink-muted)}
+  .fb.unavailable{background:var(--warn-bg);color:#7a5210}
+
+  /* 活动 */
+  .activity{border:1px solid var(--line);border-radius:var(--r-md);padding:14px;background:var(--surface-2)}
+  .activity .canvas{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+  .activity svg{display:block;width:100%;height:auto}
+  .arrow{cursor:pointer}
+  .arrow .line{stroke-width:3;stroke-linecap:round;transition:stroke-width .12s}
+  .arrow.sel .line{stroke-width:5}
+  .arrow .label{font-size:12.5px;font-weight:600}
+  .obj{cursor:pointer}
+  .obj rect{fill:#fff;stroke:var(--line-strong);stroke-width:1.5;transition:stroke .12s,fill .12s}
+  .obj.sel rect{stroke:var(--brand);stroke-width:2.5;fill:var(--brand-weak)}
+  .obj .cap{font-size:13px;fill:var(--ink-muted);font-weight:600}
+  .obj.sel .cap{fill:var(--brand-strong)}
+  .palette{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .fbtn{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-sm);padding:7px 10px;font-size:12.5px;min-height:44px}
+  .fbtn b{font-size:13px}
+  .fbtn span{color:var(--ink-faint);font-size:11.5px}
+  .fbtn.on{border-color:var(--brand);background:var(--brand-weak)}
+  .fbtn .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+
+  /* 题目 */
+  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-md);padding:11px 14px;margin:8px 0;min-height:44px;transition:border-color .12s,background .12s}
+  .opt:hover:not(:disabled){border-color:var(--brand)}
+  .opt.sel{border-color:var(--brand);background:var(--brand-weak)}
+  .opt.right{border-color:var(--ok);background:var(--ok-bg)}
+  .opt.wrong{border-color:var(--danger);background:var(--danger-bg)}
+  .qbox{border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin:0 0 14px;background:var(--surface)}
+  .qstem{font-size:15px;margin-bottom:8px}
+
+  /* 空状态 / 骨架 */
+  .empty{border:1px dashed var(--line-strong);border-radius:var(--r-md);padding:22px;text-align:center;color:var(--ink-muted);background:var(--surface)}
+  .skeleton{background:linear-gradient(90deg,var(--surface-2),#f0f0ec,var(--surface-2));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:var(--r-sm);height:14px;margin:10px 0}
+  @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  @media (prefers-reduced-motion:reduce){.skeleton{animation:none}}
+
+  /* 抽屉与移动端 */
+  .backdrop{position:fixed;inset:0;background:rgba(20,25,30,.35);z-index:45}
+  .drawer{position:fixed;top:56px;bottom:0;background:var(--surface);z-index:50;box-shadow:var(--shadow);transition:transform .2s;overflow-y:auto}
+  .drawer.left{left:0;width:min(84vw,280px);transform:translateX(-100%)}
+  .drawer.right{right:0;width:min(90vw,340px);transform:translateX(100%)}
+  .drawer.open{transform:none}
+  .drawer .head{padding:16px 18px;border-bottom:1px solid var(--line);font-weight:650;display:flex;justify-content:space-between;align-items:center}
+  .drawer .body{padding:14px 18px}
+  .only-mobile{display:none}
+
+  @media(max-width:1024px){
+    .side,.help{display:none}
+    .only-mobile{display:inline-flex}
+  }
+  @media(max-width:840px){
+    .grid2{grid-template-columns:1fr}
+    .wrap{padding:20px 14px 90px}
+  }
+  @media(max-width:640px){
+    .cmp{grid-template-columns:1fr}
+    .nav{padding:0 12px;gap:6px}
+    .brandname{display:none}
+    .who{display:none}
+    .scene{padding:18px 14px}
+    .taskbar{padding:10px 12px;gap:8px}
+    .topbar .crumb{display:none}
+    .topbar{padding:0 10px;gap:8px}
+    .topbar .title{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  }
+
+  /* 演示面板 */
+  #demo{position:fixed;left:12px;bottom:12px;z-index:60;background:#1c1f23;color:#fff;border-radius:10px;padding:8px 10px;font-size:12px;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
+  #demo select{background:#2b3038;color:#fff;border:1px solid #3b424c;border-radius:6px;padding:3px 6px;font-size:12px}
+  #demo button{background:#3b424c;color:#fff;border:0;border-radius:6px;padding:4px 8px;font-size:12px}
+  #toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#1c1f23;color:#fff;padding:9px 15px;border-radius:9px;font-size:13px;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none}
+  #toast.show{opacity:1}
+  .modal{position:fixed;inset:0;background:rgba(20,25,30,.4);z-index:70;display:grid;place-items:center;padding:20px}
+  .modal .card{width:min(520px,94vw);max-height:86vh;overflow:auto}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="logo">物</div>
+  <div class="brandname">初中物理</div>
+  <a class="navlink" href="#/home" data-nav="home">学习</a>
+  <a class="navlink" href="#/help" data-nav="help">题目辅导</a>
+  <a class="navlink" href="#/mine" data-nav="mine">我的学习</a>
+  <div class="spacer"></div>
+  <span class="who">演示学生</span>
+</div>
+
+<!-- 首页 -->
+<section id="home" class="wrap">
+  <h1 class="h1">继续学习</h1>
+  <p class="lead" id="homeLead">选一节开始，或继续上次的学习。</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 id="contTitle">力与运动</h3>
+      <p class="muted small" id="contDesc" style="margin:0 0 6px">八年级下册 · 人教版</p>
+      <div id="contLessons"></div>
+    </div>
+    <div class="card">
+      <h3>我遇到一道不会的题</h3>
+      <p class="muted small" style="margin:0 0 14px">把题目和你卡住的地方写下来，我陪你想下一步，不直接给答案。</p>
+      <button class="btn primary" id="goHelp">打开题目辅导</button>
+      <div class="divider"></div>
+      <h3>值得回顾</h3>
+      <div id="reviewBox" class="muted small">暂无到期的回顾。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 课堂 -->
+<section id="classroom" class="hidden">
+  <div class="topbar">
+    <button class="btn ghost sm" id="backBtn">← 返回</button>
+    <div style="min-width:0">
+      <div class="title" id="lsTitle">二力平衡与相互作用力</div>
+      <div class="crumb">力与运动</div>
+    </div>
+    <div class="spacer"></div>
+    <span class="save" id="saveState" aria-live="polite">已保存</span>
+    <button class="btn ghost sm only-mobile" id="openPages">目录</button>
+    <button class="btn sm" id="hToggle">帮助</button>
+  </div>
+  <div class="work">
+    <aside class="side">
+      <div class="head">本节内容</div>
+      <div class="pages" id="pages"></div>
+    </aside>
+    <div class="stage">
+      <div class="scene"><div class="paper" id="paper"></div></div>
+      <div class="taskbar">
+        <button class="btn" id="prevBtn">← 上一页</button>
+        <span class="pos" id="posText">第 1 / 8 页</span>
+        <button class="btn" id="nextBtn">下一页 →</button>
+      </div>
+    </div>
+    <aside class="help" id="helpPanel">
+      <div class="hh">帮我理解 <button class="btn ghost sm only-mobile" id="closeHelp">关闭</button></div>
+      <div class="hb" id="helpBody"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- 题目辅导 -->
+<section id="help" class="wrap hidden">
+  <h1 class="h1">题目辅导</h1>
+  <p class="lead">把题目贴进来。选一个“卡住的地方”，我会给下一步的方向，而不是直接告诉你答案。</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>题目</h3>
+      <textarea id="hQuestion" rows="4" placeholder="例如：一个物体在水平方向受到 10N 拉力和 4N 摩擦力，做匀速直线运动……"></textarea>
+      <div class="faint small" style="margin:14px 0 6px">我卡在哪里</div>
+      <div id="stuckOpts" class="row wrap"></div>
+      <div class="faint small" style="margin:14px 0 6px">我已有的思路（可选）</div>
+      <textarea id="hWork" rows="3" placeholder="写下你已经想到的步骤…"></textarea>
+      <div style="margin-top:14px"><button class="btn primary" id="hSubmit">给我一点方向</button></div>
+    </div>
+    <div class="card">
+      <h3>老师的提示</h3>
+      <div id="hResult" class="muted small">提交后这里会显示针对你情况的提示。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 我的学习 -->
+<section id="mine" class="wrap hidden">
+  <h1 class="h1">我的学习</h1>
+  <p class="lead">这里只记录发生过的事，不用百分比代表“掌握”。</p>
+  <div class="card">
+    <h3>二力平衡与相互作用力</h3>
+    <div id="mineRows" class="muted small">还没有记录。完成课堂中的受力图和自测后，这里会出现事实记录。</div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>回顾</h3>
+    <div id="mineReview" class="muted small">暂无到期的回顾。</div>
+  </div>
+</section>
+
+<!-- 移动端抽屉 -->
+<div id="backdrop" class="backdrop hidden"></div>
+<div id="pageDrawer" class="drawer left" aria-label="本节目录">
+  <div class="head">本节内容 <button class="btn ghost sm" data-close-drawer>关闭</button></div>
+  <div class="body"><div class="pages" id="pagesMobile"></div></div>
+</div>
+<div id="helpDrawer" class="drawer right" aria-label="帮助">
+  <div class="head">帮我理解 <button class="btn ghost sm" data-close-drawer>关闭</button></div>
+  <div class="body" id="helpBodyMobile"></div>
+</div>
+
+<div id="demo">
+  <span>演示状态</span>
+  <select id="demoSel">
+    <option value="normal">正常</option>
+    <option value="save-fail">保存失败</option>
+    <option value="ai-timeout">AI 超时</option>
+    <option value="missing">内容缺失</option>
+    <option value="loading">加载中</option>
+    <option value="review-due">回顾到期</option>
+  </select>
+  <button id="resetDemo">重置数据</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modalHost"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  const FORCES = {
+    G_book:{label:'书的重力',from:'地球',on:'book',color:'var(--force-gravity)',dir:'down'},
+    N_book:{label:'桌面对书的支持力',from:'桌面',on:'book',color:'var(--force-normal)',dir:'up'},
+    P_desk:{label:'书对桌面的压力',from:'书',on:'desk',color:'var(--force-pressure)',dir:'down'},
+    G_desk:{label:'桌面的重力',from:'地球',on:'desk',color:'var(--force-desk)',dir:'down'},
+    N_ground:{label:'地面对桌面的支持力',from:'地面',on:'desk',color:'var(--force-ground)',dir:'up'}
+  };
+  const EXPECT = {book:['G_book','N_book'], desk:['P_desk','G_desk','N_ground']};
+  const OBJ_LABEL = {book:'书', desk:'桌面'};
+  const PAGES = [
+    {id:'p1',title:'什么是平衡状态'},
+    {id:'p2',title:'二力平衡的四个条件'},
+    {id:'p3',title:'给研究对象画受力图'},
+    {id:'p4',title:'平衡力与相互作用力'},
+    {id:'p5',title:'例题：悬挂的灯'},
+    {id:'p6',title:'例题：桌面上的书'},
+    {id:'p7',title:'独立自测'},
+    {id:'p8',title:'小结与回顾'}
+  ];
+  const QUESTIONS = [
+    {id:'q1',stem:'一个人站在电梯里，电梯正以 1 m/s 的速度匀速上升。关于人受到的重力 G 和地板对人的支持力 N，下列说法正确的是：',
+     options:[['A','它们是一对平衡力'],['B','它们是一对相互作用力'],['C','它们大小不相等，因为人在上升'],['D','无法判断']],
+     answer:'A',ok:'正确。人随电梯匀速上升，处于平衡状态；G 与 N 都作用在人身上，等大、反向、共线。',
+     bad:'再想一下：两个力都作用在人身上吗？匀速上升是不是平衡状态？'},
+    {id:'q2',stem:'磁铁吸住一枚铁钉，二者都静止。磁铁对铁钉的吸引力为 F1，铁钉对磁铁的吸引力为 F2。这两个力是：',
+     options:[['A','一对平衡力'],['B','一对相互作用力'],['C','大小不相等的两个力'],['D','作用在同一个物体上的力']],
+     answer:'B',ok:'正确。F1 作用在铁钉上，F2 作用在磁铁上，是一对相互作用力。',
+     bad:'先看这两个力分别作用在哪个物体上。'},
+    {id:'q3',stem:'一本书静止在水平桌面上。桌面对书的支持力为 N，书对桌面的压力为 P。这两个力是：',
+     options:[['A','一对平衡力'],['B','一对相互作用力'],['C','作用在同一个物体上'],['D','大小不相等的力']],
+     answer:'B',ok:'正确。N 作用在书上，P 作用在桌面上，是一对相互作用力。',
+     bad:'注意 N 和 P 的受力物体分别是谁。'},
+    {id:'q4',stem:'下列说法正确的是：',
+     options:[['A','大小相等、方向相反的两个力一定是一对平衡力'],['B','作用在同一物体上、大小相等、方向相反的两个力一定平衡'],['C','一对平衡力一定作用在同一个物体上'],['D','一对相互作用力可以作用在同一个物体上']],
+     answer:'C',ok:'正确。平衡力的必要条件之一是“同体”。A 缺少同体与共线；B 缺少共线；D 与定义矛盾。',
+     bad:'把四个条件逐一核对：同体、等大、反向、共线。'}
+  ];
+  const STUCK = ['看不懂题意','不知道用哪个知识','列不出式子','算错了','想检查解法'];
+  const HINTS = {
+    G_book:[
+      '这个力的施力物体是谁？受力物体又是谁？',
+      '重力总是地球施加的，方向竖直向下。',
+      '研究对象是书时，重力画在书上，不要画到桌面。'
+    ],
+    N_book:[
+      '谁在向上托着书？',
+      '支持力由桌面提供，但作用点是书。',
+      '研究对象是书时，支持力属于书受到的力。'
+    ],
+    P_desk:[
+      '这个力的作用点在哪张面上？',
+      '压力是书施加给桌面的，受力物体是桌面。',
+      '研究对象是书时，不要把这个力画进书的受力图。'
+    ],
+    G_desk:[
+      '桌面本身有质量吗？',
+      '地球对桌面也有重力，作用在桌面上。',
+      '桌面的受力图应包含 P、G桌、N地；只画 P 不完整。'
+    ],
+    N_ground:[
+      '地面是否托着桌面？',
+      '地面对桌面的支持力作用在桌面上，方向竖直向上。',
+      '桌面静止时，N地 = G桌 + P。'
+    ]
+  };
+
+  const KEY = 'kt-s3-prototype-v1';
+  const DEFAULT = {
+    page:0, object:null, forces:[], ref:null, hints:{}, checks:0,
+    diagramOk:false, answers:{}, first:{}, viewed:{}, reviewAt:0,
+    demo:'normal', hStuck:''
+  };
+  let S = load();
+  let saveTimer = null;
+  let aiTimer = null;
+  let saveMode = 'idle';
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(!raw) return Object.assign({}, DEFAULT);
+      const d = JSON.parse(raw);
+      return Object.assign({}, DEFAULT, d, {
+        page:Math.max(0,Math.min(PAGES.length-1, Number(d.page)||0)),
+        forces:(Array.isArray(d.forces)?d.forces:[]).filter(k=>FORCES[k]),
+        hints:Object.assign({}, d.hints||{}),
+        answers:Object.assign({}, d.answers||{}),
+        first:Object.assign({}, d.first||{}),
+        viewed:Object.assign({}, d.viewed||{})
+      });
+    }catch(_){ return Object.assign({}, DEFAULT); }
+  }
+  function persist(silent){
+    return new Promise((resolve,reject)=>{
+      const done = ()=>{
+        if(S.demo==='save-fail'){ setSave('failed'); reject(new Error('save failed')); return; }
+        try{
+          localStorage.setItem(KEY, JSON.stringify(S));
+          setSave('saved');
+          resolve();
+        }catch(e){ setSave('failed'); reject(e); }
+      };
+      if(silent) setTimeout(done, 260); else done();
+    });
+  }
+  function saveSoon(){
+    if(saveTimer) clearTimeout(saveTimer);
+    setSave('saving');
+    saveTimer = setTimeout(()=>{ persist(true).catch(()=>{}); }, 500);
+  }
+  function setSave(mode){
+    saveMode = mode;
+    const el = document.getElementById('saveState');
+    if(!el) return;
+    if(mode==='idle'){ el.textContent='尚未修改'; el.style.color='var(--ink-faint)'; }
+    else if(mode==='saving'){ el.textContent='保存中…'; el.style.color='var(--ink-faint)'; }
+    else if(mode==='saved'){
+      const t = new Date();
+      el.textContent = '已保存 · ' + String(t.getHours()).padStart(2,'0') + ':' + String(t.getMinutes()).padStart(2,'0');
+      el.style.color='var(--ink-faint)';
+    } else {
+      el.innerHTML = '未保存（可重试） <button class="btn sm" id="retrySave" style="margin-left:6px">重试</button>';
+      el.style.color='var(--danger)';
+      const b = document.getElementById('retrySave');
+      if(b) b.onclick = ()=>{ setSave('saving'); persist(false).catch(()=>{}); };
+    }
+  }
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1900); }
+  function $(s){ return document.querySelector(s); }
+  function el(t){ return document.createElement(t); }
+
+  /* ---------- 路由 ---------- */
+  function route(){
+    const h = location.hash || '#/home';
+    let view = 'home';
+    if(h.startsWith('#/lesson')) view='classroom';
+    else if(h==='#/help') view='help';
+    else if(h==='#/mine') view='mine';
+    document.querySelectorAll('[data-nav]').forEach(a=>a.classList.remove('active'));
+    const nav = document.querySelector('[data-nav="'+view+'"]');
+    if(nav) nav.classList.add('active');
+    ['home','classroom','help','mine'].forEach(v=>{
+      const node = document.getElementById(v);
+      if(node) node.classList.toggle('hidden', v!==view);
+    });
+    if(view==='home') renderHome();
+    if(view==='classroom') renderClassroom();
+    if(view==='help') renderHelpSpace();
+    if(view==='mine') renderMine();
+    closeDrawers();
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------- 首页 ---------- */
+  function renderHome(){
+    S.page = Math.max(0, Math.min(PAGES.length-1, Number(S.page)||0));
+    const started = S.page>0 || S.diagramOk || Object.keys(S.answers).length>0;
+    $('#homeLead').textContent = started
+      ? '上次停在第 ' + (S.page+1) + ' 页“' + PAGES[S.page].title + '”。'
+      : '从“二力平衡与相互作用力”开始，约 25 分钟。';
+    $('#contDesc').textContent = '八年级下册 · 人教版 · 共 8 页';
+    const box = $('#contLessons'); box.innerHTML='';
+    const row = el('div'); row.className='lesson-row';
+    const pct = Math.round(((S.page+1)/PAGES.length)*100);
+    row.innerHTML =
+      '<div class="grow">'+
+        '<div class="name">二力平衡与相互作用力</div>'+
+        '<div class="muted small">分清“作用在同一个物体上”和“作用在两个物体上”。</div>'+
+        '<div class="bar"><i style="width:'+(started?pct:0)+'%"></i></div>'+
+        '<div class="faint tiny">'+(started?'上次学到第 '+(S.page+1)+' 页':'还没开始')+' · 共 8 页</div>'+
+      '</div>'+
+      '<button class="btn '+(started?'':'primary')+' sm">'+(started?'继续':'开始')+'</button>';
+    row.querySelector('button').onclick = ()=>{ location.hash='#/lesson/force.balance'; };
+    box.appendChild(row);
+
+    const rv = $('#reviewBox');
+    if(S.reviewAt && Date.now()>=S.reviewAt){
+      rv.innerHTML = '<div class="row between"><span>电梯情境 · 新情境回顾</span><button class="btn sm" id="homeReview">现在回顾</button></div>';
+      const b=$('#homeReview'); if(b) b.onclick=startReview;
+    } else if(S.reviewAt){
+      rv.textContent = '已安排：2 天后用电梯情境再判断一次。';
+    } else {
+      rv.textContent = '暂无到期的回顾。';
+    }
+  }
+  $('#goHelp').onclick = ()=>{ location.hash='#/help'; };
+
+  /* ---------- 课堂 ---------- */
+  function renderClassroom(){
+    S.page = Math.max(0, Math.min(PAGES.length-1, Number(S.page)||0));
+    if(saveMode==='idle') setSave('idle');
+    $('#lsTitle').textContent = '二力平衡与相互作用力';
+    renderPages(); renderStage(); renderHelpPanel(); renderHelpPanelMobile();
+    $('#prevBtn').disabled = S.page<=0;
+    $('#nextBtn').textContent = S.page>=PAGES.length-1 ? '完成本页 →' : '下一页 →';
+    $('#posText').textContent = '第 ' + (S.page+1) + ' / ' + PAGES.length + ' 页';
+  }
+  function renderPages(){
+    ['#pages','#pagesMobile'].forEach(sel=>{
+      const box=$(sel); if(!box) return; box.innerHTML='';
+      PAGES.forEach((p,i)=>{
+        const d=el('div'); d.className='pg'+(i===S.page?' active':'');
+        d.innerHTML='<span class="n">'+(i+1)+'</span><span>'+esc(p.title)+'</span>';
+        d.onclick=()=>{ goPage(i); };
+        d.tabIndex=0;
+        d.onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); goPage(i); } };
+        box.appendChild(d);
+      });
+    });
+  }
+  function goPage(i){
+    S.page = Math.max(0, Math.min(PAGES.length-1, i));
+    saveSoon(); renderClassroom(); closeDrawers();
+  }
+  function renderStage(){
+    const paper = $('#paper');
+    if(S.demo==='missing'){
+      paper.innerHTML = '<h2>'+esc(PAGES[S.page].title)+'</h2>'+
+        '<div class="empty"><p style="margin:0 0 12px">这一页内容暂不可用。</p>'+
+        '<button class="btn" id="toHome">返回目录</button></div>';
+      $('#toHome').onclick=()=>{ location.hash='#/home'; };
+      return;
+    }
+    if(S.demo==='loading'){
+      paper.innerHTML = '<div class="skeleton" style="width:46%;height:22px"></div>'+
+        '<div class="skeleton" style="width:92%"></div><div class="skeleton" style="width:86%"></div>'+
+        '<div class="skeleton" style="width:70%"></div>';
+      setTimeout(()=>{ if(S.demo==='loading'){ S.demo='normal'; $('#demoSel').value='normal'; renderStage(); } }, 1200);
+      return;
+    }
+    const id = PAGES[S.page].id;
+    if(id==='p1') return renderP1(paper);
+    if(id==='p2') return renderP2(paper);
+    if(id==='p3') return renderP3(paper);
+    if(id==='p4') return renderP4(paper);
+    if(id==='p5') return renderP5(paper);
+    if(id==='p6') return renderP6(paper);
+    if(id==='p7') return renderP7(paper);
+    return renderP8(paper);
+  }
+
+  function renderP1(box){
+    box.innerHTML = '<h2>什么是平衡状态</h2>'+
+      '<p>一本书静静放在桌面上，一盏灯挂在绳子上，一辆车在平直路上匀速前进——它们都在运动或静止，但速度没有改变。</p>'+
+      '<div class="callout">物体保持静止，或做匀速直线运动，我们就说它处于平衡状态。</div>'+
+      '<ul class="b-ul"><li>静止的书：平衡状态。</li><li>匀速直线行驶的车：平衡状态。</li><li>正在加速下落的物体：不是平衡状态。</li></ul>'+
+      '<p class="muted small">注意：速度方向改变（例如转弯）也不属于平衡状态。</p>'+
+      '<div class="qbox"><div class="qstem">下面哪些物体处于平衡状态？（可多选，也可以跳过）</div>'+
+      '<div id="p1opts" class="row wrap"></div><div id="p1fb" class="fb wait hidden"></div></div>';
+    const items=[['a','静止在桌面上的书',true],['b','匀速直线行驶的汽车',true],['c','加速下落的苹果',false],['d','正在转弯的自行车',false]];
+    const chosen=new Set();
+    const host=$('#p1opts');
+    items.forEach(([k,t])=>{
+      const b=el('button'); b.className='chip'; b.textContent=t;
+      b.onclick=()=>{ chosen.has(k)?chosen.delete(k):chosen.add(k); b.classList.toggle('sel',chosen.has(k)); };
+      host.appendChild(b);
+    });
+    const c=el('button'); c.className='btn primary sm'; c.textContent='检查'; c.style.marginTop='10px';
+    c.onclick=()=>{
+      const ok = chosen.size===2 && chosen.has('a') && chosen.has('b');
+      const fb=$('#p1fb'); fb.classList.remove('hidden','wait'); fb.className='fb '+(ok?'ok':'bad');
+      fb.textContent = ok ? '正确。静止和匀速直线运动都属于平衡状态。' : '再想一下：关键是速度的大小和方向都不改变。';
+    };
+    host.appendChild(c);
+  }
+
+  function renderP2(box){
+    const conds=['同体：作用在同一个物体上','等大：大小相等','反向：方向相反','共线：作用在同一直线上','同性质：两个力性质相同'];
+    box.innerHTML = '<h2>二力平衡的四个条件</h2>'+
+      '<p>物体只受两个力而处于平衡状态时，这两个力必须同时满足四个条件。缺一个都不是二力平衡。</p>'+
+      '<div class="qbox"><div class="qstem">选出二力平衡的必要条件（四个）。</div><div id="p2opts" class="row wrap"></div>'+
+      '<div id="p2fb" class="fb wait hidden"></div></div>'+
+      '<div class="callout tip">“同体”是必要条件，不是充分条件。还要检查大小、方向、是否共线。</div>'+
+      '<p class="muted small">反例：两个力作用在同一物体上、大小相等、方向相反，但不在同一直线上，仍然不是平衡力。</p>';
+    const host=$('#p2opts'); const chosen=new Set();
+    conds.forEach((t,i)=>{
+      const b=el('button'); b.className='chip'; b.textContent=t;
+      b.onclick=()=>{ chosen.has(i)?chosen.delete(i):chosen.add(i); b.classList.toggle('sel',chosen.has(i)); };
+      host.appendChild(b);
+    });
+    const c=el('button'); c.className='btn primary sm'; c.textContent='检查'; c.style.marginTop='10px';
+    c.onclick=()=>{
+      const ok = chosen.size===4 && [0,1,2,3].every(i=>chosen.has(i));
+      const fb=$('#p2fb'); fb.classList.remove('hidden','wait'); fb.className='fb '+(ok?'ok':'bad');
+      fb.textContent = ok ? '正确。四个条件缺一不可。' : '还不对。提示：平衡力不要求“同性质”，但一定要求“同体、等大、反向、共线”。';
+    };
+    host.appendChild(c);
+  }
+
+  function renderP3(box){
+    box.innerHTML = '<h2>给研究对象画受力图</h2>'+
+      '<p>书静止在水平桌面上。先选择研究对象，再把作用在该物体上的力加入受力图。</p>'+
+      '<div class="activity">'+
+        '<div class="canvas" id="sceneHost"></div>'+
+        '<div class="row wrap" style="margin-top:12px"><span class="small muted">研究对象：</span>'+
+          '<button class="chip'+(S.object==='book'?' sel':'')+'" data-obj="book">书</button>'+
+          '<button class="chip'+(S.object==='desk'?' sel':'')+'" data-obj="desk">桌面</button>'+
+          '<span class="faint tiny" id="objHint">'+(S.object?'':'先选择研究对象')+'</span>'+
+        '</div>'+
+        '<div class="palette" id="palette"></div>'+
+        '<div class="row wrap" style="margin-top:12px">'+
+          '<button class="btn primary sm" id="checkDiagram">检查受力图</button>'+
+          '<button class="btn sm" id="resetDiagram">重置</button>'+
+          '<span class="faint tiny" id="checkCount">'+(S.checks?('已检查 '+S.checks+' 次'):'')+'</span>'+
+        '</div>'+
+        '<div id="diagFb" class="fb wait hidden"></div>'+
+      '</div>'+
+      '<p class="muted small" style="margin-top:12px">点击箭头可以查看说明；切换页面或刷新后，选择会保留。</p>';
+    renderScene();
+    box.querySelectorAll('[data-obj]').forEach(b=>{
+      b.onclick=()=>{ S.object=b.dataset.obj; S.ref=null; S.diagramOk=false; saveSoon(); renderStage(); renderHelpPanel(); renderHelpPanelMobile(); };
+    });
+    const pal=$('#palette');
+    Object.keys(FORCES).forEach(k=>{
+      const f=FORCES[k]; const on=S.forces.includes(k);
+      const b=el('button'); b.className='fbtn'+(on?' on':''); b.dataset.force=k;
+      b.innerHTML='<b><span class="dot" style="background:'+f.color+'"></span>'+esc(f.label)+'</b><span>'+esc(f.from)+' → '+esc(OBJ_LABEL[f.on])+'</span>';
+      b.onclick=()=>{ toggleForce(k); };
+      pal.appendChild(b);
+    });
+    $('#checkDiagram').onclick=checkDiagram;
+    $('#resetDiagram').onclick=()=>{
+      S.object=null; S.forces=[]; S.ref=null; S.diagramOk=false; S.checks=0;
+      saveSoon(); renderStage(); renderHelpPanel(); renderHelpPanelMobile();
+    };
+  }
+
+  function renderScene(){
+    const host=$('#sceneHost'); if(!host) return;
+    const A=(id,x1,y1,x2,y2)=>{
+      const f=FORCES[id]; const sel=S.ref===id;
+      return '<g class="arrow'+(sel?' sel':'')+'" data-force="'+id+'" tabindex="0" role="button" aria-label="'+esc(f.label)+'">'+
+        '<line class="line" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+f.color+'"/>'+
+        head(x1,y1,x2,y2,f.color)+
+        '<text class="label" x="'+(x2+12)+'" y="'+(y2+4)+'" fill="'+f.color+'">'+esc(f.label)+'</text></g>';
+    };
+    const has=k=>S.forces.includes(k);
+    host.innerHTML='<svg viewBox="0 0 720 410" role="img" aria-label="书与桌面的受力图活动">'+
+      '<rect x="60" y="330" width="600" height="8" rx="3" fill="#e9e9e4"/>'+
+      '<text x="70" y="356" font-size="12" fill="#8b919b">地面</text>'+
+      '<rect x="120" y="300" width="480" height="16" rx="3" fill="#fff" stroke="#cfd0c9" stroke-width="1.5"/>'+
+      '<rect x="150" y="316" width="16" height="18" fill="#fff" stroke="#cfd0c9" stroke-width="1.2"/>'+
+      '<rect x="554" y="316" width="16" height="18" fill="#fff" stroke="#cfd0c9" stroke-width="1.2"/>'+
+      '<g class="obj'+(S.object==='desk'?' sel':'')+'" data-obj="desk" tabindex="0" role="button" aria-label="研究对象：桌面">'+
+        '<rect x="120" y="300" width="480" height="16" rx="3" fill="transparent" stroke="none"/>'+
+        '<text class="cap" x="130" y="294">桌面</text></g>'+
+      '<g class="obj'+(S.object==='book'?' sel':'')+'" data-obj="book" tabindex="0" role="button" aria-label="研究对象：书">'+
+        '<rect x="285" y="258" width="150" height="42" rx="4"/>'+
+        '<text class="cap" x="360" y="284" text-anchor="middle">书</text></g>'+
+      (has('G_book')?A('G_book',360,300,360,358):'')+
+      (has('N_book')?A('N_book',360,258,360,200):'')+
+      (has('P_desk')?A('P_desk',470,316,470,374):'')+
+      (has('G_desk')?A('G_desk',200,316,200,374):'')+
+      (has('N_ground')?A('N_ground',150,330,150,272):'')+
+      '<text x="24" y="28" font-size="12.5" fill="#8b919b">点击对象选择研究对象；点击箭头查看说明。</text>'+
+    '</svg>';
+    host.querySelectorAll('[data-force]').forEach(g=>{
+      const act=()=>{ S.ref=g.dataset.force; renderStage(); openHelpFor(g.dataset.force); };
+      g.onclick=act;
+      g.onkeydown=(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } };
+    });
+    host.querySelectorAll('[data-obj]').forEach(g=>{
+      g.onclick=()=>{ S.object=g.dataset.obj; S.ref=null; S.diagramOk=false; saveSoon(); renderStage(); renderHelpPanel(); renderHelpPanelMobile(); };
+    });
+  }
+  function head(x1,y1,x2,y2,color){
+    const a=Math.atan2(y2-y1,x2-x1), L=11, W=6;
+    const bx=x2-L*Math.cos(a), by=y2-L*Math.sin(a);
+    const px=-Math.sin(a)*W, py=Math.cos(a)*W;
+    return '<polygon points="'+x2+','+y2+' '+(bx+px)+','+(by+py)+' '+(bx-px)+','+(by-py)+'" fill="'+color+'"/>';
+  }
+  function toggleForce(k){
+    if(!S.object){ toast('先选择研究对象'); return; }
+    const i=S.forces.indexOf(k);
+    if(i>=0) S.forces.splice(i,1); else S.forces.push(k);
+    if(S.ref===k && i>=0) S.ref=null;
+    saveSoon(); renderStage(); renderHelpPanel(); renderHelpPanelMobile();
+  }
+  function checkDiagram(){
+    if(!S.object){ toast('先选择研究对象'); return; }
+    S.checks++;
+    const expect=EXPECT[S.object];
+    const extra=S.forces.filter(k=>!expect.includes(k));
+    const missing=expect.filter(k=>!S.forces.includes(k));
+    let ok=false, msg='';
+    if(extra.length){
+      const k=extra[0], f=FORCES[k];
+      msg='「'+f.label+'」的受力物体是'+OBJ_LABEL[f.on]+'，不是你的研究对象'+OBJ_LABEL[S.object]+'。';
+    } else if(missing.length){
+      if(S.object==='desk' && missing.includes('G_desk')){
+        msg='桌面受力图还不完整：桌面有质量，也受重力。';
+      } else {
+        msg='还缺一个作用在'+OBJ_LABEL[S.object]+'上的力。';
+      }
+    } else { ok=true; msg='正确：这些力都作用在你的研究对象上。'; }
+    S.diagramOk = ok;
+    saveSoon();
+    const fb=$('#diagFb'); fb.classList.remove('hidden','wait'); fb.className='fb '+(ok?'ok':'bad'); fb.textContent=msg;
+    const c=$('#checkCount'); if(c) c.textContent='已检查 '+S.checks+' 次';
+  }
+
+  function renderP4(box){
+    box.innerHTML='<h2>平衡力与相互作用力</h2>'+
+      '<p>桌面上两组力都“大小相等、方向相反”，区别在于它们作用在几个物体上。</p>'+
+      '<div class="cmp">'+
+        '<div class="col"><h4>一对平衡力</h4><div class="small">G 重力：地球→书，作用在书</div><div class="small">N 支持力：桌面→书，作用在书</div><div class="note">都作用在同一个物体（书）上 → 平衡力</div></div>'+
+        '<div class="col"><h4>一对相互作用力</h4><div class="small">N 支持力：桌面→书，作用在书</div><div class="small">P 压力：书→桌面，作用在桌面</div><div class="note">分别作用在两个物体上 → 相互作用力</div></div>'+
+      '</div>'+
+      '<div class="callout">判断口诀：先数“这两个力作用在几个物体上”。一个物体 → 平衡力；两个物体 → 相互作用力。</div>'+
+      '<ul class="b-ul"><li>平衡力可以是不同性质的力，例如重力与拉力。</li><li>相互作用力一定同性质，并且同时产生、同时消失。</li><li>“作用在两个物体上、大小相等方向相反”还不够，必须明确谁对谁施加。</li></ul>';
+  }
+
+  function renderP5(box){
+    const steps=[
+      ['第 1 步：确定研究对象','研究“灯”，所以只分析作用在灯上的力。'],
+      ['第 2 步：找力','灯受到重力 G（地球→灯，竖直向下）和绳的拉力 T（绳→灯，竖直向上）。'],
+      ['第 3 步：判断','G 和 T 都作用在灯上，大小相等、方向相反、在同一直线上 → 一对平衡力。'],
+      ['第 4 步：别搞混','灯对绳的拉力 T′ 作用在绳上，和 T 是相互作用力，不是平衡力。']
+    ];
+    box.innerHTML='<h2>例题：悬挂的灯</h2>'+
+      '<p>一盏灯静止挂在绳子上。灯受到哪些力？哪两个力是平衡力？</p>'+
+      '<div class="steps">'+steps.map(([t,x])=>'<div class="stepx"><div class="st">'+esc(t)+'</div><div class="sx">'+esc(x)+'</div></div>').join('')+'</div>'+
+      '<div class="callout tip">凡是判断“是不是平衡力”，第一步永远是：这两个力作用在同一个物体上吗？</div>';
+  }
+
+  function renderP6(box){
+    box.innerHTML='<h2>例题：桌面上的书（完整性专项）</h2>'+
+      '<p>书静止在水平桌面上。分别以“书”和“桌面”为研究对象，画出受力图。</p>'+
+      '<div class="cmp">'+
+        '<div class="col"><h4>研究对象：书</h4><div class="small">G书：地球→书，竖直向下</div><div class="small">N：桌面→书，竖直向上</div><div class="note">两个力平衡。</div></div>'+
+        '<div class="col"><h4>研究对象：桌面</h4><div class="small">P：书→桌面，竖直向下</div><div class="small">G桌：地球→桌面，竖直向下</div><div class="small">N地：地面→桌面，竖直向上</div><div class="note">三力平衡：N地 = G桌 + P。</div></div>'+
+      '</div>'+
+      '<div class="callout warn">只画 P 的图不是桌面的完整受力图。若只想讨论书与桌面之间的相互作用，必须写明“仅展示接触作用”。</div>'+
+      '<div class="qbox"><div class="qstem">对照你在第 3 页画的桌面受力图，它缺少哪些力？</div>'+
+        '<div id="p6opts" class="row wrap"></div><div id="p6fb" class="fb wait hidden"></div></div>';
+    const opts=[['G_desk','桌面的重力 G桌'],['N_ground','地面对桌面的支持力 N地'],['N_book','桌面对书的支持力 N']];
+    const host=$('#p6opts'); const chosen=new Set();
+    opts.forEach(([k,t])=>{
+      const b=el('button'); b.className='chip'; b.textContent=t;
+      b.onclick=()=>{ chosen.has(k)?chosen.delete(k):chosen.add(k); b.classList.toggle('sel',chosen.has(k)); };
+      host.appendChild(b);
+    });
+    const c=el('button'); c.className='btn primary sm'; c.textContent='检查'; c.style.marginTop='10px';
+    c.onclick=()=>{
+      const ok = chosen.size===2 && chosen.has('G_desk') && chosen.has('N_ground');
+      const fb=$('#p6fb'); fb.classList.remove('hidden','wait'); fb.className='fb '+(ok?'ok':'bad');
+      fb.textContent = ok ? '正确。桌面的完整受力图还应包含 G桌 和 N地。' : '再想一下：桌面有质量，地面也托着桌面。N 是书受到的力，不属于桌面受力图。';
+    };
+    host.appendChild(c);
+  }
+
+  function renderP7(box){
+    box.innerHTML='<h2>独立自测</h2>'+
+      '<p class="muted small">不提供提示。可以跳过、回看前面页面；提交后可以看讲解，但会记录为“借助讲解”。</p>'+
+      '<div id="qhost"></div>';
+    const host=$('#qhost');
+    QUESTIONS.forEach(q=>{
+      const d=el('div'); d.className='qbox'; d.id='box_'+q.id;
+      const first=S.first[q.id];
+      const submitted=!!S.answers[q.id];
+      const cur=submitted?S.answers[q.id].sel:null;
+      d.innerHTML='<div class="qstem">'+esc(q.stem)+'</div>';
+      const opts=el('div');
+      q.options.forEach(([k,t])=>{
+        const b=el('button'); b.className='opt'+(cur===k?' sel':''); b.textContent=k+'. '+t;
+        if(submitted){
+          b.disabled=true;
+          if(k===q.answer) b.classList.add('right');
+          if(k===cur && !S.answers[q.id].correct) b.classList.add('wrong');
+        }
+        b.onclick=()=>submitQ(q,k);
+        opts.appendChild(b);
+      });
+      d.appendChild(opts);
+      const res=el('div'); res.id='res_'+q.id;
+      if(S.answers[q.id]){
+        const a=S.answers[q.id];
+        res.className='fb '+(a.correct?'ok':'bad');
+        res.textContent=(a.correct?'✓ ':'✗ ')+(a.correct?q.ok:q.bad);
+      } else { res.className='fb wait hidden'; }
+      d.appendChild(res);
+      if(first){
+        const again=el('button'); again.className='btn sm'; again.textContent='再试一次'; again.style.marginTop='8px';
+        again.onclick=()=>{ delete S.answers[q.id]; saveSoon(); renderStage(); };
+        d.appendChild(again);
+        const show=el('button'); show.className='btn ghost sm'; show.textContent='看讲解'; show.style.marginTop='8px';
+        show.onclick=()=>{
+          S.viewed[q.id]=true; saveSoon();
+          res.className='fb wait';
+          res.textContent='正确答案：'+q.answer+'。'+q.ok;
+        };
+        d.appendChild(show);
+      }
+      host.appendChild(d);
+    });
+    const done=el('div'); done.className='row between'; done.style.marginTop='8px';
+    done.innerHTML='<span class="faint tiny">已作答 '+Object.keys(S.first).length+' / 4 题。答错也可以继续下一页。</span>'+
+      '<button class="btn primary sm" id="toSummary">去小结</button>';
+    host.appendChild(done);
+    $('#toSummary').onclick=()=>goPage(7);
+  }
+  function submitQ(q,k){
+    if(!S.first[q.id]) S.first[q.id]=k;
+    const correct = k===q.answer;
+    S.answers[q.id]={sel:k,correct:correct};
+    saveSoon();
+    renderStage();
+  }
+
+  function renderP8(box){
+    box.innerHTML='<h2>小结</h2>'+
+      '<ul class="b-ul"><li>平衡状态：静止或匀速直线运动。</li><li>二力平衡四条件：同体、等大、反向、共线。</li><li>区分平衡力与相互作用力：先看作用在几个物体上。</li><li>桌面问题：研究对象不同，受力图不同；不要用不完整的图下结论。</li></ul>'+
+      '<div class="callout tip">下一步：2 天后用一个新的情境（电梯）再判断一次。</div>'+
+      '<div class="row wrap"><button class="btn primary" id="schedule">安排 2 天后回顾</button>'+
+      '<span class="faint tiny" id="scheduleState">'+(S.reviewAt?'已安排：'+new Date(S.reviewAt).toLocaleDateString('zh-CN'):'尚未安排')+'</span></div>';
+    $('#schedule').onclick=()=>{
+      S.reviewAt = Date.now() + 2*86400*1000;
+      saveSoon();
+      $('#scheduleState').textContent='已安排：'+new Date(S.reviewAt).toLocaleDateString('zh-CN');
+      toast('已保存回顾安排');
+    };
+  }
+
+  /* ---------- 帮助面板 ---------- */
+  function openHelpFor(ref){
+    S.ref=ref;
+    if(window.innerWidth<=1024){ openDrawer('help'); }
+    else { $('#helpPanel').classList.remove('hidden'); }
+    renderHelpPanel(); renderHelpPanelMobile();
+  }
+  function renderHelpPanel(){ renderHelpInto($('#helpBody')); }
+  function renderHelpPanelMobile(){ renderHelpInto($('#helpBodyMobile')); }
+  function renderHelpInto(box){
+    if(!box) return;
+    if(!S.ref){
+      box.innerHTML='<p class="muted small">点击图中的力箭头，这里会显示与这个力相关的说明。你也可以直接问一个问题。</p>'+
+        '<div class="divider"></div><div class="faint small">直接问</div>'+
+        '<textarea id="askInput" rows="2" placeholder="例如：为什么支持力作用在书上？"></textarea>'+
+        '<button class="btn sm" id="askBtn" style="margin-top:8px">提问</button><div id="askRes"></div>';
+      wireAsk(box);
+      return;
+    }
+    const f=FORCES[S.ref];
+    const ladder=HINTS[S.ref]||[];
+    const level = (S.hints && S.hints[S.ref]) || 0;
+    box.innerHTML='<div class="refchip">已引用：'+esc(f.label)+'</div>'+
+      '<p class="small" style="margin:0 0 6px">'+esc(f.label)+'：'+esc(f.from)+' → '+esc(OBJ_LABEL[f.on])+'，方向'+esc(f.dir==='up'?'竖直向上':'竖直向下')+'。</p>'+
+      '<div class="divider"></div>'+
+      '<div class="row between"><span class="faint small">提示 '+level+' / '+ladder.length+'</span>'+
+      '<button class="btn sm" id="hintBtn">'+(level>=ladder.length?'查看全部':'给一点提示')+'</button></div>'+
+      '<div id="hintList" style="margin-top:10px">'+
+        ladder.slice(0,level).map((t,i)=>'<div class="fb wait" style="margin-top:6px">'+(i+1)+'. '+esc(t)+'</div>').join('')+
+      '</div>'+
+      '<div class="divider"></div><div class="faint small">直接问</div>'+
+      '<textarea id="askInput" rows="2" placeholder="针对这个力继续问…"></textarea>'+
+      '<button class="btn sm" id="askBtn" style="margin-top:8px">提问</button><div id="askRes"></div>';
+    const hb=box.querySelector('#hintBtn');
+    if(hb) hb.onclick=()=>{ S.hints[S.ref]=Math.min(ladder.length,level+1); saveSoon(); renderHelpPanel(); renderHelpPanelMobile(); };
+    wireAsk(box);
+  }
+  function wireAsk(box){
+    const btn=box.querySelector('#askBtn'); if(!btn) return;
+    btn.onclick=()=>{
+      const input=box.querySelector('#askInput');
+      const q=(input.value||'').trim();
+      const res=box.querySelector('#askRes');
+      if(!q){ res.innerHTML='<div class="fb bad">先写下你的问题。</div>'; return; }
+      res.innerHTML='<div class="fb wait">正在想… <span class="faint">（8 秒内会给出结果）</span></div>';
+      if(aiTimer) clearTimeout(aiTimer);
+      aiTimer=setTimeout(()=>{
+        if(S.demo==='ai-timeout'){
+          res.innerHTML='<div class="fb unavailable">这次没有得到 AI 回复。你可以先继续学习。</div>'+
+            '<div class="fb wait">本地提示：先看这个力的施力物体和受力物体，再判断它是否作用在你的研究对象上。</div>'+
+            '<button class="btn sm" id="askRetry" style="margin-top:8px">重试</button>';
+          const r=res.querySelector('#askRetry'); if(r) r.onclick=()=>{ S.demo='normal'; $('#demoSel').value='normal'; btn.click(); };
+        } else {
+          res.innerHTML='<div class="fb ok">先别急着算。'+ (S.ref?('你引用的是「'+esc(FORCES[S.ref].label)+'」。'):'') +
+            '试着回答：这个力的施力物体是谁？受力物体是谁？它和你研究的物体是同一个吗？</div>';
+        }
+      }, S.demo==='ai-timeout'?1200:700);
+    };
+  }
+  $('#hToggle').onclick=()=>{ if(window.innerWidth<=1024) openDrawer('help'); else $('#helpPanel').classList.toggle('hidden'); };
+
+  /* ---------- 题目辅导 ---------- */
+  function renderHelpSpace(){
+    const host=$('#stuckOpts'); host.innerHTML='';
+    STUCK.forEach(s=>{
+      const b=el('button'); b.className='chip'+(S.hStuck===s?' sel':''); b.textContent=s;
+      b.onclick=()=>{ S.hStuck=(S.hStuck===s?'':s); saveSoon(); renderHelpSpace(); };
+      host.appendChild(b);
+    });
+  }
+  $('#hSubmit').onclick=()=>{
+    const q=$('#hQuestion').value.trim();
+    if(!q){ toast('请先输入题目'); return; }
+    const out=$('#hResult');
+    out.innerHTML='<div class="fb wait">正在想…</div>';
+    if(aiTimer) clearTimeout(aiTimer);
+    aiTimer=setTimeout(()=>{
+      if(S.demo==='ai-timeout'){
+        out.innerHTML='<div class="fb unavailable">这次没有得到 AI 回复。你可以先继续学习，或稍后重试。</div>'+
+          '<div class="fb wait">本地提示：先把题目里“已知什么、要求什么”用一句话写下来，再判断物体处于什么状态。</div>'+
+          '<button class="btn sm" id="helpRetry" style="margin-top:8px">重试</button>';
+        const b=out.querySelector('#helpRetry'); if(b) b.onclick=()=>{ S.demo='normal'; $('#demoSel').value='normal'; $('#hSubmit').click(); };
+      } else {
+        const base=S.hStuck?('你卡在「'+S.hStuck+'」。'):'';
+        out.innerHTML='<div style="white-space:pre-wrap">'+esc(base+'先判断物体处于什么状态（静止/匀速/加速），再看这个状态下哪些规律适用。把“已知”和“求什么”各写一行，然后只分析研究对象受到的力。')+'</div>'+
+          '<div class="faint tiny" style="margin-top:8px">（原型模拟回复；正式版本由模型生成，失败时显示本地提示）</div>';
+      }
+    }, S.demo==='ai-timeout'?1200:700);
+  };
+
+  /* ---------- 我的学习 ---------- */
+  function renderMine(){
+    const rows=[];
+    if(S.diagramOk){
+      const assisted = Object.values(S.hints||{}).some(v=>v>0) || S.checks>1;
+      rows.push(['受力图（第 3 页）', assisted?'提示下完成':'独立完成', '2026-10-19 14:20']);
+    }
+    Object.keys(S.first).forEach(qid=>{
+      const q=QUESTIONS.find(x=>x.id===qid); if(!q) return;
+      const a=S.answers[qid];
+      const viewed=!!S.viewed[qid];
+      let status='尝试过';
+      if(a && a.correct) status=(Object.values(S.hints||{}).some(v=>v>0)||viewed)?'提示/讲解下完成':'独立完成';
+      rows.push([qid.toUpperCase()+'（第 7 页）', status, '2026-10-19 14:30']);
+    });
+    const host=$('#mineRows');
+    host.innerHTML = rows.length
+      ? rows.map(([label,status,time])=>'<div class="row between" style="padding:10px 0;border-top:1px solid var(--line)"><div><div style="color:var(--ink);font-weight:600">'+esc(label)+'</div><div class="faint tiny">'+esc(time)+'</div></div><span class="pill '+(status==='独立完成'?'ok':'warn')+'">'+esc(status)+'</span></div>').join('')
+      : '还没有记录。完成课堂中的受力图和自测后，这里会出现事实记录。';
+    const rv=$('#mineReview');
+    if(S.reviewAt){
+      rv.innerHTML='<div class="row between"><span>电梯情境 · '+new Date(S.reviewAt).toLocaleDateString('zh-CN')+'</span><button class="btn sm" id="mineReviewBtn">现在回顾</button></div>';
+      const b=$('#mineReviewBtn'); if(b) b.onclick=startReview;
+    } else {
+      rv.textContent='暂无到期的回顾。';
+    }
+  }
+
+  /* ---------- 回顾 ---------- */
+  function startReview(){
+    const host=$('#modalHost');
+    host.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="回顾">'+
+      '<div class="card"><h3>回顾：电梯情境</h3>'+
+      '<p class="small">一个人站在电梯里，电梯正以 1 m/s 的速度匀速下降。人受到的重力 G 与地板支持力 N 的关系是：</p>'+
+      '<div id="rOpts"></div><div id="rFb" class="fb wait hidden"></div>'+
+      '<div class="row between" style="margin-top:14px"><button class="btn ghost" id="rClose">稍后</button><span class="faint tiny">回顾结果单独记录</span></div>'+
+      '</div></div>';
+    const opts=[['A','一对平衡力'],['B','一对相互作用力'],['C','G 大于 N'],['D','N 大于 G']];
+    const box=host.querySelector('#rOpts');
+    opts.forEach(([k,t])=>{
+      const b=el('button'); b.className='opt'; b.textContent=k+'. '+t;
+      b.onclick=()=>{
+        const ok=k==='A';
+        const fb=host.querySelector('#rFb'); fb.classList.remove('hidden'); fb.className='fb '+(ok?'ok':'bad');
+        fb.textContent=ok?'正确。匀速下降仍是平衡状态，G 与 N 是一对平衡力。':'再想一下：匀速下降仍是平衡状态。';
+        if(ok){ S.reviewAt=0; persist(false).catch(()=>{}); }
+        host.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+      };
+      box.appendChild(b);
+    });
+    host.querySelector('#rClose').onclick=()=>{ host.innerHTML=''; };
+  }
+
+  /* ---------- 抽屉 ---------- */
+  function openDrawer(side){
+    $('#backdrop').classList.remove('hidden');
+    if(side==='pages') $('#pageDrawer').classList.add('open');
+    if(side==='help') $('#helpDrawer').classList.add('open');
+    renderHelpPanelMobile();
+  }
+  function closeDrawers(){
+    $('#backdrop').classList.add('hidden');
+    $('#pageDrawer').classList.remove('open');
+    $('#helpDrawer').classList.remove('open');
+  }
+  $('#openPages').onclick=()=>openDrawer('pages');
+  $('#closeHelp').onclick=closeDrawers;
+  document.querySelectorAll('[data-close-drawer]').forEach(b=>b.onclick=closeDrawers);
+  $('#backdrop').onclick=closeDrawers;
+
+  /* ---------- 演示控制 ---------- */
+  $('#demoSel').onchange=(e)=>{
+    S.demo=e.target.value;
+    if(S.demo==='save-fail'){ setSave('failed'); }
+    if(S.demo==='review-due'){
+      S.reviewAt=Date.now()-1000;
+      S.demo='normal'; e.target.value='normal';
+      persist(false).catch(()=>{});
+      location.hash='#/home'; route();
+      toast('已模拟回顾到期');
+      return;
+    }
+    if(location.hash.startsWith('#/lesson')) renderStage();
+    else if(location.hash==='#/help'){ /* 提交时生效 */ }
+    else toast('演示状态：'+e.target.selectedOptions[0].text);
+  };
+  $('#resetDemo').onclick=()=>{
+    S=Object.assign({},DEFAULT,{forces:[],hints:{},answers:{},first:{},viewed:{}});
+    try{ localStorage.removeItem(KEY); }catch(_){}
+    $('#demoSel').value='normal';
+    location.hash='#/home';
+    route();
+    toast('已重置演示数据');
+  };
+
+  /* ---------- 导航按钮 ---------- */
+  $('#backBtn').onclick=()=>{ location.hash='#/home'; };
+  $('#prevBtn').onclick=()=>{ if(S.page>0) goPage(S.page-1); };
+  $('#nextBtn').onclick=()=>{
+    if(S.page<PAGES.length-1) goPage(S.page+1);
+    else { persist(false).catch(()=>{}); toast('本页完成，可自由返回或继续复习'); }
+  };
+
+  /* ---------- 启动 ---------- */
+  if(!location.hash) location.hash='#/home';
+  $('#demoSel').value=S.demo||'normal';
+  route();
+})();
+</script>
+</body>
+</html>

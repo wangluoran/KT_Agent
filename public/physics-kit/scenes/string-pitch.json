@@ -1,0 +1,46 @@
+{
+  "id": "string-pitch",
+  "title": "弦乐器：弦长与张力影响音调",
+  "category": "光、热与声",
+  "description": "弦更短或张力更大时，振动频率通常更高。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "lever",
+      "type": "lever",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "wave2",
+      "type": "wave",
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "waveform3",
+      "type": "waveform",
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "弦乐器：弦长与张力影响音调",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

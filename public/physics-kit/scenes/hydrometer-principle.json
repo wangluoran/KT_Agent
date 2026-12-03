@@ -1,0 +1,36 @@
+{
+  "id": "hydrometer-principle",
+  "title": "密度计与液体密度",
+  "category": "力学与运动",
+  "description": "同一密度计在不同密度液体中的浸入深度不同。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "hydrometer",
+      "type": "hydrometer",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "vessel2",
+      "type": "vessel",
+      "placement": {
+        "relativeTo": "hydrometer",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "密度计与液体密度",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

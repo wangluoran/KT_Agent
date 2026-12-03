@@ -1,0 +1,36 @@
+{
+  "id": "communicating-vessels",
+  "title": "U 形管：静止液面相平",
+  "category": "力学与运动",
+  "description": "同种液体静止时，两侧液面处于同一高度。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "u-tube",
+      "type": "u-tube",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "text2",
+      "type": "text",
+      "placement": {
+        "relativeTo": "u-tube",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "U 形管：静止液面相平",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

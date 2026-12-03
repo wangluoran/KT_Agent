@@ -1,0 +1,92 @@
+{
+  "id": "series-circuit",
+  "title": "串联电路：语义布局与自动接线",
+  "description": "元件仅声明电路分组和边位，布局器计算符号位置、朝向与导线。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "E",
+      "type": "battery",
+      "length": 60,
+      "label": "",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "length": 74,
+      "height": 24,
+      "label": "R₁"
+    },
+    {
+      "id": "L1",
+      "type": "lamp",
+      "radius": 22,
+      "label": "L"
+    },
+    {
+      "id": "S1",
+      "type": "switch",
+      "length": 54,
+      "closed": false,
+      "label": "S"
+    }
+  ],
+  "circuits": [
+    {
+      "id": "main",
+      "type": "series",
+      "widthRatio": 0.64,
+      "heightRatio": 0.52,
+      "members": [
+        {
+          "node": "E",
+          "side": "left"
+        },
+        {
+          "node": "R1",
+          "side": "top"
+        },
+        {
+          "node": "L1",
+          "side": "right"
+        },
+        {
+          "node": "S1",
+          "side": "bottom"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "E.top",
+      "to": "R1.left"
+    },
+    {
+      "from": "R1.right",
+      "to": "L1.top"
+    },
+    {
+      "from": "L1.bottom",
+      "to": "S1.right"
+    },
+    {
+      "from": "S1.left",
+      "to": "E.bottom"
+    }
+  ],
+  "annotations": [
+    {
+      "text": "串联电路",
+      "fontSize": 20,
+      "place": "top"
+    }
+  ],
+  "category": "电与磁"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "plane-mirror-image",
+  "title": "平面镜成像：等大虚像",
+  "category": "光、热与声",
+  "description": "像与物关于镜面对称，虚像位置以虚线表示。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "mirror",
+      "type": "mirror",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "object-arrow2",
+      "type": "object-arrow",
+      "placement": {
+        "relativeTo": "mirror",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "ray3",
+      "type": "ray",
+      "placement": {
+        "relativeTo": "mirror",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "平面镜成像：等大虚像",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

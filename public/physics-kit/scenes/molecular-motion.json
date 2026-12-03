@@ -1,0 +1,56 @@
+{
+  "id": "molecular-motion",
+  "title": "分子热运动",
+  "category": "光、热与声",
+  "description": "不同位置的小球与随机轨迹表示无规则热运动。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "ball",
+      "type": "ball",
+      "placement": {
+        "region": "upper-left"
+      },
+      "radius": 10,
+      "label": ""
+    },
+    {
+      "id": "ball2",
+      "type": "ball",
+      "placement": {
+        "region": "upper-right"
+      },
+      "radius": 10,
+      "label": ""
+    },
+    {
+      "id": "ball3",
+      "type": "ball",
+      "placement": {
+        "region": "lower-left"
+      },
+      "radius": 10,
+      "label": ""
+    },
+    {
+      "id": "wave4",
+      "type": "wave",
+      "placement": {
+        "relativeTo": "ball",
+        "relation": "above",
+        "gap": 145,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "分子热运动",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

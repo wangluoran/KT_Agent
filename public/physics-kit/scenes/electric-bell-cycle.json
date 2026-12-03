@@ -1,0 +1,46 @@
+{
+  "id": "electric-bell-cycle",
+  "title": "电铃的反复振动",
+  "category": "电与磁",
+  "description": "电磁铁吸引衔铁、锤击铃体，触点断开后循环复位。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "bell",
+      "type": "bell",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "electromagnet2",
+      "type": "electromagnet",
+      "placement": {
+        "relativeTo": "bell",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "switch3",
+      "type": "switch",
+      "placement": {
+        "relativeTo": "bell",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "电铃的反复振动",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

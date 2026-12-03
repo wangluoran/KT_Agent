@@ -1,0 +1,46 @@
+{
+  "id": "induction-rod",
+  "title": "导体棒切割磁感线",
+  "category": "电与磁",
+  "description": "导体运动切割磁感线产生感应电流。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "magnet",
+      "type": "magnet",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "lever2",
+      "type": "lever",
+      "placement": {
+        "relativeTo": "magnet",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "meter3",
+      "type": "meter",
+      "placement": {
+        "relativeTo": "magnet",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "导体棒切割磁感线",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

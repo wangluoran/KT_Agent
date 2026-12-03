@@ -1,0 +1,46 @@
+{
+  "id": "jogging-light",
+  "title": "节能夜跑灯",
+  "category": "电与磁",
+  "description": "磁体往复运动在线圈中产生感应电流点亮 LED。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "magnet",
+      "type": "magnet",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "electromagnet2",
+      "type": "electromagnet",
+      "placement": {
+        "relativeTo": "magnet",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "lamp-house3",
+      "type": "lamp-house",
+      "placement": {
+        "relativeTo": "magnet",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "节能夜跑灯",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

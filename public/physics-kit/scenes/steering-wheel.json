@@ -1,0 +1,36 @@
+{
+  "id": "steering-wheel",
+  "title": "汽车方向盘",
+  "category": "力学与运动",
+  "description": "较大的转动半径可增大力矩。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "wheel",
+      "type": "wheel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "person2",
+      "type": "person",
+      "placement": {
+        "relativeTo": "wheel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "汽车方向盘",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

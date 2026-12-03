@@ -1,0 +1,18 @@
+{
+  "ablation": "none",
+  "batch_size": 8192,
+  "d_model": 128,
+  "device": "cuda",
+  "dropout": 0.1,
+  "epochs": 30,
+  "feature_mode": "semantic",
+  "history_length": 40,
+  "history_scope": "prefix",
+  "learning_rate": 0.0003,
+  "num_workers": 32,
+  "patience": 5,
+  "retrieval": "hybrid",
+  "seed": 42,
+  "split": "cold",
+  "weight_decay": 0.0001
+}

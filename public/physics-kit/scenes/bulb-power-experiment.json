@@ -1,0 +1,66 @@
+{
+  "id": "bulb-power-experiment",
+  "title": "测量小灯泡电功率",
+  "category": "实验操作",
+  "description": "调节滑动变阻器，测量小灯泡两端电压和通过电流。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "battery",
+      "type": "battery",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "rheostat2",
+      "type": "rheostat",
+      "placement": {
+        "relativeTo": "battery",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "lamp3",
+      "type": "lamp",
+      "placement": {
+        "relativeTo": "battery",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "meter4",
+      "type": "meter",
+      "placement": {
+        "relativeTo": "battery",
+        "relation": "above",
+        "gap": 145,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "meter5",
+      "type": "meter",
+      "placement": {
+        "relativeTo": "battery",
+        "relation": "below",
+        "gap": 145,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "测量小灯泡电功率",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "sonar-ranging",
+  "title": "回声测距/声呐/倒车雷达",
+  "category": "光、热与声",
+  "description": "通过发射与接收回声的往返时间估计距离。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "speaker",
+      "type": "speaker",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "car2",
+      "type": "car",
+      "placement": {
+        "relativeTo": "speaker",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "wave3",
+      "type": "wave",
+      "placement": {
+        "relativeTo": "speaker",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "回声测距/声呐/倒车雷达",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

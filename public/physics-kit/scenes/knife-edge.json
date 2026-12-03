@@ -1,0 +1,46 @@
+{
+  "id": "knife-edge",
+  "title": "菜刀磨刃：减小受力面积",
+  "category": "力学与运动",
+  "description": "刀刃变锋利后，接触面积减小、压强增大。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "lever",
+      "type": "lever",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "block2",
+      "type": "block",
+      "placement": {
+        "relativeTo": "lever",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "菜刀磨刃：减小受力面积",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "forces": [
+    {
+      "on": "lever",
+      "anchor": "bottom",
+      "type": "gravity",
+      "label": "F压",
+      "length": 55,
+      "color": "#d94c4c"
+    }
+  ]
+}

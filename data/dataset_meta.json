@@ -1,0 +1,11 @@
+{
+  "format_version": 1,
+  "source": "precomputed-from-events",
+  "num_items": 2510,
+  "num_users": 13926,
+  "min_timestamp": 1588291418,
+  "max_timestamp": 1607918170,
+  "num_events": 897229,
+  "positive_rate": 0.815559,
+  "note": "运行时只需 global_stats.npy；学生历史由 Memory 增量累积，冷启动为空。"
+}

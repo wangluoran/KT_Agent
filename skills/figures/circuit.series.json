@@ -1,0 +1,15 @@
+{
+  "id": "circuit.series",
+  "label": "串联电路",
+  "kind": "circuit",
+  "mode": "series",
+  "keywords": ["串联", "串联电路", "串联电阻"],
+  "when": "两个电阻首尾相接，只有一条电流路径；适合讲串联电流处处相等、总电阻相加。",
+  "params": {
+    "r1": {"type": "number", "default": 10, "min": 1, "max": 10000, "label": "R1 阻值（Ω）"},
+    "r2": {"type": "number", "default": 20, "min": 1, "max": 10000, "label": "R2 阻值（Ω）"},
+    "voltage": {"type": "number", "default": 6, "min": 0.5, "max": 220, "label": "电源电压（V）"}
+  },
+  "example": {"r1": 10, "r2": 20, "voltage": 6},
+  "checks": ["只有一条闭合回路", "两个电阻串联", "电源与电阻连接完整"]
+}

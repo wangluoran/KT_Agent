@@ -1,0 +1,3127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初中物理 · 学习空间</title>
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<script src="/vendor/katex/katex.min.js"></script>
+<script src="/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="/math-render.js"></script>
+<style>
+  :root{
+    --bg:#f2eedf; --surface:#fbf9f1; --sunken:#ebe7d8; --sunken-2:#e2ddcc;
+    --ink:#292b25; --ink-2:#5f6258; --ink-3:#88897e;
+    --line:#e2dece; --line-2:#d1cbb8;
+    --brand:#175d55; --brand-2:#0f4a43; --brand-soft:#e6f0ed;
+    --accent:#9a5b2a; --accent-soft:#f6ece2;
+    --ok:#2c7a58; --ok-soft:#e7f3ec;
+    --warn:#a9711c; --warn-soft:#f8f0df;
+    --bad:#a93b30; --bad-soft:#f8e9e7;
+    --g:#a93b30; --n:#2f6f9f; --p:#2c7a58; --gd:#8a6d3b; --ng:#5b6b8a;
+    --r:12px; --r-lg:18px;
+    --sh:0 1px 2px rgba(25,26,28,.04), 0 12px 32px rgba(25,26,28,.06);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+  .hidden{display:none!important}
+  .muted{color:var(--ink-2)} .faint{color:var(--ink-3)}
+  .small{font-size:13.5px} .tiny{font-size:12px}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+  .app{display:flex;min-height:100vh;width:100%;max-width:100vw;overflow-x:hidden}
+  /* ── 侧栏 ── */
+  .rail{width:236px;flex:none;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:30}
+  .rail .brand{display:flex;align-items:center;gap:10px;padding:20px 18px 16px}
+  .mark{width:32px;height:32px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;letter-spacing:-.02em}
+  .brand .name{font-weight:650;letter-spacing:-.01em}
+  .brand .sub{font-size:11px;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
+  .rail nav{padding:6px 10px;display:flex;flex-direction:column;gap:2px}
+  .rail nav .grp{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:16px 10px 6px;font-weight:600}
+  .rlink{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;color:var(--ink-2);text-decoration:none;font-size:14px;min-height:42px;border:1px solid transparent}
+  .rlink:hover{background:var(--sunken)}
+  .rlink.active{background:var(--brand-soft);color:var(--brand-2);font-weight:600}
+  .rlink .ic{width:18px;height:18px;flex:none;opacity:.75}
+  .rlink.active .ic{opacity:1}
+  .rlink .badge{margin-left:auto;font-size:11px;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:999px;font-weight:600}
+  .rail .foot{margin-top:auto;padding:14px;border-top:1px solid var(--line)}
+  .me{display:flex;align-items:center;gap:10px}
+  .avatar{width:30px;height:30px;border-radius:50%;background:var(--sunken-2);display:grid;place-items:center;font-size:13px;font-weight:650;color:var(--ink-2)}
+  .me .nm{font-size:13px;font-weight:600;line-height:1.3}
+  .me .rl{font-size:11px;color:var(--ink-3)}
+
+  /* ── 主区 ── */
+  .main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .topbar{height:60px;flex:none;display:flex;align-items:center;gap:14px;padding:0 26px;border-bottom:1px solid var(--line);background:rgba(245,244,240,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+  .crumb{font-size:13px;color:var(--ink-3)}
+  .crumb b{color:var(--ink);font-weight:600}
+  .topbar .sp{flex:1}
+  .content{flex:1;min-height:0;overflow-y:auto}
+  .page{max-width:1000px;margin:0 auto;padding:30px 28px 90px}
+  .page.wide{max-width:1120px}
+
+  h1{font-size:29px;line-height:1.25;letter-spacing:-.02em;margin:0 0 6px;font-weight:680}
+  h2{font-size:20px;line-height:1.35;letter-spacing:-.01em;margin:0 0 14px;font-weight:650}
+  h3{font-size:15.5px;margin:0 0 10px;font-weight:650}
+  p{margin:0 0 13px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line-2);background:var(--surface);padding:8px 15px;border-radius:10px;min-height:38px;font-size:14px;transition:.15s;white-space:nowrap}
+  .btn:hover{border-color:var(--brand);color:var(--brand-2)}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:var(--brand-2);color:#fff}
+  .btn.ghost{border-color:transparent;background:transparent;color:var(--ink-2)}
+  .btn.ghost:hover{background:var(--sunken);color:var(--ink)}
+  .btn.sm{min-height:32px;padding:5px 11px;font-size:13px;border-radius:9px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh);padding:22px 24px}
+  .card.flat{box-shadow:none}
+  .row{display:flex;align-items:center;gap:12px}
+  .row.between{justify-content:space-between}
+  .row.wrap{flex-wrap:wrap}
+  .col{display:flex;flex-direction:column;gap:12px}
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:1.5fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .divider{height:1px;background:var(--line);margin:16px 0}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:2px 9px;border-radius:999px;background:var(--sunken);color:var(--ink-2);border:1px solid transparent;font-weight:600}
+  .pill.ok{background:var(--ok-soft);color:var(--ok)}
+  .pill.warn{background:var(--warn-soft);color:var(--warn)}
+  .pill.bad{background:var(--bad-soft);color:var(--bad)}
+  .pill.brand{background:var(--brand-soft);color:var(--brand-2)}
+  .pill.ghost{background:transparent;border-color:var(--line);color:var(--ink-3);font-weight:500}
+
+  /* 首页 */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 0%,#fbfaf7 55%,#f3f6f4 100%);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh);padding:26px 28px}
+  .hero::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(23,93,85,.10),transparent 65%)}
+  .hero .kicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:700;margin-bottom:10px}
+  .hero h1{margin-bottom:8px}
+  .hero .lead{color:var(--ink-2);max-width:56ch;margin-bottom:18px}
+  .pbar{height:7px;border-radius:999px;background:var(--sunken-2);overflow:hidden}
+  .pbar>i{display:block;height:100%;background:var(--brand);border-radius:999px;transition:width .3s}
+  .unit-row{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+  .unit-row:first-child{border-top:0;padding-top:0}
+  .unit-row .idx{width:26px;height:26px;flex:none;border-radius:8px;background:var(--sunken);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink-2)}
+  .unit-row .grow{flex:1;min-width:0}
+  .quick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);transition:.15s}
+  .quick:hover{border-color:var(--brand);background:#fcfdfc}
+  .quick .qi{width:36px;height:36px;flex:none;border-radius:10px;background:var(--brand-soft);color:var(--brand-2);display:grid;place-items:center}
+  .quick b{display:block;font-size:14px;font-weight:640}
+  .quick span{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.45}
+
+  /* 课堂 */
+  .classroom{display:flex;min-height:calc(100vh - 60px)}
+  .lesson-nav{width:220px;flex:none;border-right:1px solid var(--line);background:var(--surface);padding:18px 10px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+  .lesson-nav .hd{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding:0 10px 8px;font-weight:600}
+  .lnav{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:10px;color:var(--ink-2);font-size:13px;line-height:1.45;min-height:40px;border:1px solid transparent;width:100%;text-align:left;background:none}
+  .lnav:hover{background:var(--sunken)}
+  .lnav.active{background:var(--brand-soft);color:var(--brand-2);font-weight:600;border-color:#d5e6e2}
+  .lnav .num{width:19px;height:19px;flex:none;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:10.5px;color:var(--ink-3);margin-top:1px}
+  .lnav.active .num{border-color:var(--brand);color:var(--brand);background:#fff}
+  .lnav.done .num{background:var(--ok);border-color:var(--ok);color:#fff}
+  .lesson-body{flex:1;min-width:0;display:flex;flex-direction:column}
+  .lesson-scroll{flex:1;overflow-y:auto;padding:30px 34px 24px}
+  .paper{max-width:680px;margin:0 auto}
+  .paper h2{font-size:22px;margin-bottom:16px}
+  .paper p{font-size:15.5px}
+  .bullets{margin:0 0 14px;padding-left:22px}
+  .bullets li{margin:5px 0;font-size:15.5px}
+  .callout{border-radius:var(--r);padding:13px 16px;margin:0 0 16px;font-size:14.5px;border-left:3px solid var(--brand);background:var(--brand-soft);color:var(--brand-2)}
+  .callout.tip{border-left-color:var(--warn);background:var(--warn-soft);color:#7a5210}
+  .callout.warn{border-left-color:var(--bad);background:var(--bad-soft);color:#7d2a22}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}
+  .cmp .c{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--surface)}
+  .cmp h4{margin:0 0 8px;font-size:13.5px;font-weight:650}
+  .cmp .note{margin-top:8px;font-size:12.5px;color:var(--ink-2)}
+  .stepx{border-left:2px solid var(--brand);padding:2px 0 14px 15px;margin-left:3px}
+  .stepx:last-child{padding-bottom:0}
+  .stepx .st{font-weight:640;font-size:13.5px;margin-bottom:2px}
+  .stepx .sx{font-size:14px;color:var(--ink-2)}
+  .taskbar{flex:none;border-top:1px solid var(--line);background:var(--surface);padding:11px 22px;display:flex;align-items:center;gap:12px}
+  .taskbar .pos{flex:1;text-align:center;font-size:12.5px;color:var(--ink-3)}
+  .help{width:310px;flex:none;border-left:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;position:sticky;top:60px;height:calc(100vh - 60px)}
+  .help .hh{padding:15px 18px;border-bottom:1px solid var(--line);font-weight:650;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
+  .help .hb{flex:1;overflow-y:auto;padding:16px 18px}
+
+  /* 活动 */
+  .activity{border:1px solid var(--line);border-radius:var(--r);background:var(--sunken);padding:14px;margin:0 0 14px}
+  .activity .canvas{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .activity svg{display:block;width:100%;height:auto}
+  .obj{cursor:pointer}
+  .obj rect{fill:#fff;stroke:var(--line-2);stroke-width:1.5;transition:.12s}
+  .obj.sel rect{stroke:var(--brand);stroke-width:2.5;fill:var(--brand-soft)}
+  .obj .cap{font-size:12.5px;fill:var(--ink-2);font-weight:600}
+  .obj.sel .cap{fill:var(--brand-2)}
+  .palette{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+  .fbtn{display:flex;flex-direction:column;align-items:flex-start;gap:0;border:1px solid var(--line-2);background:var(--surface);border-radius:9px;padding:6px 10px;font-size:12px;min-height:42px;line-height:1.35}
+  .fbtn b{font-size:12.5px;font-weight:640}
+  .fbtn span{color:var(--ink-3);font-size:11px}
+  .fbtn.on{border-color:var(--brand);background:var(--brand-soft)}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+
+  /* 题目 */
+  .qbox{border:1px solid var(--line);border-radius:var(--r);padding:15px 17px;margin:0 0 14px;background:var(--surface)}
+  .qstem{font-size:15px;margin-bottom:10px;line-height:1.65}
+  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:10px 13px;margin:7px 0;min-height:42px;font-size:14px;transition:.12s}
+  .opt:hover:not(:disabled){border-color:var(--brand);background:#fcfdfc}
+  .opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+  .opt.right{border-color:var(--ok);background:var(--ok-soft)}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opt:disabled{cursor:default}
+  .fb{border-radius:10px;padding:11px 13px;font-size:13.5px;margin-top:9px;line-height:1.6}
+  .fb.ok{background:var(--ok-soft);color:#1c5c40}
+  .fb.bad{background:var(--bad-soft);color:#7d2a22}
+  .fb.wait{background:var(--sunken);color:var(--ink-2)}
+  .fb.warn{background:var(--warn-soft);color:#7a5210}
+
+  /* 闯关 */
+  .module{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);margin-bottom:14px;overflow:hidden}
+  .module>summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;align-items:center;gap:12px}
+  .module>summary::-webkit-details-marker{display:none}
+  .module>summary:hover{background:#fcfcfa}
+  .module .mt{font-weight:640;font-size:14.5px;flex:1}
+  .module .body{padding:0 18px 16px;border-top:1px solid var(--line)}
+  .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px;margin-top:12px}
+  .cbtn{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;min-height:58px;transition:.12s}
+  .cbtn:hover{border-color:var(--brand)}
+  .cbtn.sel{border-color:var(--brand);background:var(--brand-soft)}
+  .cbtn .cn{font-size:13px;font-weight:600;line-height:1.4;margin-bottom:5px}
+  .cbtn .cm{height:4px;border-radius:999px;background:var(--sunken-2);overflow:hidden}
+  .cbtn .cm>i{display:block;height:100%;background:var(--brand)}
+  .cbtn .meta{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-top:4px}
+
+  /* 对话 */
+  .tutor{display:flex;height:calc(100vh - 60px)}
+  .sessions{width:230px;flex:none;border-right:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column}
+  .sessions .hd{padding:14px;border-bottom:1px solid var(--line)}
+  .slist{flex:1;overflow-y:auto;padding:8px}
+  .sitem{width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:9px;padding:9px 10px;font-size:13px;color:var(--ink-2);min-height:40px}
+  .sitem:hover{background:var(--sunken)}
+  .sitem.active{background:var(--brand-soft);color:var(--brand-2);font-weight:600}
+  .chat{flex:1;min-width:0;display:flex;flex-direction:column}
+  .msgs{flex:1;overflow-y:auto;padding:26px 30px}
+  .msg{max-width:760px;margin:0 auto 18px}
+  .msg .who{font-size:11.5px;color:var(--ink-3);margin-bottom:5px;font-weight:600;letter-spacing:.04em}
+  .bubble{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+  .msg.user .bubble{background:var(--brand-soft);border-color:#d3e5e1;color:var(--brand-2)}
+  .msg.sys .bubble{background:var(--sunken);border-color:transparent;color:var(--ink-2);font-size:13.5px}
+  .composer{flex:none;border-top:1px solid var(--line);background:var(--surface);padding:14px 22px 18px}
+  .composer .inner{max-width:780px;margin:0 auto}
+  .inputwrap{border:1px solid var(--line-2);border-radius:14px;background:var(--surface);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+  .inputwrap:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,93,85,.08)}
+  .inputwrap textarea{border:0;outline:0;resize:none;min-height:46px;max-height:180px;background:transparent;font-size:14.5px;line-height:1.6}
+  .inputwrap .tools{display:flex;align-items:center;gap:8px}
+  .toolbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 9px;font-size:12.5px;color:var(--ink-2);min-height:32px}
+  .toolbtn:hover{border-color:var(--brand);color:var(--brand-2)}
+  .quickp{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+  .qp{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ink-2);min-height:32px}
+  .qp:hover{border-color:var(--brand);color:var(--brand-2)}
+  .typing{display:inline-flex;gap:3px;align-items:center}
+  .typing i{width:5px;height:5px;border-radius:50%;background:var(--ink-3);animation:tp 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes tp{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+
+  /* 我的 */
+  .stat{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:15px 17px}
+  .stat .k{font-size:11.5px;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .stat .v{font-size:23px;font-weight:680;letter-spacing:-.02em;margin-top:4px}
+  .krow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+  .krow:first-child{border-top:0}
+  .krow .kn{flex:1;min-width:0;font-size:13.5px}
+  .kbar{width:110px;height:6px;border-radius:999px;background:var(--sunken-2);overflow:hidden;flex:none}
+  .kbar>i{display:block;height:100%;background:var(--brand)}
+
+  /* 空 / 骨架 */
+  .empty{border:1px dashed var(--line-2);border-radius:var(--r);padding:26px;text-align:center;color:var(--ink-2);background:var(--surface)}
+  .sk{background:linear-gradient(90deg,var(--sunken),#f3f2ee,var(--sunken));background-size:200% 100%;animation:sk 1.2s infinite;border-radius:8px;height:13px;margin:9px 0}
+  @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  @media (prefers-reduced-motion:reduce){.sk,.typing i{animation:none}}
+
+  /* 登录 */
+  .login{position:fixed;inset:0;background:linear-gradient(140deg,#f6f2e7,#ece7d8);display:grid;place-items:center;z-index:90;padding:20px}
+  .login .card{width:min(380px,94vw);padding:28px}
+  .login h1{font-size:24px}
+  .field{margin-top:12px}
+  .field label{display:block;font-size:12px;color:var(--ink-3);margin-bottom:5px;font-weight:600}
+  .field input{width:100%;padding:10px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);font-size:14.5px}
+  .field input:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,93,85,.08)}
+
+  /* 弹层 */
+  .modal{position:fixed;inset:0;background:rgba(25,26,28,.42);z-index:80;display:grid;place-items:center;padding:20px}
+  .modal .card{width:min(560px,95vw);max-height:88vh;overflow:auto}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#191a1c;color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;z-index:95;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+  #toast.show{opacity:1}
+  .drop{border:1.5px dashed var(--line-2);border-radius:var(--r);padding:22px;text-align:center;color:var(--ink-2);background:var(--sunken);cursor:pointer}
+  .drop:hover{border-color:var(--brand);color:var(--brand-2)}
+
+  /* 响应式 */
+  .only-m{display:none}
+  @media(max-width:1080px){
+    .rail{width:74px}
+    .rail .brand .name,.rail .brand .sub,.rlink span.lbl,.rail .foot .nm,.rail .foot .rl,.rail nav .grp{display:none}
+    .rail .brand{justify-content:center;padding:18px 0 14px}
+    .rlink{justify-content:center;padding:10px 0}
+    .rlink .badge{display:none}
+    .rail .foot{display:flex;justify-content:center}
+    .help{display:none}
+  }
+  @media(max-width:900px){
+    .g2,.g3{grid-template-columns:1fr}
+    .lesson-nav{display:none}
+    .only-m{display:inline-flex}
+    .page{padding:22px 18px 90px}
+    .lesson-scroll{padding:20px 18px}
+    .tutor{height:auto;flex-direction:column}
+    .sessions{width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+    .slist{max-height:150px}
+    .msgs{padding:18px 14px}
+    .composer{padding:12px 14px 16px}
+    .cmp{grid-template-columns:1fr}
+    .topbar{padding:0 14px;gap:8px}
+  }
+  @media(max-width:620px){
+    .rail{display:none}
+    .topbar{height:54px}
+    .hero{padding:20px}
+    h1{font-size:24px}
+    .quick{padding:11px}
+  }
+</style>
+<style>
+/* ═══════════════ 视觉升级 v2 · 对齐 OpenMAIC 设计令牌 ═══════════════ */
+:root{
+  --bg:#f2eedf; --surface:#fbf9f1; --sunken:#ebe7d8; --sunken-2:#e2ddcc;
+  --ink:#292b25; --ink-2:#5f6258; --ink-3:#88897e;
+  --line:#e2dece; --line-2:#d1cbb8;
+  --brand:#176451; --brand-2:#0f4a3d; --brand-soft:#e6f0ed;
+  --accent:#9a5b2a; --accent-soft:#f6ece2;
+  --ok:#0f9d58; --ok-soft:#e8f7ef;
+  --warn:#b45309; --warn-soft:#fdf3e3;
+  --bad:#dc2626; --bad-soft:#fdeaea;
+  --g:#e0453b; --n:#2f6fd0; --p:#0f9d58; --gd:#a1620d; --ng:#5b6b8a;
+  --r:12px; --r-lg:16px;
+  --sh:0 1px 2px rgba(23,23,23,.05), 0 18px 44px -22px rgba(23,23,23,.18);
+  --sh-sm:0 1px 2px rgba(23,23,23,.05), 0 8px 22px -14px rgba(23,23,23,.14);
+  --grad:linear-gradient(135deg,#176451,#32725d);
+  --grad-soft:linear-gradient(135deg,#e6f0ed,#f3f5ef);
+}
+html,body{height:100%;max-width:100%;overflow-x:hidden}
+body{
+  background:var(--bg);
+  font-size:15px; line-height:1.72; letter-spacing:-.003em;
+  font-family:'Inter','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+}
+*{scrollbar-width:thin;scrollbar-color:#d4d4d4 transparent}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:#d4d4d4;border-radius:99px;border:3px solid transparent;background-clip:content-box}
+*::-webkit-scrollbar-thumb:hover{background:#bdbdbd;background-clip:content-box}
+h1{font-size:31px;font-weight:730;letter-spacing:-.028em}
+h2{font-size:21px;font-weight:690;letter-spacing:-.02em}
+h3{font-size:16px;font-weight:660}
+
+/* 侧栏 —— 近似 OpenMAIC sidebar（#fafafa 浅灰面） */
+.rail{width:244px;background:#fbf9f1;border-right:1px solid var(--line)}
+.rail .brand{padding:22px 18px 16px}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;box-shadow:0 6px 16px -8px rgba(23,100,81,.38);font-size:16px}
+.brand .name{font-weight:700;font-size:15.5px}
+.brand .sub{font-size:10px;letter-spacing:.16em;color:var(--brand);font-weight:700;opacity:.85}
+.rail nav{padding:8px 12px;gap:2px}
+.rail nav .grp{color:var(--ink-3);font-size:10px;letter-spacing:.16em;padding:16px 12px 7px}
+.rlink{border-radius:10px;padding:10px 12px;color:var(--ink-2);min-height:44px;transition:background .15s,color .15s}
+.rlink:hover{background:#f0f0f0}
+.rlink.active{background:var(--brand-soft);color:var(--brand);font-weight:640}
+.rlink.active .ic{color:var(--brand)}
+.rlink .badge{background:var(--brand);color:#fff;border:0}
+#railLessons .rlink{min-width:0}
+.rlink span.lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rail-empty{color:var(--ink-3);font-size:12px;padding:8px 12px 4px;line-height:1.55}
+.rail .foot{background:transparent;border-top:1px solid var(--line)}
+.avatar{background:var(--brand);color:#fff;font-weight:700}
+
+/* 顶栏 */
+.topbar{height:64px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 28px}
+.crumb{font-size:13px;color:var(--ink-3);font-weight:500}
+.crumb b{font-weight:650}
+.page{padding:34px 30px 96px}
+.page.wide{max-width:1160px}
+
+/* 按钮 */
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:40px;font-weight:560;transition:border-color .15s,box-shadow .15s,background .15s;box-shadow:0 1px 2px rgba(23,23,23,.05)}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn:active{transform:translateY(0);background:#fafafa}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 1px 2px rgba(23,100,81,.22)}
+.btn.primary:hover{color:#fff;background:var(--brand-2);border-color:var(--brand-2)}
+.btn.ghost{border-color:transparent;background:transparent;box-shadow:none}
+.btn.ghost:hover{background:#f0f0f0;color:var(--ink)}
+.btn.sm{min-height:34px;border-radius:9px;font-weight:540}
+
+/* 卡片 —— OpenMAIC card：白底 + 1px 中性边框 + 极轻投影 */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 1px 3px rgba(23,23,23,.04);padding:24px 26px}
+.card.flat{box-shadow:none}
+
+/* 标签 */
+.pill{border-radius:7px;font-weight:600;letter-spacing:.01em;padding:3px 10px;font-size:11.5px}
+.pill.brand{background:var(--brand-soft);color:var(--brand)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.ghost{background:#fafafa;border:1px solid var(--line);color:var(--ink-2)}
+
+/* 首页 Hero */
+.hero{background:linear-gradient(135deg,#fff 0%,#faf8fe 55%,#f4eefb 100%);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 3px rgba(23,23,23,.04);padding:32px 34px}
+.hero::after{right:-70px;top:-90px;width:320px;height:320px;background:radial-gradient(circle at 40% 40%,rgba(23,100,81,.13),transparent 62%)}
+.hero .kicker{color:var(--brand);letter-spacing:.16em;font-size:11px;display:inline-flex;align-items:center;gap:7px}
+.hero .kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(23,100,81,.12)}
+.hero h1{margin-bottom:10px}
+.hero .lead{color:var(--ink-2);max-width:58ch;margin-bottom:20px;font-size:15.5px}
+.pbar{height:8px;background:#efefef}
+.pbar>i{background:var(--brand)}
+.unit-row{border-top:1px solid var(--line);padding:15px 0}
+.unit-row .idx{width:28px;height:28px;border-radius:9px;background:var(--brand-soft);color:var(--brand);font-weight:700}
+.quick{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(23,23,23,.04);transition:border-color .15s,box-shadow .15s}
+.quick:hover{border-color:rgba(23,100,81,.45);box-shadow:0 6px 18px -10px rgba(23,100,81,.28)}
+.quick .qi{background:var(--brand-soft);color:var(--brand);border-radius:10px}
+
+/* 课堂 */
+.lesson-nav{background:#fafafa;border-right:1px solid var(--line)}
+.lnav{border-radius:10px;min-height:44px;transition:background .15s}
+.lnav.active{background:var(--brand-soft);color:var(--brand);border-color:transparent;font-weight:620}
+.lnav.active .num{border-color:var(--brand);color:var(--brand);background:#fff}
+.lnav.done .num{background:var(--ok);border-color:var(--ok)}
+.lesson-scroll{padding:34px 40px 26px}
+.paper{max-width:700px}
+.paper h2{font-size:23px;margin-bottom:18px}
+.paper p{font-size:16px;line-height:1.8}
+.callout{border-left:0;border-radius:12px;padding:15px 18px;background:var(--brand-soft);color:var(--brand-2);box-shadow:inset 3px 0 0 var(--brand);font-size:15px}
+.callout.tip{box-shadow:inset 3px 0 0 var(--warn);background:var(--warn-soft);color:#8a4b0a}
+.callout.warn{box-shadow:inset 3px 0 0 var(--bad);background:var(--bad-soft);color:#a02020}
+.cmp .c{border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(23,23,23,.04);border:1px solid var(--line);padding:16px}
+.cmp h4{font-size:13.5px;color:var(--brand)}
+.stepx{border-left:2px solid var(--brand);padding-left:17px}
+.stepx .st{color:var(--ink);font-weight:660}
+.taskbar{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 24px}
+.help{background:#fafafa;border-left:1px solid var(--line)}
+.help .hh{background:transparent;font-weight:640}
+
+/* 受力图活动 */
+.activity{border:1px solid var(--line);border-radius:14px;background:#fafafa;padding:15px}
+.activity .canvas{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(23,23,23,.05)}
+.obj.sel rect{stroke:var(--brand);fill:var(--brand-soft)}
+.fbtn{border-radius:10px;background:#fff;border:1px solid var(--line);transition:border-color .15s,box-shadow .15s}
+.fbtn:hover{box-shadow:0 2px 8px -2px rgba(23,23,23,.15)}
+.fbtn.on{border-color:var(--brand);background:var(--brand-soft)}
+
+/* 题目 */
+.qbox{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(23,23,23,.04);padding:18px 20px}
+.qstem{font-size:15.5px;line-height:1.7}
+.opt{border:1px solid var(--line);border-radius:11px;min-height:46px;padding:11px 14px;transition:border-color .15s,background .15s;background:#fff}
+.opt:hover:not(:disabled){border-color:rgba(23,100,81,.55);background:#f2f7f3}
+.opt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:12px;padding:13px 15px;font-size:14px}
+
+/* 闯关 */
+.module{border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(23,23,23,.04)}
+.module>summary{padding:16px 20px}
+.module>summary:hover{background:#fbfbfa}
+.cbtn{border-radius:12px;border:1px solid var(--line);background:#fff;min-height:62px;transition:border-color .15s,box-shadow .15s}
+.cbtn:hover{box-shadow:0 4px 14px -8px rgba(23,23,23,.25);border-color:rgba(23,100,81,.4)}
+.cbtn.sel{border-color:var(--brand);background:var(--brand-soft)}
+.cbtn .cm{height:5px;background:#efefef}
+.cbtn .cm>i{background:var(--grad)}
+
+/* 对话 */
+.tutor{background:#fff}
+.sessions{background:#fafafa;border-right:1px solid var(--line)}
+.sitem{border-radius:10px;min-height:42px;transition:background .15s,color .15s}
+.sitem.active{background:var(--brand-soft);color:var(--brand);font-weight:620}
+.msgs{padding:30px 34px}
+.msg{max-width:780px}
+.msg .who{font-size:11px;letter-spacing:.06em;color:var(--brand);font-weight:650;text-transform:uppercase;opacity:.8}
+.bubble{border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 3px rgba(23,23,23,.05);padding:15px 18px;font-size:15px}
+.msg.user .bubble{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 14px -6px rgba(23,100,81,.36)}
+.msg.user .who{color:var(--ink-3)}
+.msg.sys .bubble{background:#fafafa;border-color:transparent;padding:9px 14px;border-radius:10px;font-size:13px;box-shadow:none}
+.composer{background:#fff;border-top:1px solid var(--line)}
+.inputwrap{border:1px solid var(--line-2);border-radius:16px;background:#fff;box-shadow:0 1px 3px rgba(23,23,23,.06)}
+.inputwrap:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,100,81,.12)}
+.toolbtn{border-radius:9px;min-height:34px}
+.toolbtn:hover{border-color:var(--brand);color:var(--brand);background:#fbf7ff}
+.qp{border-radius:999px;min-height:34px;background:#fff;box-shadow:0 1px 2px rgba(23,23,23,.05);transition:border-color .15s}
+.qp:hover{border-color:rgba(23,100,81,.5);color:var(--brand)}
+
+/* 我的 */
+.stat{border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 3px rgba(23,23,23,.04);padding:18px 20px}
+.stat .k{color:var(--brand);opacity:.85;letter-spacing:.09em}
+.stat .v{font-size:26px;font-weight:730;margin-top:5px;letter-spacing:-.03em}
+.kbar{height:7px;background:#efefef}
+.kbar>i{background:var(--grad)}
+
+/* 空态 / 骨架 */
+.empty{border:1.5px dashed var(--line-2);border-radius:14px;background:#fafafa;padding:30px;color:var(--ink-2)}
+.sk{background:linear-gradient(90deg,#efefef,#f7f7f7,#efefef);border-radius:9px}
+
+/* 登录 */
+.login{background:#f2eedf}
+.login .card{width:min(400px,94vw);padding:34px 32px;border-radius:18px}
+.login h1{color:var(--ink)}
+.field input{border:1px solid var(--line-2);border-radius:10px;background:#fff;min-height:44px;transition:border-color .15s,box-shadow .15s}
+.field input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,100,81,.12)}
+
+/* 弹层 */
+.modal{background:rgba(23,23,23,.4);backdrop-filter:blur(3px)}
+.modal .card{box-shadow:0 30px 70px -25px rgba(23,23,23,.45);border-radius:18px}
+#toast{background:rgba(23,23,23,.92);backdrop-filter:blur(8px);border-radius:10px;padding:11px 18px;font-weight:540;box-shadow:0 12px 30px -12px rgba(23,23,23,.5)}
+.drop{border:1.5px dashed var(--line-2);border-radius:14px;background:#fafafa;padding:26px;transition:border-color .15s,background .15s}
+.drop:hover{border-color:var(--brand);color:var(--brand)}
+.divider{background:var(--line)}
+
+/* 对话内 Markdown */
+.bubble p{margin:0 0 10px}
+.bubble p:last-child{margin-bottom:0}
+.bubble h1,.bubble h2,.bubble h3,.bubble h4{margin:14px 0 8px;font-size:15.5px;font-weight:700;line-height:1.4}
+.bubble h1{font-size:18px}.bubble h2{font-size:16.5px}
+.bubble ul,.bubble ol{margin:8px 0 12px;padding-left:22px}
+.bubble li{margin:4px 0}
+.bubble strong{font-weight:700}
+.bubble code{background:rgba(23,100,81,.09);color:#0f5a46;padding:1px 6px;border-radius:5px;font-family:var(--mono);font-size:13px}
+.bubble pre{background:#171717;color:#f5f5f5;padding:13px 15px;border-radius:11px;overflow:auto;margin:10px 0}
+.bubble pre code{background:none;color:inherit;padding:0}
+.bubble table{border-collapse:collapse;margin:10px 0;font-size:13.5px;display:block;overflow-x:auto;max-width:100%}
+.bubble th,.bubble td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}
+.bubble th{background:#fafafa;font-weight:650;white-space:nowrap}
+.bubble blockquote{border-left:3px solid var(--brand);margin:8px 0;padding:2px 0 2px 12px;color:var(--ink-2)}
+.bubble hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+.msg.user .bubble code{background:rgba(255,255,255,.22);color:#fff}
+.msg.user .bubble blockquote{border-left-color:rgba(255,255,255,.5);color:rgba(255,255,255,.9)}
+
+/* 响应式微调 */
+@media(max-width:1080px){.rail{width:78px}}
+
+/* ═══════════════ OpenMAIC 工作台布局重构 ═══════════════ */
+.is-home .rail,.is-home .topbar{display:none}
+.is-home .main{width:100%}
+.is-home .content{overflow-y:auto;background:linear-gradient(180deg,#f5f1e5 0%,#eee9da 100%)}
+.is-home #v-home{display:flex!important;min-height:100%;align-items:center;justify-content:center;padding:50px 24px 66px}
+.is-home #v-home .hero,.is-home #v-home>.grid{display:none}
+.open-home{width:min(1040px,100%);margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.home-topline{width:100%;display:flex;justify-content:flex-end;align-items:center;margin-bottom:40px}
+.home-eyebrow{font-size:11px;letter-spacing:.16em;color:#737373;font-weight:650}
+.home-lockup{text-align:center;margin-bottom:28px}
+.home-logo{width:58px;height:58px;margin:0 auto 18px;border-radius:17px;background:var(--brand);display:grid;place-items:center;color:#fff;font-size:27px;font-weight:750;box-shadow:0 14px 32px -14px rgba(23,100,81,.48)}
+.home-lockup h1{font-size:clamp(28px,4vw,42px);line-height:1.18;letter-spacing:-.045em;margin:0 0 13px;color:#171717;font-weight:650}
+.home-lockup p{color:#737373;margin:0;font-size:15px}
+.home-composer{width:100%;border:1px solid #dedee5;background:rgba(255,255,255,.9);border-radius:18px;box-shadow:0 18px 50px -28px rgba(23,23,23,.28);padding:18px 20px 14px;transition:border-color .18s,box-shadow .18s}
+.home-composer:focus-within{border-color:rgba(23,100,81,.55);box-shadow:0 0 0 4px rgba(23,100,81,.09),0 22px 52px -28px rgba(23,100,81,.28)}
+.home-composer textarea{width:100%;min-height:112px;resize:none;border:0;outline:0;background:transparent;color:#171717;font-size:16px;line-height:1.7;padding:3px 2px 15px}
+.home-composer textarea::placeholder{color:#a3a3a3}
+.home-composer-tools{display:flex;align-items:center;gap:8px;border-top:1px solid #f0f0f2;padding-top:12px}
+.home-tool{height:34px;border:1px solid #e5e5e5;border-radius:9px;background:#fff;padding:0 11px;color:#525252;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.home-tool:hover{border-color:var(--brand);color:var(--brand);background:#fbf7ff}
+.home-tool.primary{margin-left:auto;background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.home-tool.primary:hover{background:var(--brand-2);color:#fff}
+.home-shortcuts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 45px}
+.home-shortcut{border:1px solid #e4e4e8;background:rgba(255,255,255,.7);border-radius:999px;color:#525252;padding:7px 13px;font-size:12.5px;transition:border-color .15s,color .15s,background .15s}
+.home-shortcut:hover{border-color:rgba(23,100,81,.4);color:var(--brand);background:#fff}
+.home-bottom{width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.home-bottom .card{box-shadow:0 1px 3px rgba(23,23,23,.04)}
+.home-bottom .card h3{font-size:14px}
+.home-bottom .unit-row{padding:11px 0}
+.course-preview{width:110px;height:76px;flex:none;border-radius:10px;background:#f3effb;display:grid;place-items:center;overflow:hidden}
+.course-preview svg{width:110px;height:76px}
+.home-bottom .quick{box-shadow:none}
+.home-hidden{display:none!important}
+
+/* 辅导工作区：顶部会话行 + 独立滚动的聊天记录 + 贴底输入区 */
+.tutor{display:flex;flex-direction:column;width:100%;min-width:0;height:calc(100vh - 64px);background:#fff}
+.sessions{flex:none;width:100%;min-width:0;height:58px;display:flex;flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--line);background:#fff;padding:0 18px;box-sizing:border-box}
+.sessions .hd{flex:none;width:126px;padding:0 10px 0 0;border:0}
+.slist{flex:1;min-width:0;display:flex;align-items:center;gap:5px;overflow-x:auto;overflow-y:hidden;padding:0 4px;white-space:nowrap}
+.sitem{width:170px;min-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 11px}
+.chat{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#fcfcfd 100%)}
+.msgs{flex:1;min-height:0;min-width:0;width:100%;max-width:900px;margin:0 auto;padding:38px 34px 28px;overflow-y:auto;overflow-x:hidden}
+.msg{max-width:75%;margin:0 0 20px}
+.msg.user{margin-left:auto;text-align:right}
+.msg.sys{margin-left:auto;margin-right:auto;max-width:90%;text-align:center}
+.msg .who{margin-bottom:6px}
+.msg .bubble{width:fit-content;max-width:100%;box-sizing:border-box;box-shadow:none;border-color:#e8e8eb;word-wrap:break-word;overflow-wrap:anywhere;word-break:break-word}
+.msg.user .bubble{margin-left:auto}
+.composer{flex:none;width:100%;box-sizing:border-box;padding:14px 24px 18px}
+.composer .inner{width:100%;max-width:900px;margin:0 auto;box-sizing:border-box}
+.inputwrap{width:100%;box-sizing:border-box}
+.inputwrap textarea{width:100%;box-sizing:border-box}
+.quickp{justify-content:center}
+
+/* 辅导页锁定整屏高度：顶部导航与输入区固定，仅消息区滚动 */
+.app.is-tutor{height:100dvh;min-height:0;width:100%;max-width:100vw;overflow:hidden}
+.is-tutor .main{min-height:0;min-width:0}
+.is-tutor .content{flex:1;min-height:0;min-width:0;display:flex;overflow:hidden}
+.is-tutor #v-tutor{flex:1;min-width:0;min-height:0;display:flex}
+.is-tutor .tutor{height:100%;min-height:0;width:100%}
+
+@media(max-width:900px){
+  .is-home #v-home{padding:40px 16px 54px}
+  .home-topline{margin-bottom:38px}
+  .home-bottom{grid-template-columns:1fr}
+  .sessions{padding:0 10px}
+  .sessions .hd{width:108px}
+  .sitem{min-width:128px;width:128px}
+}
+@media(max-width:620px){
+  .home-lockup h1{font-size:29px}
+  .home-composer{padding:14px 15px 12px}
+  .home-composer textarea{min-height:96px}
+  .home-shortcuts{margin-bottom:30px}
+  .home-bottom{display:none}
+  .sessions{height:52px}
+  .msgs{padding:24px 14px 20px}
+  .msg{max-width:82%}
+  .composer{padding:10px 12px 14px}
+}
+
+/* ═══════════════ 深色主题 ═══════════════ */
+body.dark{
+  --bg:#151e18; --surface:#202b23; --sunken:#26342b; --sunken-2:#2e3d33;
+  --ink:#edf4ee; --ink-2:#c1cec3; --ink-3:#91a095;
+  --line:#35463a; --line-2:#485b4c;
+  --brand:#65a88b; --brand-2:#8ac4a7; --brand-soft:rgba(101,168,139,.18);
+  --accent:#dfa873; --accent-soft:rgba(223,168,115,.16);
+  --ok:#76bd91; --ok-soft:rgba(118,189,145,.15);
+  --warn:#e2bd75; --warn-soft:rgba(226,189,117,.15);
+  --bad:#e4877e; --bad-soft:rgba(228,135,126,.15);
+  --g:#f87171; --n:#60a5fa; --p:#34d399; --gd:#fbbf24; --ng:#94a3b8;
+  --sh:0 1px 2px rgba(0,0,0,.28),0 18px 44px -22px rgba(0,0,0,.48);
+  --sh-sm:0 1px 2px rgba(0,0,0,.24),0 8px 22px -14px rgba(0,0,0,.4);
+  --grad:linear-gradient(135deg,#32725d,#65a88b);
+  --grad-soft:linear-gradient(135deg,rgba(101,168,139,.22),rgba(101,168,139,.12));
+  background:var(--bg); color:var(--ink);
+}
+body.dark .rail,body.dark .sessions,body.dark .lesson-nav,body.dark .help{background:#1a261e}
+body.dark .topbar{background:rgba(21,30,24,.92)}
+body.dark .card,body.dark .btn,body.dark .qbox,body.dark .opt,body.dark .cbtn,
+body.dark .module,body.dark .stat,body.dark .cmp .c,body.dark .quick,body.dark .fbtn{background:var(--surface);border-color:var(--line)}
+body.dark .btn:hover,body.dark .btn.ghost:hover,body.dark .rlink:hover,
+body.dark .module>summary:hover,body.dark .toolbtn:hover,body.dark .qp:hover,
+body.dark .opt:hover:not(:disabled),body.dark .sitem:hover,body.dark .home-tool:hover{background:#2b3b31}
+body.dark .activity{background:var(--sunken)}
+body.dark .activity .canvas,body.dark .obj rect{background:#fff}
+body.dark .hero{background:linear-gradient(135deg,#232a26 0%,#202c25 60%,#26352a 100%);border-color:var(--line)}
+body.dark .inputwrap,body.dark .composer,body.dark .tutor,body.dark .chat{background:var(--surface)}
+body.dark .chat{background:linear-gradient(180deg,#202b23 0%,#1a251e 100%)}
+body.dark .bubble{background:var(--surface);border-color:var(--line)}
+body.dark .msg.sys .bubble{background:var(--sunken)}
+body.dark .bubble pre{background:#151e18;color:#e5eee6}
+body.dark .bubble code{background:rgba(101,168,139,.2);color:#b9ddc8}
+body.dark .bubble th{background:var(--sunken)}
+body.dark .is-home .content{background:linear-gradient(180deg,#1c2420 0%,#181e1b 100%)}
+body.dark .home-lockup h1{color:var(--ink)}
+body.dark .home-lockup p,body.dark .home-eyebrow{color:var(--ink-3)}
+body.dark .home-composer{background:rgba(32,43,35,.94);border-color:var(--line)}
+body.dark .home-composer textarea{color:var(--ink)}
+body.dark .home-tool{background:var(--surface);border-color:var(--line);color:var(--ink-2)}
+body.dark .home-shortcut{background:rgba(38,52,43,.78);border-color:var(--line);color:var(--ink-2)}
+body.dark .home-shortcut:hover{background:#2b3b31}
+body.dark .course-preview{background:rgba(101,168,139,.14)}
+body.dark .callout{background:var(--brand-soft);color:#c9e6d2}
+body.dark .callout.tip{background:var(--warn-soft);color:#fcd9a0}
+body.dark .callout.warn{background:var(--bad-soft);color:#fbb4b4}
+body.dark .pill.ghost,body.dark .empty{background:var(--sunken);color:var(--ink-2)}
+body.dark .sk{background:linear-gradient(90deg,#26342b,#314138,#26342b)}
+body.dark .login{background:#151e18}
+body.dark .modal{background:rgba(0,0,0,.64)}
+body.dark .field input{background:#26342b;border-color:var(--line-2);color:var(--ink)}
+body.dark .fb.ok{background:var(--ok-soft);color:#c3e8cc}
+body.dark .fb.bad{background:var(--bad-soft);color:#fecaca}
+body.dark .fb.warn{background:var(--warn-soft);color:#f1ddb0}
+body.dark .fb.wait{background:var(--sunken);color:var(--ink-2)}
+body.dark .drop{background:var(--sunken);border-color:var(--line-2)}
+body.dark .lnav.active .num{background:var(--surface)}
+body.dark .home-logo{box-shadow:0 14px 32px -14px rgba(101,168,139,.45)}
+
+/* 生成运行时 / 课程管理 / 块级重做 */
+.trace{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto;padding:4px 2px 2px}
+.tstep{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.55;color:var(--ink-2)}
+.tstep .dot{width:7px;height:7px;border-radius:50%;background:var(--line-2);margin-top:6px;flex:none}
+.tstep.reason .dot{background:#8b8b93}
+.tstep.act .dot{background:var(--brand)}
+.tstep.observe .dot{background:#2f6f9f}
+.tstep.decision .dot{background:var(--warn)}
+.tstep.done .dot,.tstep.needs_review .dot{background:var(--ok)}
+.tstep.failed .dot,.tstep.interrupted .dot{background:var(--bad)}
+.tstep .tm{margin-left:auto;color:var(--ink-3);font-size:11px;flex:none}
+.tissue{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:10px;font-size:12.5px;background:var(--sunken);line-height:1.55}
+.tissue b{color:var(--bad)}
+.mrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}
+.mrow .minfo{flex:1;min-width:0}
+.mrow .mt{font-size:13.5px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.inp{border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 11px;font-size:13.5px;min-height:38px;outline:none}
+.inp:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,100,81,.1)}
+.blk{position:relative}
+.blk>.redo{position:absolute;right:0;top:-9px;z-index:3;opacity:0;transition:.15s;font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.blk:hover>.redo,.blk:focus-within>.redo{opacity:1}
+.blk>.redo:hover{border-color:var(--brand);color:var(--brand)}
+.revbanner{border:1px solid var(--warn);background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 13px;font-size:12.5px;margin:0 0 14px;line-height:1.55}
+body.dark .revbanner{background:rgba(199,139,26,.14);color:#fde3b0}
+.modal{z-index:90}
+.set-sec{padding:16px 0;border-top:1px solid var(--line)}
+.set-sec:first-of-type{padding-top:4px;border-top:0}
+.set-h{font-size:13px;font-weight:680;margin-bottom:3px}
+.set-desc{font-size:11.5px;color:var(--ink-3);line-height:1.5;margin-bottom:11px}
+.set-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.set-identity{flex:1;min-width:160px}
+.set-identity b{font-size:15px}
+.set-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--sunken);border-radius:999px;padding:2px 8px;font-size:10.5px;color:var(--ink-2)}
+.set-choices{display:flex;gap:8px;flex-wrap:wrap}
+.set-choice{border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:10px;padding:8px 12px;font-size:12.5px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.set-choice:hover{border-color:var(--brand)}
+.set-choice.active{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-2);font-weight:650}
+.set-choice .dot{width:9px;height:9px;border-radius:50%;background:var(--line-2)}
+.set-choice.active .dot{background:var(--brand)}
+.set-voice-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.set-voice-row select{min-width:190px;flex:1;max-width:280px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:12.5px;outline:none}
+.set-toggle{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);cursor:pointer;user-select:none;margin-top:8px}
+.set-toggle input{accent-color:var(--brand);width:15px;height:15px;margin:0}
+.set-note{font-size:11px;color:var(--ink-3);margin-top:8px;line-height:1.5}
+.set-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+body.dark .set-choice{background:#26342b;border-color:#455b4b;color:#d0ddd2}
+body.dark .set-choice.active{background:rgba(101,168,139,.18);border-color:var(--brand);color:#c7e5d3}
+body.dark .set-voice-row select{background:#26342b;border-color:#455b4b;color:#edf4ee}
+.typst-figure{margin:0 0 16px;text-align:center}
+.typst-figure svg{display:block;width:auto;height:min(420px,60vh);max-width:100%;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+@media (max-width:720px){.typst-figure svg{height:min(320px,50vh)}}
+body.dark .typst-figure svg{background:#fff;border-color:#455b4b}
+#generationDock{display:flex;align-items:center;gap:10px;min-height:34px;padding:5px 20px;background:var(--brand-soft);color:var(--ink-2);border-bottom:1px solid var(--line);font-size:12px;flex-wrap:wrap}
+#generationDock .gen-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+#generationDock progress{width:100px;height:4px;accent-color:var(--brand)}
+#generationDock button,#generationDock a{border:0;background:none;color:var(--brand);padding:2px 4px;font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+#generationDock .gen-actions{display:flex;gap:8px;margin-left:auto}
+@media(max-width:600px){#generationDock{padding:5px 12px;gap:6px}#generationDock .gen-label{max-width:110px}#generationDock progress{width:55px}}
+</style>
+<link rel="stylesheet" href="/classroom-role.css">
+<link rel="stylesheet" href="/coach.css?v=2">
+<link rel="stylesheet" href="/graph-map.css?v=8">
+<link rel="stylesheet" href="/memory.css?v=5">
+</head>
+<body>
+<script>try{ if(localStorage.getItem('kt-dark')==='1') document.body.classList.add('dark'); else document.body.classList.remove('dark'); }catch(e){}</script>
+
+<div id="login" class="login">
+  <div class="card">
+    <div class="row" style="gap:11px;margin-bottom:16px">
+      <div class="mark">物</div>
+      <div><div style="font-weight:650">初中物理</div><div class="faint tiny">理解概念 · 练习判断 · 及时回顾</div></div>
+    </div>
+    <h1 style="font-size:22px">手机号登录</h1>
+    <p class="muted small" style="margin:6px 0 0">用手机号和密码继续你的学习进度。</p>
+    <div class="role-options auth-mode"><button type="button" id="authLoginTab" class="active">登录</button><button type="button" id="authRegisterTab">新用户注册</button></div>
+    <div class="field"><label>手机号</label><input id="authPhone" type="tel" autocomplete="tel" placeholder="大陆手机号 11 位"></div>
+    <div id="registerFields" style="display:none">
+      <div class="field"><label>姓名</label><input id="authName" autocomplete="name" placeholder="请输入姓名"></div>
+      <div class="register-role"><div class="role-title">注册身份</div>
+        <div class="role-options"><button type="button" id="regStudent" class="active">🎒 学生</button><button type="button" id="regTeacher">🏫 教师</button></div>
+        <div id="roleHint" class="faint tiny">注册后进入学生学习空间，可加入老师创建的班级。</div>
+      </div>
+    </div>
+    <div class="field"><label>密码 <span id="passwordHint">至少 8 位</span></label><input id="authPassword" type="password" autocomplete="current-password" placeholder="至少 8 位"></div>
+    <button class="btn primary" id="phoneAuthSubmit" style="width:100%;margin-top:14px">手机号登录</button>
+    <div id="lgRegNote" class="faint tiny" style="min-height:16px;margin-top:8px"></div>
+    <div id="lgMsg" class="faint tiny" style="min-height:18px" aria-live="polite"></div>
+    <details class="legacy-login"><summary>已有旧账号？使用用户名和密码登录</summary>
+      <div class="field"><label>用户名</label><input id="lgUser" autocomplete="username"></div>
+      <div class="field"><label>密码</label><input id="lgPass" type="password" autocomplete="current-password"></div>
+      <button class="btn" id="lgBtn" type="button">旧账号登录</button>
+    </details>
+  </div>
+</div>
+
+<div class="app hidden" id="app">
+  <aside class="rail">
+    <div class="brand">
+      <div class="mark">物</div>
+      <div><div class="name">初中物理</div><div class="sub">学习空间</div></div>
+    </div>
+    <nav>
+      <a class="rlink" href="/lab.html"><span class="ic" aria-hidden="true">⚗</span><span class="lbl">物理实验台</span></a>
+      <div class="grp">学习</div>
+      <a class="rlink" href="#/home" data-nav="home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="lbl">学习首页</span></a>
+      <a class="rlink" href="#/map" data-nav="map"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 7l8 .6M7 8l4 8M17 9l-4 7"/></svg><span class="lbl">知识地图</span></a>
+      <a class="rlink" href="#/memory" data-nav="memory"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a5 5 0 0 0-5 5v1a4 4 0 0 0-1 7.8V19a2 2 0 0 0 2 2h1"/><path d="M12 3a5 5 0 0 1 5 5v1a4 4 0 0 1 1 7.8V19a2 2 0 0 1-2 2h-1"/><path d="M12 3v18"/></svg><span class="lbl">记忆</span></a>
+      <a class="rlink" href="#/levels" data-nav="levels"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h16"/><path d="M8 15V9m4 6V6m4 9v-4"/></svg><span class="lbl">题目闯关</span></a>
+      <a class="rlink" href="#/tutor" data-nav="tutor"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-7a8 8 0 1 1 18-4z"/></svg><span class="lbl">智能辅导</span></a>
+      <a class="rlink" href="#/mine" data-nav="mine"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h12"/></svg><span class="lbl">我的学习</span></a>
+      <a class="rlink" href="/classroom.html" id="classroomNavLink"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18v12H3zM7 21h10M12 17v4"/><path d="M7 9h4v4H7zM14 9h3M14 12h3"/></svg><span class="lbl" id="classroomNavLabel">班级任务</span></a>
+      <div class="grp">最近学习</div>
+      <div id="railLessons"></div>
+    </nav>
+    <div class="foot">
+      <div class="me">
+        <div class="avatar" id="avatar">学</div>
+        <div style="min-width:0"><div class="nm" id="meName">学生</div><div class="rl" id="meRole">学生</div></div>
+        <button class="btn ghost sm" id="settingsBtnRail" style="margin-left:auto;padding:4px 8px" title="设置">设置</button>
+        <button class="btn ghost sm" id="logout" style="padding:4px 8px" title="退出">退出</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+<header class="topbar">
+      <div class="crumb" id="crumb">学习首页</div>
+      <div class="sp"></div>
+      <button class="btn sm hidden" id="candidatesBtn" title="题目候选">题目候选</button>
+      <button class="btn sm" id="settingsBtn" title="设置"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>设置</button>
+      <button class="btn sm" id="themeBtn" title="切换深色/浅色">浅色</button>
+      <button class="btn sm" id="photoBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>拍照解题</button>
+      <button class="btn sm only-m" id="lessonNavBtn">本节目录</button>
+    </header>
+
+    <div class="content" id="content">
+      <!-- 首页 -->
+      <section class="page hidden" id="v-home">
+        <div class="open-home">
+          <div class="home-topline"><span class="home-eyebrow">物理学习空间</span><button class="home-tool" id="settingsBtnHome" type="button" style="margin-left:auto">设置</button><a class="home-tool" href="#/mine" style="margin-left:8px;text-decoration:none">我的学习 ↗</a></div>
+          <div class="home-lockup">
+            <div class="home-logo">物</div>
+            <h1>今天，想弄懂哪道物理题？</h1>
+            <p id="homeLead">把题目、照片或卡住的步骤交给你的物理老师。</p>
+          </div>
+          <div class="home-composer">
+            <textarea id="homePrompt" placeholder="描述你的问题，或者粘贴一道题……"></textarea>
+            <div class="home-composer-tools">
+              <button class="home-tool" id="quickPhoto">＋ 拍照解题</button>
+              <button class="home-tool" data-go="#/lesson/force.balance">进入本节课</button>
+              <button class="home-tool primary" id="homeAsk">开始提问 <span>↗</span></button>
+            </div>
+          </div>
+          <div class="home-shortcuts">
+            <button class="home-shortcut" data-home-q="二力平衡怎么判断？">二力平衡怎么判断？</button>
+            <button class="home-shortcut" data-home-q="帮我检查受力图，应该从哪里开始？">帮我检查受力图</button>
+            <button class="home-shortcut" data-go="#/levels">开始今天的闯关</button>
+          </div>
+          <div class="home-bottom">
+            <div class="card">
+              <div class="row between" style="margin-bottom:6px"><h3 style="margin:0">继续学习</h3><span class="pill ghost" id="homeSection">人教版 · 初中物理</span></div>
+              <div id="unitList"><div class="sk" style="width:70%"></div><div class="sk" style="width:88%"></div></div>
+            </div>
+            <div class="card">
+              <div class="row between" style="margin-bottom:6px"><h3 style="margin:0">值得回顾</h3><span class="pill brand">学习记录</span></div>
+              <div id="reviewBox" class="muted small">暂无到期的回顾。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 闯关 -->
+      <section class="page wide hidden" id="v-levels">
+        <div class="row between wrap" style="margin-bottom:6px">
+          <div><h1 style="margin-bottom:2px">题目闯关</h1><p class="muted" style="margin:0">按知识点练习。所有关卡都可以直接进入，先修关系只作建议。</p></div>
+          <div class="row" style="gap:8px">
+            <span class="pill brand" id="ktAttempted">已练 0 / 0</span>
+            <span class="pill" id="ktXp">0 XP</span>
+          </div>
+        </div>
+        <div class="card" id="todayPlanCard" style="margin-top:14px">
+          <div class="row between"><div><b>今日计划</b><div class="faint tiny">按记忆与先修关系，先复习再新练。</div></div><span class="pill ghost">加载中…</span></div>
+        </div>
+        <div class="grid g2" style="margin-top:18px;align-items:start">
+          <div id="moduleList"><div class="card"><div class="sk" style="width:60%"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:75%"></div></div></div>
+          <div class="card" id="quizPanel">
+            <h3>选一个知识点</h3>
+            <p class="muted small" style="margin:0">左侧按模块展开，点击知识点开始练习。答完会更新你的掌握估计与下次复习时间。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 辅导 -->
+      <section class="page wide hidden" id="v-map">
+        <div class="row between wrap" style="margin-bottom:10px">
+          <div><h1 style="margin:0">知识地图</h1><p class="muted" style="margin:6px 0 0">按先修关系排列；颜色表示你在这个概念上的状态。</p></div>
+          <div class="faint tiny" id="graphMeta"></div>
+        </div>
+        <div id="graphMap"></div>
+      </section>
+
+      <section class="page wide hidden" id="v-memory">
+        <div id="memoryRoot"></div>
+      </section>
+
+      <section class="hidden" id="v-tutor">
+        <div class="tutor">
+          <aside class="sessions">
+            <div class="hd"><button class="btn primary sm" id="newSession" style="width:100%">＋ 新对话</button></div>
+            <div class="slist" id="sessionList"></div>
+          </aside>
+          <div class="chat">
+            <div class="msgs" id="msgs"></div>
+            <div class="composer">
+              <div class="inner">
+                <div class="quickp" id="quickPrompts">
+                  <button class="qp" data-q="二力平衡和相互作用力怎么区分？">平衡力怎么区分</button>
+                  <button class="qp" data-q="书放在桌面上，桌面受到哪些力？">桌面受力分析</button>
+                  <button class="qp" data-q="帮我检查一下我的受力分析思路">检查我的思路</button>
+                </div>
+                <div class="inputwrap">
+                  <textarea id="chatInput" placeholder="写下你的问题，或直接粘贴题目…（Enter 发送，Shift+Enter 换行）"></textarea>
+                  <div class="tools">
+                    <button class="toolbtn" id="chatPhoto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>拍照</button>
+                    <span class="faint tiny" id="chatState"></span>
+                    <div style="flex:1"></div>
+                    <button class="btn primary sm" id="chatSend">发送</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 我的 -->
+      <section class="page hidden" id="v-mine">
+        <h1>我的学习</h1>
+        <p class="muted" style="margin-bottom:20px">这里只记录发生过的事。掌握估计来自模型，不等于考试结论。</p>
+        <div class="grid g3" style="margin-bottom:18px">
+          <div class="stat"><div class="k">练过的知识点</div><div class="v" id="statTried">0</div><div class="faint tiny">共 70 个</div></div>
+          <div class="stat"><div class="k">累计 XP</div><div class="v" id="statXp">0</div><div class="faint tiny" id="statStreak">连续 0 天</div></div>
+          <div class="stat"><div class="k">待回顾</div><div class="v" id="statReview">0</div><div class="faint tiny">按遗忘间隔安排</div></div>
+        </div>
+        <div class="grid g2" style="align-items:start">
+          <div class="card">
+            <div class="row between" style="margin-bottom:6px"><h3 style="margin:0">掌握估计</h3><span class="pill ghost">模型估计</span></div>
+            <p class="faint tiny" style="margin:0 0 12px">只统计你练过的知识点。未练习的不显示为 0%。</p>
+            <div id="mineKt" class="muted small">还没有练习记录。</div>
+          </div>
+          <div class="card">
+            <h3>学习记录</h3>
+            <div id="mineEvidence" class="muted small">完成课堂中的受力图和自测后，这里会出现记录。</div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:18px" id="courseAdminCard">
+          <div class="row between" style="margin-bottom:6px"><h3 style="margin:0">课程管理</h3><span class="pill ghost">AI 生成 · 可重做</span></div>
+          <p class="faint tiny" style="margin:0 0 12px">新增：输入知识点生成一节课；重做：按评审问题重新生成；删除：只删 AI 生成课，内置课只读。</p>
+          <div class="row wrap" style="gap:8px;margin-bottom:12px">
+            <input id="newConcept" class="inp" placeholder="知识点，如：物体的浮沉条件及应用" style="flex:1;min-width:220px">
+            <input id="newModule" class="inp" placeholder="模块（可选）" style="width:150px">
+            <select id="newLevel" class="inp" style="width:112px">
+              <option value="0">不分层</option>
+              <option value="1">L1 概念</option>
+              <option value="2">L2 应用</option>
+              <option value="3">L3 变式</option>
+              <option value="4">L4 综合</option>
+            </select>
+            <button class="btn primary sm" id="newLessonBtn">新增课程</button>
+          </div>
+          <div id="mineCourses" class="muted small">加载中…</div>
+        </div>
+      </section>
+
+      <!-- 课堂 -->
+      <section class="hidden" id="v-lesson">
+        <div class="classroom">
+          <aside class="lesson-nav" id="lessonNav"><div class="hd">本节内容</div><div id="lessonPages"></div></aside>
+          <div class="lesson-body">
+            <div class="lesson-scroll"><div class="paper" id="paper"></div></div>
+            <div class="taskbar">
+              <button class="btn sm" id="prevBtn">← 上一页</button>
+              <span class="pos" id="posText">第 1 页</span>
+              <button class="btn sm" id="nextBtn">下一页 →</button>
+              <span class="faint tiny" id="saveState" aria-live="polite" style="margin-left:6px"></span>
+            </div>
+          </div>
+          <aside class="help" id="helpPanel">
+            <div class="hh">帮我理解 <button class="btn ghost sm" id="helpClose" style="padding:3px 7px">收起</button></div>
+            <div class="hb" id="helpBody"></div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="modalHost"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="/graph-map.js?v=8"></script>
+<script src="/memory.js?v=5"></script>
+<script>
+(function(){
+'use strict';
+
+const $ = (s, r)=> (r||document).querySelector(s);
+const $$ = (s, r)=> Array.from((r||document).querySelectorAll(s));
+const el = t=> document.createElement(t);
+const esc = s=> String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ───────── 轻量 Markdown（先转义再格式化） ───────── */
+function mdInline(s){
+  s = s.replace(/`([^`]+)`/g, (m,a)=>'<code>'+a+'</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+  s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  return s;
+}
+function mdToHtml(src){
+  const math=window.KTMath?KTMath.protect(src):{text:src,restore:s=>s};
+  const raw = esc(math.text==null?'':math.text).replace(/\r\n?/g,'\n');
+  const lines = raw.split('\n');
+  const out = [];
+  const isSep = l=> /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(l);
+  const cell = l=> l.replace(/^\s*\|/,'').replace(/\|\s*$/,'').split('|').map(x=>x.trim());
+  let i = 0;
+  while(i < lines.length){
+    const l = lines[i];
+    if(/^```/.test(l)){
+      const buf=[]; i++;
+      while(i<lines.length && !/^```/.test(lines[i])){ buf.push(lines[i]); i++; }
+      i++; out.push('<pre><code>'+buf.join('\n')+'</code></pre>'); continue;
+    }
+    let m = /^(#{1,4})\s+(.*)$/.exec(l);
+    if(m){ out.push('<h'+m[1].length+'>'+mdInline(m[2])+'</h'+m[1].length+'>'); i++; continue; }
+    if(/^\s*([-*_]\s*){3,}$/.test(l)){ out.push('<hr>'); i++; continue; }
+    if(l.indexOf('|')>=0 && i+1<lines.length && isSep(lines[i+1])){
+      const head = cell(l); i += 2; const rows=[];
+      while(i<lines.length && lines[i].indexOf('|')>=0 && !/^\s*$/.test(lines[i])){ rows.push(cell(lines[i])); i++; }
+      out.push('<table><thead><tr>'+head.map(h=>'<th>'+mdInline(h)+'</th>').join('')+'</tr></thead><tbody>'+
+        rows.map(r=>'<tr>'+r.map(c=>'<td>'+mdInline(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'); continue;
+    }
+    if(/^>\s?/.test(l)){
+      const buf=[]; while(i<lines.length && /^>\s?/.test(lines[i])){ buf.push(lines[i].replace(/^>\s?/,'')); i++; }
+      out.push('<blockquote>'+mdInline(buf.join(' '))+'</blockquote>'); continue;
+    }
+    if(/^\s*[-*+]\s+/.test(l)){
+      const buf=[]; while(i<lines.length && /^\s*[-*+]\s+/.test(lines[i])){ buf.push(lines[i].replace(/^\s*[-*+]\s+/,'')); i++; }
+      out.push('<ul>'+buf.map(x=>'<li>'+mdInline(x)+'</li>').join('')+'</ul>'); continue;
+    }
+    if(/^\s*\d+[.)]\s+/.test(l)){
+      const buf=[]; while(i<lines.length && /^\s*\d+[.)]\s+/.test(lines[i])){ buf.push(lines[i].replace(/^\s*\d+[.)]\s+/,'')); i++; }
+      out.push('<ol>'+buf.map(x=>'<li>'+mdInline(x)+'</li>').join('')+'</ol>'); continue;
+    }
+    if(/^\s*$/.test(l)){ i++; continue; }
+    const buf=[l]; i++;
+    while(i<lines.length && !/^\s*$/.test(lines[i]) && !/^(#{1,4}\s|```|>|\s*[-*+]\s|\s*\d+[.)]\s)/.test(lines[i]) && lines[i].indexOf('|')<0){ buf.push(lines[i]); i++; }
+    out.push('<p>'+buf.map(mdInline).join('<br>')+'</p>');
+  }
+  return math.restore(out.join(''));
+}
+
+let TOKEN = localStorage.getItem('kt-token') || '';
+let ME = null;
+let AUTH_CFG = { allow_register: true };
+let REG_ROLE = 'student';
+let AUTH_MODE = 'login';
+try{ ME = JSON.parse(localStorage.getItem('kt-me')||'null'); }catch(_){ ME=null; }
+
+const S = {
+  courses:[], lesson:null, lessonId:null, page:0, progress:{answers:{},notes:{}},
+  scene:{object:null, forces:[]}, helpRef:null, qsel:{}, qres:{},
+  kt:null, quiz:{concept:null, items:[], idx:0, results:{}, busy:false},
+  chat:{sessionId:'', streaming:false, msgs:[]},
+  saving:false, todayPlan:null, guidedTutor:null, loaded:{home:false, levels:false, mine:false}
+};
+
+/* ───────── API ───────── */
+async function api(path, opt){
+  opt = opt || {};
+  const headers = Object.assign({}, opt.headers||{});
+  if(TOKEN) headers['X-Token'] = TOKEN;
+  if(opt.body && !(opt.body instanceof FormData)) headers['Content-Type'] = 'application/json';
+  const ctl = new AbortController();
+  const timer = setTimeout(()=>ctl.abort(), opt.timeout||20000);
+  let r;
+  try{ r = await fetch(path, Object.assign({}, opt, {headers, signal:ctl.signal})); }
+  catch(err){
+    clearTimeout(timer);
+    if(err.name==='AbortError'){ const e=new Error('请求超时，请重试'); e.status=0; throw e; }
+    const e=new Error('无法连接服务：'+err.message); e.status=0; throw e;
+  }
+  clearTimeout(timer);
+  const text = await r.text();
+  let data = {};
+  try{ data = text ? JSON.parse(text) : {}; }catch(_){ data = {}; }
+  if(!r.ok){
+    if(r.status===401){ logout(false); }
+    const e = new Error(typeof data.detail==='string' ? data.detail : ('请求失败 HTTP '+r.status));
+    e.status = r.status; throw e;
+  }
+  return data;
+}
+
+/* ───────── 基础 UI ───────── */
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 2100);
+}
+function showLogin(){
+  $('#login').classList.remove('hidden');
+  $('#app').classList.add('hidden');
+  loadAuthConfig();
+}
+async function loadAuthConfig(){
+  try{
+    const c = await api('/api/auth/config', { timeout: 8000 });
+    AUTH_CFG.allow_register = c.allow_register !== false;
+  }catch(_){}
+  const note = $('#lgRegNote');
+  $('#authRegisterTab').style.display = AUTH_CFG.allow_register ? '' : 'none';
+  if(note) note.textContent = !AUTH_CFG.allow_register && AUTH_MODE==='register'
+    ? '管理员已关闭新用户注册。' : '手机号和密码用于登录。密码经过加盐哈希保存。';
+}
+function logout(clear){
+  if(clear!==false){
+    try{ fetch('/api/auth/logout',{method:'POST',headers:{'X-Token':TOKEN}}); }catch(_){}
+  }
+  TOKEN=''; ME=null;
+  const dock=$('#generationDock');if(dock)dock.remove();
+  S.lesson=null;S.lessonId='';S.managed=[];S.chat={sessionId:'',streaming:false,msgs:[]};
+  $('#modalHost').innerHTML='';
+  location.hash='#/home';
+  localStorage.removeItem('kt-token'); localStorage.removeItem('kt-me');
+  if(window.KTCoach) window.KTCoach.setUser(null);
+  showLogin();
+}
+$('#logout').onclick = ()=> logout(true);
+function syncThemeBtn(){ const d = document.body.classList.contains('dark');
+  const a=$('#themeBtn'), b=$('#themeBtnLogin'); if(a) a.textContent = d?'浅色':'深色'; if(b) b.textContent = d?'浅色':'深色'; }
+function toggleTheme(){ const d = !document.body.classList.contains('dark');
+  document.body.classList.toggle('dark', d);
+  try{ localStorage.setItem('kt-dark', d?'1':'0'); }catch(e){}
+  syncThemeBtn(); }
+if($('#themeBtn')) $('#themeBtn').onclick = toggleTheme;
+syncThemeBtn();
+$('#authLoginTab').onclick = ()=>setAuthMode('login');
+$('#authRegisterTab').onclick = ()=>setAuthMode('register');
+$('#phoneAuthSubmit').onclick = doPhoneAuth;
+$('#lgBtn').onclick = doLegacyLogin;
+$('#regStudent').onclick = ()=>setRegisterRole('student');
+$('#regTeacher').onclick = ()=>setRegisterRole('teacher');
+$('#lgPass').addEventListener('keydown', e=>{ if(e.key==='Enter') doLegacyLogin(); });
+
+function setAuthMode(mode){
+  AUTH_MODE=mode;
+  const reg=mode==='register';
+  $('#authLoginTab').classList.toggle('active',!reg); $('#authRegisterTab').classList.toggle('active',reg);
+  $('#registerFields').style.display=reg?'':'none';
+  $('#phoneAuthSubmit').textContent=reg?'注册并进入':'手机号登录';
+  $('#authPassword').autocomplete=reg?'new-password':'current-password';
+  $('#passwordHint').textContent=reg?'至少 8 位':'';
+  $('#lgMsg').textContent='';
+  if(reg) setRegisterRole(REG_ROLE);
+  loadAuthConfig();
+}
+
+function setRegisterRole(role){
+  REG_ROLE=role;
+  $('#regStudent').classList.toggle('active',role==='student');
+  $('#regTeacher').classList.toggle('active',role==='teacher');
+  $('#roleHint').textContent=role==='teacher'
+    ? '注册教师账号后进入教师课堂工作台，可创建班级和布置任务。'
+    : '注册学生账号后进入个人学习空间，可加入老师创建的班级。';
+}
+
+async function doPhoneAuth(){
+  const phone=$('#authPhone').value.trim(), password=$('#authPassword').value;
+  if(!phone||!password){$('#lgMsg').textContent='请填写手机号和密码';return;}
+  if(AUTH_MODE==='register'&&!$('#authName').value.trim()){ $('#lgMsg').textContent='请填写姓名'; return; }
+  if(AUTH_MODE==='register'&&password.length<8){$('#lgMsg').textContent='密码至少 8 位';return;}
+  const button=$('#phoneAuthSubmit');button.disabled=true;$('#lgMsg').textContent='正在验证…';
+  try{
+    const path=AUTH_MODE==='register'?'/api/auth/register-phone':'/api/auth/login-phone';
+    const body=AUTH_MODE==='register'?{phone,password,name:$('#authName').value.trim(),role:REG_ROLE}:{phone,password};
+    const r=await api(path,{method:'POST',body:JSON.stringify(body)});
+    if(!r.ok||!r.token)throw new Error(r.msg||'登录失败');
+    TOKEN=r.token;ME={username:r.username,role:r.role,name:r.name||r.username};
+    localStorage.setItem('kt-token',TOKEN);localStorage.setItem('kt-me',JSON.stringify(ME));
+    enterApp();
+  }catch(e){$('#lgMsg').textContent=e.message;button.disabled=false;}
+}
+
+async function doLegacyLogin(){
+  const username=$('#lgUser').value.trim(),password=$('#lgPass').value;
+  if(!username||!password){$('#lgMsg').textContent='请输入旧账号用户名和密码';return;}
+  try{
+    const r=await api('/api/auth/login',{method:'POST',body:JSON.stringify({username,password})});
+    if(!r.ok)throw new Error(r.msg||'旧账号登录失败');
+    TOKEN=r.token;ME={username:r.username,role:r.role,name:r.name||r.username};
+    localStorage.setItem('kt-token',TOKEN);localStorage.setItem('kt-me',JSON.stringify(ME));
+    enterApp();
+  }catch(e){$('#lgMsg').textContent=e.message;}
+}
+
+function enterApp(){
+  if(ME && (ME.role==='teacher' || ME.role==='admin')){
+    window.location.replace('/classroom.html');
+    return;
+  }
+  $('#login').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  $('#meName').textContent = (ME && (ME.name||ME.username)) || '学生';
+  $('#meRole').textContent = (ME && ME.role==='teacher') ? '教师' : '学生';
+  const classroomLabel=$('#classroomNavLabel');
+  if(classroomLabel) classroomLabel.textContent=(ME && (ME.role==='teacher'||ME.role==='admin'))?'教师工作台':'班级任务';
+  const candBtn = $('#candidatesBtn');
+  if(candBtn) candBtn.classList.toggle('hidden', !(ME && ME.role==='teacher'));
+  const adminCard = $('#courseAdminCard');
+  if(adminCard) adminCard.classList.toggle('hidden', !ME);
+  $('#avatar').textContent = ((ME && (ME.name||ME.username)) || '学').slice(0,1);
+  if(!location.hash) location.hash = '#/home';
+  route();
+  renderRailLessons();
+  setTimeout(()=>resumeGeneration(),0);
+  if(window.KTCoach) window.KTCoach.setUser(ME);
+}
+const candidatesBtn = $('#candidatesBtn');
+if(candidatesBtn) candidatesBtn.onclick = openCandidates;
+
+/* ───────── 题目候选（教师） ───────── */
+function openCandidates(){
+  if(!ME || ME.role !== 'teacher'){ toast('仅教师可用'); return; }
+  const host = $('#modalHost');
+  host.innerHTML =
+    '<div class="modal" role="dialog" aria-modal="true" aria-label="题目候选">'+
+      '<div class="card" style="width:min(840px,96vw);max-height:86vh;overflow:auto">'+
+        '<div class="row between"><h3 style="margin:0">题目候选</h3><div class="row" style="gap:6px"><button class="btn sm" id="candPublishAll">发布全部通过</button><button class="btn sm" id="candClose">关闭</button></div></div>'+
+        '<p class="faint tiny" style="margin:6px 0 12px">按错因生成 candidate；校验通过后发布才会进入学生题库。</p>'+
+        '<div class="row wrap" style="gap:8px;margin-bottom:12px">'+
+          '<input id="candConcept" placeholder="知识点" style="height:32px;padding:0 9px;border:1px solid var(--line-2);border-radius:8px">'+
+          '<input id="candMisc" placeholder="目标错因（可选）" style="height:32px;padding:0 9px;border:1px solid var(--line-2);border-radius:8px;min-width:180px">'+
+          '<input id="candConcept2" placeholder="第二概念（综合题）" style="height:32px;padding:0 9px;border:1px solid var(--line-2);border-radius:8px;min-width:170px">'+
+          '<input id="candCount" type="number" value="3" min="1" max="10" style="height:32px;width:70px;padding:0 8px;border:1px solid var(--line-2);border-radius:8px">'+
+          '<button class="btn primary sm" id="candGen">生成候选</button>'+
+        '</div>'+
+        '<div id="candBody">加载中…</div>'+
+      '</div>'+
+    '</div>';
+  $('#candClose').onclick = ()=>{ host.innerHTML=''; };
+  $('#candPublishAll').onclick = async ()=>{
+    if(!confirm('发布所有校验通过的综合题候选？')) return;
+    try{ const r=await api('/api/questions/publish-valid',{method:'POST'}); toast('已发布 '+r.published+' 道'); loadCandidates(); }
+    catch(e){ toast('发布失败：'+e.message); }
+  };
+  loadCandidates();
+}
+
+async function loadCandidates(){
+  const body = $('#candBody');
+  if(!body) return;
+  body.innerHTML = '<div class="fb wait">正在读取候选…</div>';
+  try{
+    const d = await api('/api/questions/candidates');
+    const items = d.items || [];
+    body.innerHTML =
+      (items.length ? items.map(q=>{
+        const issues = ((q.validation||{}).issues||[]).join('、');
+        return '<div style="border-top:1px solid var(--line);padding:10px 0">'+
+          '<div class="row between wrap" style="gap:8px"><b>'+esc(q.concept_ids&&q.concept_ids[0]||'未标概念')+'</b>'+
+          '<span class="pill ghost">'+esc(q.status||'candidate')+'</span></div>'+
+          '<div class="small" style="margin:4px 0">'+esc((q.text||'').slice(0,180))+'</div>'+
+          (issues ? '<div class="faint tiny" style="color:var(--bad)">问题：'+esc(issues)+'</div>' : '<div class="faint tiny">校验通过</div>')+
+          '<div class="row" style="gap:8px;margin-top:8px">'+
+            '<button class="btn sm" data-pub="'+esc(q.id)+'">发布</button>'+
+            '<button class="btn sm" data-rej="'+esc(q.id)+'">拒绝</button>'+
+          '</div></div>';
+      }).join('') : '<div class="empty">暂无候选。上面输入知识点生成一组。</div>')+
+      '<div id="candMsg" class="faint tiny" style="margin-top:8px"></div>';
+    $('#candGen').onclick = async ()=>{
+      const concept = ($('#candConcept').value||'').trim();
+      if(!concept){ toast('先填知识点'); return; }
+      $('#candMsg').textContent = '生成中…';
+      try{
+        const r = await api('/api/questions/generate-targeted', {method:'POST', body:JSON.stringify({
+          concept, misconception:($('#candMisc').value||'').trim(),
+          concept2:($('#candConcept2').value||'').trim(),
+          count:Math.max(1, Math.min(10, +$('#candCount').value||3)), level:1
+        })});
+        toast('生成 '+r.count+' 道候选');
+        loadCandidates();
+      }catch(e){ $('#candMsg').textContent = '生成失败：'+e.message; }
+    };
+    $$('[data-pub]', body).forEach(b=> b.onclick = async ()=>{
+      try{ await api('/api/questions/publish',{method:'POST',body:JSON.stringify({id:b.dataset.pub})}); toast('已发布'); loadCandidates(); }
+      catch(e){ toast('发布失败：'+e.message); }
+    });
+    $$('[data-rej]', body).forEach(b=> b.onclick = async ()=>{
+      try{ await api('/api/questions/reject',{method:'POST',body:JSON.stringify({id:b.dataset.rej})}); toast('已拒绝'); loadCandidates(); }
+      catch(e){ toast('操作失败：'+e.message); }
+    });
+  }catch(e){
+    body.innerHTML = '<div class="fb bad">读取失败：'+esc(e.message)+'</div>';
+  }
+}
+
+/* ───────── 设置 ───────── */
+function closeSettings(){ const host = $('#modalHost'); if(host) host.innerHTML = ''; }
+
+function openSettings(){
+  if(!ME){ toast('请先登录'); showLogin(); return; }
+  const coach = window.KTCoach;
+  const cfg = coach ? coach.getSettings() : { avatar:'female', voice:'', voices:[] };
+  const voices = (cfg.voices && cfg.voices.length) ? cfg.voices : [
+    {id:'fnlp/MOSS-TTSD-v0.5:anna', label:'女声 · 稳重', gender:'female'},
+    {id:'fnlp/MOSS-TTSD-v0.5:claire', label:'女声 · 温柔', gender:'female'},
+    {id:'fnlp/MOSS-TTSD-v0.5:alex', label:'男声 · 稳重', gender:'male'},
+    {id:'fnlp/MOSS-TTSD-v0.5:benjamin', label:'男声 · 低沉', gender:'male'}
+  ];
+  const voice = cfg.voice || ((voices.find(v=>v.gender==='female')||voices[0]||{}).id || '');
+  const opts = voices.map(v=>'<option value="'+esc(v.id)+'"'+(v.id===voice?' selected':'')+'>'+esc(v.label)+'</option>').join('');
+  const teacher = ME.role === 'teacher';
+  const host = $('#modalHost');
+  host.innerHTML =
+    '<div class="modal" role="dialog" aria-modal="true" aria-label="设置">'+
+      '<div class="card" style="width:min(620px,95vw)">'+
+        '<div class="row between"><div><h3 style="margin:0">设置</h3><div class="set-desc" style="margin:3px 0 0">账户、理理形象和声音都在这里调整。</div></div><button class="btn sm" id="setClose">关闭</button></div>'+
+        '<div class="set-sec">'+
+          '<div class="set-h">账户</div>'+
+          '<div class="set-row"><div class="set-identity"><b>'+esc(ME.name||ME.username)+'</b> <span class="set-pill">'+(teacher?'教师':'学生')+'</span><div class="faint tiny">@'+esc(ME.username)+'</div></div>'+
+            '<button class="btn sm" id="setSwitch">切换账号</button><button class="btn sm" id="setLogout">退出登录</button></div>'+
+          '<div class="set-note">退出后需要重新输入账号密码；学习记录不会丢失。</div>'+
+        '</div>'+
+        '<div class="set-sec">'+
+          '<div class="set-h">理理的形象</div>'+
+          '<div class="set-desc">只影响右下角的学习伙伴，不影响课件内容。</div>'+
+          '<div class="set-choices" id="setAvatar">'+
+            '<button type="button" class="set-choice'+(cfg.avatar==='female'?' active':'')+'" data-avatar="female"><span class="dot"></span>女生形象</button>'+
+            '<button type="button" class="set-choice'+(cfg.avatar==='male'?' active':'')+'" data-avatar="male"><span class="dot"></span>男生形象</button>'+
+          '</div>'+
+        '</div>'+
+        '<div class="set-sec">'+
+          '<div class="set-h">理理的声音</div>'+
+          '<div class="set-desc">之后所有语音回答都会使用这个音色，形象和声音可以分别选择。</div>'+
+          '<div class="set-voice-row"><select id="setVoice">'+opts+'</select><button class="btn sm" id="setPreview">试听</button></div>'+
+          '<div class="set-note" id="setVoiceMsg">试听会播放一句理理的问候。</div>'+
+        '</div>'+
+        (teacher ?
+        '<div class="set-sec">'+
+          '<div class="set-h">注册控制</div>'+
+          '<div class="set-desc">关闭后，登录页不再允许新用户注册；已有账号仍可正常登录。</div>'+
+          '<label class="set-toggle"><input type="checkbox" id="setAllowReg"'+(AUTH_CFG.allow_register?' checked':'')+'> 允许新用户注册</label>'+
+          '<div class="set-note" id="setRegMsg">仅教师可修改。</div>'+
+        '</div>' : '')+
+      '</div>'+
+    '</div>';
+
+  $('#setClose').onclick = closeSettings;
+  $('.modal', host).addEventListener('click', e=>{ if(e.target === e.currentTarget) closeSettings(); });
+  $('#setSwitch').onclick = ()=>{ closeSettings(); logout(false); toast('已退出当前账号，请登录另一个账号'); };
+  $('#setLogout').onclick = ()=>{ closeSettings(); logout(true); };
+  $$('#setAvatar [data-avatar]').forEach(b=>{
+    b.onclick = ()=>{
+      const g = b.dataset.avatar;
+      if(coach) coach.setAvatar(g);
+      $$('#setAvatar [data-avatar]').forEach(x=>x.classList.toggle('active', x===b));
+    };
+  });
+  const sel = $('#setVoice');
+  sel.onchange = ()=>{ if(coach) coach.setVoice(sel.value); };
+  $('#setPreview').onclick = ()=>{
+    if(!coach){ toast('语音还没准备好'); return; }
+    coach.setVoice(sel.value);
+    coach.previewVoice(sel.value);
+    $('#setVoiceMsg').textContent = '正在试听：' + sel.options[sel.selectedIndex].text;
+  };
+  const allow = $('#setAllowReg');
+  if(allow){
+    allow.onchange = async ()=>{
+      const msg = $('#setRegMsg');
+      msg.textContent = '正在保存…';
+      try{
+        const r = await api('/api/settings/registration',{method:'POST',body:JSON.stringify({allow_register: allow.checked})});
+        AUTH_CFG.allow_register = !!r.allow_register;
+        allow.checked = AUTH_CFG.allow_register;
+        msg.textContent = AUTH_CFG.allow_register ? '已允许新用户注册。' : '已关闭新用户注册。';
+        toast(AUTH_CFG.allow_register ? '已允许注册' : '已关闭注册');
+      }catch(e){ allow.checked = !allow.checked; msg.textContent = '保存失败：'+e.message; }
+    };
+  }
+}
+['#settingsBtn', '#settingsBtnRail', '#settingsBtnHome'].forEach(sel=>{ const b=$(sel); if(b) b.onclick = openSettings; });
+
+/* ───────── 左侧栏：最近学习 ───────── */
+let railLessons = null;
+async function renderRailLessons(force){
+  const host = $('#railLessons'); if(!host) return;
+  if(force || !railLessons){
+    try{ railLessons = (await api('/api/learning/lessons')).lessons || []; }
+    catch(_){ if(!railLessons) railLessons = []; }
+  }
+  const items = railLessons || [];
+  if(!items.length){
+    host.innerHTML = '<div class="rail-empty">还没有学过课。进入任意一节后，这里会记下学习记录。</div>';
+    return;
+  }
+  const cur = S.lessonId;
+  host.innerHTML = items.map(l=>{
+    const badge = l.level ? '<span class="badge">L'+l.level+'</span>' : '';
+    return '<a class="rlink'+(l.id===cur?' active':'')+'" href="#/lesson/'+encodeURIComponent(l.id)+'" title="'+esc(l.title)+'">'+
+      '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 9h16"/></svg>'+
+      '<span class="lbl">'+esc(l.title)+'</span>'+badge+'</a>';
+  }).join('');
+}
+
+/* ───────── 路由 ───────── */
+window.addEventListener('hashchange', route);
+function route(){
+  if(!TOKEN){ showLogin(); return; }
+  const h = location.hash || '#/home';
+  const views = {home:'v-home', levels:'v-levels', map:'v-map', memory:'v-memory', tutor:'v-tutor', mine:'v-mine', lesson:'v-lesson'};
+  let view = 'home';
+  if(h.startsWith('#/lesson/')) view='lesson';
+  else if(h.startsWith('#/levels')) view='levels';
+  else if(h.startsWith('#/map')) view='map';
+  else if(h.startsWith('#/memory')) view='memory';
+  else if(h.startsWith('#/tutor')) view='tutor';
+  else if(h.startsWith('#/mine')) view='mine';
+
+  Object.keys(views).forEach(k=> $('#'+views[k]).classList.toggle('hidden', k!==view));
+  $('#app').classList.toggle('is-home', view==='home');
+  $('#app').classList.toggle('is-tutor', view==='tutor');
+  $$('[data-nav]').forEach(a=>a.classList.toggle('active', a.dataset.nav===view));
+  $('#crumb').innerHTML = ({
+    home:'学习首页', levels:'题目闯关', map:'知识地图', memory:'记忆', tutor:'智能辅导', mine:'我的学习', lesson:''
+  })[view];
+  $('#photoBtn').classList.toggle('hidden', view==='lesson');
+  if(window.KTCoach) window.KTCoach.viewChanged(view);
+
+  if(view!=='lesson') flushProgress();
+  if(view==='home') renderHome();
+  if(view==='levels') renderLevels();
+  if(view==='map') renderMap();
+  if(view==='memory') renderMemory();
+  if(view==='tutor') renderTutor();
+  if(view==='mine') renderMine();
+  if(view==='lesson') openLesson(h.slice(9) || 'force.balance');
+  if(view!=='lesson') closeHelp();
+}
+$$('[data-go]').forEach(b=> b.onclick = ()=>{ location.hash = b.dataset.go; });
+
+/* ───────── 首页 ───────── */
+async function renderHome(){
+  $('#quickPhoto').onclick = ()=> openPhotoModal();
+  $('#homeAsk').onclick = ()=> startHomeChat($('#homePrompt').value);
+  $('#homePrompt').onkeydown = e=>{
+    if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); startHomeChat(e.target.value); }
+  };
+  $$('[data-home-q]').forEach(b=> b.onclick = ()=> startHomeChat(b.dataset.homeQ));
+
+  try{
+    const data = await api('/api/curriculum/courses');
+    S.courses = data.courses || [];
+  }catch(e){
+    if(e.status===401) return;
+    $('#unitList').innerHTML = '<div class="fb bad">课程加载失败：'+esc(e.message)+'</div>';
+  }
+  const course = S.courses[0];
+  const courseLessons = (course && course.lessons) || [];
+
+  let rec = [];
+  try{ rec = (await api('/api/learning/lessons')).lessons || []; }catch(_){ rec = []; }
+  railLessons = rec;
+
+  // 继续学习的主目标：最近一次学过的课；没有记录则取课程第一节课
+  const primary = rec[0] || courseLessons[0] || null;
+
+  let pr = {page_index:0, answers:{}};
+  if(primary){
+    try{ pr = (await api('/api/learning/lesson/'+encodeURIComponent(primary.id)+'/progress')).progress || pr; }catch(_){}
+  }
+  S.progress = pr;
+  const total = primary && primary.pages ? primary.pages : 6;
+  const idx = Math.min(pr.page_index||0, Math.max(0,total-1));
+  const started = primary ? ((pr.page_index||0) > 0 || Object.keys(pr.answers||{}).length>0) : false;
+  const primarySub = (primary && (primary.module || primary.concept)) || '人教版 · 初中物理';
+  $('#homeSection').textContent = primarySub;
+
+  $('#homeLead').textContent = (started && primary)
+    ? '上次学到「'+primary.title+'」第 '+(idx+1)+' 页。接着探索，或者从一个问题开始。'
+    : '把题目、照片或卡住的步骤交给你的物理老师。';
+
+  const box = $('#unitList'); box.innerHTML='';
+  const rows = rec.length ? rec.slice(0,3) : courseLessons;
+  rows.forEach((l,i)=>{
+    const sub = (i===0 && rec.length)
+      ? '上次学到第 '+(Math.min((l.page_index||0)+1, l.pages||total))+' / '+(l.pages||total)+' 页'
+      : (l.module || l.summary || '');
+    const row = el('div'); row.className='unit-row';
+    row.innerHTML =
+      '<div class="course-preview"><svg viewBox="0 0 110 76" fill="none" aria-hidden="true"><path d="M14 55h82" stroke="#c2cdbf" stroke-width="2"/><rect x="38" y="32" width="34" height="23" rx="3" fill="#fff" stroke="#176451" stroke-width="1.5"/><path d="M55 32V12m-4 5 4-5 4 5M55 55v15m-4-5 4 5 4-5" stroke="#176451" stroke-width="2" stroke-linecap="round"/><path d="M20 58v10m70-10v10" stroke="#c2cdbf" stroke-width="2"/></svg></div>'+
+      '<div class="grow"><div style="font-weight:640">'+esc(l.title)+'</div>'+
+      '<div class="faint tiny">'+esc(sub)+'</div></div>'+
+      '<button class="btn sm">'+(i===0?(started?'继续':'开始'):'进入')+'</button>';
+    row.querySelector('button').onclick = ()=>{ location.hash='#/lesson/'+encodeURIComponent(l.id); };
+    box.appendChild(row);
+  });
+  if(!box.children.length) box.innerHTML='<div class="empty">暂无课程内容。</div>';
+
+  try{
+    const rv = await api('/api/learning/reviews');
+    const due = rv.due || [];
+    $('#reviewBox').innerHTML = due.length
+      ? due.map(d=>'<div class="row between" style="padding:7px 0;border-top:1px solid var(--line)"><span>'+esc(d.title)+'</span><span class="pill warn">逾期 '+esc(d.overdue_days)+' 天</span></div>').join('')
+      : '暂无到期的回顾。完成一节后会自动安排。';
+  }catch(_){ $('#reviewBox').textContent='暂无到期的回顾。'; }
+}
+
+function startHomeChat(value){
+  const text=String(value||'').trim();
+  if(!text){ $('#homePrompt').focus(); return; }
+  if(S.chat.streaming){ toast('老师正在回复，请稍候'); return; }
+  $('#homePrompt').value='';
+  S.chat.pending=text;
+  location.hash='#/tutor';
+}
+
+/* ───────── 课堂 ───────── */
+async function openLesson(lessonId){
+  await flushProgress();
+  S.lessonId = lessonId; S.helpRef = null; S.qsel = {}; S.qres = {}; S.acts = {};
+  $('#paper').innerHTML = '<div class="sk" style="width:40%;height:24px"></div><div class="sk" style="width:92%"></div><div class="sk" style="width:86%"></div><div class="sk" style="width:70%"></div>';
+  let data;
+  try{ data = await api('/api/curriculum/lessons/'+encodeURIComponent(lessonId)); }
+  catch(e){ $('#paper').innerHTML = '<div class="fb bad">课节加载失败：'+esc(e.message)+'</div>'; return; }
+  S.lesson = data.lesson;
+  $('#crumb').innerHTML = '<b>'+esc(S.lesson.title||'')+'</b>';
+  try{ S.progress = (await api('/api/learning/lesson/'+encodeURIComponent(lessonId)+'/progress')).progress || {answers:{},notes:{}}; }
+  catch(_){ S.progress = {answers:{},notes:{}}; }
+  renderRailLessons(true);
+  const act = (S.progress.notes||{})['p2.activity'];
+  S.scene = act && typeof act==='object' ? {object:act.object||null, forces:Array.isArray(act.forces)?act.forces:[]} : {object:null, forces:[]};
+  S.page = Math.min(S.progress.page_index||0, S.lesson.pages.length-1);
+  await restoreGuidedTutor();
+  renderLesson();
+}
+
+function guidedTutorStorageKey(){ return 'kt-guided-cycle:'+String((ME&&ME.username)||''); }
+function saveGuidedTutor(g){
+  S.guidedTutor=g;
+  try{ if(g&&g.cycleId) localStorage.setItem(guidedTutorStorageKey(),g.cycleId); }catch(_){}
+}
+async function restoreGuidedTutor(){
+  if(S.guidedTutor&&S.guidedTutor.cycleId) return;
+  let cycle=''; try{ cycle=localStorage.getItem(guidedTutorStorageKey())||''; }catch(_){}
+  if(!cycle) return;
+  try{
+    const r=await api('/api/tutor/learning/'+encodeURIComponent(cycle));
+    S.guidedTutor={cycleId:r.cycle_id,phase:r.phase,prompt:r.prompt,
+      transfer_prompt:r.phase==='transfer'?r.prompt:'',feedback:r.feedback,
+      transfer_correct:r.transfer_correct,memory_citations:r.memory_citations||[],
+      last_response:r.last_response||'',reflectionSaved:!!r.reflection_saved};
+  }catch(_){ try{localStorage.removeItem(guidedTutorStorageKey());}catch(__){} }
+}
+
+function renderLesson(){
+  const pages = S.lesson.pages;
+  $('#lessonPages').innerHTML='';
+  pages.forEach((p,i)=>{
+    const b = el('button');
+    b.className = 'lnav'+(i===S.page?' active':'')+(i<S.page?' done':'');
+    b.innerHTML = '<span class="num">'+(i+1)+'</span><span>'+esc(p.title||('第 '+(i+1)+' 页'))+'</span>';
+    b.onclick = ()=> goPage(i);
+    $('#lessonPages').appendChild(b);
+  });
+  $('#prevBtn').disabled = S.page<=0;
+  $('#nextBtn').textContent = S.page>=pages.length-1 ? '完成本页' : '下一页 →';
+  $('#posText').textContent = '第 '+(S.page+1)+' / '+pages.length+' 页';
+  renderPage();
+  renderHelp();
+}
+
+function goPage(i){
+  S.page = Math.max(0, Math.min(S.lesson.pages.length-1, i));
+  saveProgress();
+  renderLesson();
+}
+
+function renderPage(){
+  const p = S.lesson.pages[S.page];
+  const box = $('#paper'); box.innerHTML='';
+  const h = el('h2'); h.textContent = p.title||''; box.appendChild(h);
+  if(S.lesson.__notice){
+    const nb=el('div'); nb.className='revbanner'; nb.textContent=S.lesson.__notice;
+    box.appendChild(nb); delete S.lesson.__notice;
+  }
+  const rv = S.lesson.review;
+  const canEdit = !!ME;
+  if(S.lesson.generated && rv && (rv.issues||[]).length){
+    const errs=(rv.issues||[]).filter(x=>x.severity==='error');
+    const nb=el('div'); nb.className='revbanner';
+    nb.textContent='AI 评审：'+rv.issues.length+' 个问题'+(errs.length?('，其中 '+errs.length+' 个需修复'):'')+(canEdit?'。把鼠标移到内容块右上角，可只重做这一块。':'。');
+    box.appendChild(nb);
+  }
+  (p.blocks||[]).forEach((b,i)=>{
+    const wrap=el('div'); wrap.className='blk';
+    wrap.appendChild(renderBlock(b, p, i));
+    if(S.lesson.generated && canEdit){
+      const rb=el('button'); rb.type='button'; rb.className='redo'; rb.textContent='重做这块';
+      rb.onclick=()=>redoLessonBlock(i);
+      wrap.appendChild(rb);
+    }
+    box.appendChild(wrap);
+  });
+  if(window.KTCoach) window.KTCoach.pageChanged({
+    lessonId:S.lessonId, page:S.page, title:p.title, lessonTitle:S.lesson.title,
+    text:box.innerText || ''
+  });
+}
+
+async function redoLessonBlock(i){
+  if(!S.lesson || !S.lesson.generated) return;
+  const page=S.lesson.pages[S.page];
+  const b=(page.blocks||[])[i]; if(!b) return;
+  const ins=prompt('要改什么？（可留空，让 AI 按评审问题重写这一块）','');
+  if(ins===null) return;
+  const st=$('#saveState'); if(st) st.textContent='重做中…';
+  try{
+    const r=await api('/api/curriculum/lessons/'+encodeURIComponent(S.lessonId)+'/redo-block',
+      {method:'POST', timeout:120000, body:JSON.stringify({page_index:S.page, block_index:i, instruction:ins})});
+    if(r.lesson){ S.lesson=r.lesson; renderPage(); }
+    if(st) st.textContent='已重做';
+    toast('这一块已重做');
+  }catch(e){
+    if(st) st.textContent='重做失败';
+    toast('重做失败：'+e.message);
+  }
+}
+
+function renderBlock(b, page, idx){
+  const d = el('div');
+  if(b.type==='paragraph'){ d.className='b-para'; d.style.margin='0 0 14px'; d.textContent=b.text; return d; }
+  if(b.type==='bullets'){
+    const ul = el('ul'); ul.className='bullets';
+    (b.items||[]).forEach(x=>{ const li=el('li'); li.textContent=x; ul.appendChild(li); });
+    return ul;
+  }
+  if(b.type==='callout'){ d.className='callout '+(b.kind||''); d.textContent=b.text; return d; }
+  if(b.type==='simulation'){
+    d.className='phet-simulation';
+    const h=el('h3'); h.textContent='PhET 交互实验 · '+(b.title||'物理实验'); d.appendChild(h);
+    if(b.task){const task=el('p');task.textContent='操作任务：'+b.task;d.appendChild(task);}
+    if(typeof b.src==='string' && b.src.startsWith('/phet/')){
+      const frame=el('iframe');frame.src=b.src;frame.title=b.title||'PhET 交互实验';
+      frame.loading='lazy';frame.setAttribute('allowfullscreen','');
+      frame.style.cssText='display:block;width:100%;height:540px;max-height:75vh;min-height:380px;border:1px solid var(--border);border-radius:12px;background:white';
+      d.appendChild(frame);
+      const open=el('a');open.href=b.src;open.target='_blank';open.rel='noopener';open.textContent='在新窗口打开实验 ↗';d.appendChild(open);
+    }
+    const credit=el('p');credit.className='faint tiny';credit.textContent=b.credit||'PhET Interactive Simulations';d.appendChild(credit);
+    return d;
+  }
+  if(b.type==='figure'){
+    d.className='typst-figure';
+    d.innerHTML = b.svg ? b.svg : figureSVG(b.figure);
+    if(b.caption){ const c=el('div'); c.className='faint tiny'; c.style.marginTop='6px'; c.style.textAlign='center'; c.textContent=b.caption; d.appendChild(c); }
+    return d;
+  }
+  if(b.type==='compare'){
+    d.className='cmp';
+    d.innerHTML =
+      '<div class="c"><h4>'+esc(b.left.title)+'</h4>'+(b.left.lines||[]).map(x=>'<div class="small">'+esc(x)+'</div>').join('')+'<div class="note">'+esc(b.left.note)+'</div></div>'+
+      '<div class="c"><h4>'+esc(b.right.title)+'</h4>'+(b.right.lines||[]).map(x=>'<div class="small">'+esc(x)+'</div>').join('')+'<div class="note">'+esc(b.right.note)+'</div></div>';
+    return d;
+  }
+  if(b.type==='steps'){
+    d.className='steps';
+    d.innerHTML = (b.items||[]).map(s=>'<div class="stepx"><div class="st">'+esc(s.title)+'</div><div class="sx">'+esc(s.text)+'</div></div>').join('');
+    return d;
+  }
+  if(b.type==='scene'){ return sceneActivity(); }
+  if(b.type==='illustration'){ return illustrationBlock(b); }
+  if(b.type==='diagram'){ return diagramBlock(b); }
+  if(b.type==='activity'){ return forceActivity(b, (page&&page.id)||'', idx==null?0:idx); }
+  if(b.type==='question'){ return questionBlock(b); }
+  d.textContent = '';
+  return d;
+}
+
+/* 数据驱动的受力图（生成课用；不依赖写死情境） */
+const FCOL = {g:'#e5484d', n:'#2f6f9f', p:'#2c7a58', gd:'#c78b1a', ng:'#6b7280'};
+function fcol(c){ return FCOL[c] || '#2f6f9f'; }
+
+function surfaceSVG(kind){
+  if(kind==='water'){
+    return '<rect x="60" y="230" width="600" height="238" rx="6" fill="#dbeafe"/>'+
+      '<path d="M60 230q30 -11 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0" fill="none" stroke="#7fb0e8" stroke-width="2"/>'+
+      '<text x="70" y="460" font-size="11.5" fill="#4a7fb5">水</text>';
+  }
+  if(kind==='ground'){
+    return '<rect x="60" y="300" width="600" height="30" fill="#eceae3"/>'+
+      '<line x1="60" y1="300" x2="660" y2="300" stroke="#b8b3a6" stroke-width="3"/>'+
+      '<text x="70" y="326" font-size="11.5" fill="#8a8d93">地面</text>';
+  }
+  if(kind==='table'){
+    return '<rect x="120" y="300" width="480" height="16" rx="2" fill="#f0ede5" stroke="#cfc9bb" stroke-width="1"/>'+
+      '<line x1="120" y1="300" x2="600" y2="300" stroke="#b0a99a" stroke-width="3" stroke-linecap="round"/>'+
+      '<text x="130" y="332" font-size="11.5" fill="#8a8d93">桌面</text>';
+  }
+  return '';
+}
+
+function forceFigureSVG(spec, activeIds){
+  const obj = spec.object || '物体';
+  const surface = spec.surface || 'none';
+  const isWater = surface === 'water';
+  const sy = isWater ? 230 : 300;
+  const w = 140, h = 80, cx = 360;
+  let oy = sy - h;
+  if(isWater){
+    const st = spec.object_state || 'partial';
+    if(st === 'partial') oy = sy - h + 26;
+    else if(st === 'submerged') oy = sy + 26;
+    else if(st === 'bottom') oy = sy + 60;
+  }
+  const isBall = /球/.test(obj);
+  const oy2 = oy + h, cy = oy + h/2;
+  const left = isBall ? cx - 40 : cx - w/2, right = isBall ? cx + 40 : cx + w/2;
+  const vbY = isWater ? 0 : 60, vbH = isWater ? 480 : 340;
+  let s = '<svg viewBox="0 '+vbY+' 720 '+vbH+'" style="width:100%;border:1px solid var(--line);border-radius:12px;background:#fff" role="img" aria-label="受力示意图">';
+  s += surfaceSVG(surface);
+  if(surface==='table' || surface==='ground'){
+    s += '<ellipse cx="'+cx+'" cy="'+sy+'" rx="'+(isBall?34:w/2+8)+'" ry="4.5" fill="rgba(40,40,50,.10)"/>';
+  }
+  if(isBall){
+    s += '<circle cx="'+cx+'" cy="'+cy+'" r="40" fill="#e6f0ed" stroke="#176451" stroke-width="2"/>';
+  } else {
+    s += '<rect x="'+left+'" y="'+oy+'" width="'+w+'" height="'+h+'" rx="8" fill="#e6f0ed" stroke="#176451" stroke-width="2"/>';
+  }
+  s += '<text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#4a3b7a">'+esc(obj)+'</text>';
+  const groups = {};
+  (spec.forces || []).forEach(f=>{
+    if(activeIds && activeIds.indexOf(f.id) < 0) return;
+    (groups[f.dir] = groups[f.dir] || []).push(f);
+  });
+  Object.keys(groups).forEach(dir=>{
+    const arr = groups[dir];
+    arr.forEach((f, i)=>{
+      const off = (i - (arr.length-1)/2) * 34;
+      const side = arr.length > 1 ? (i % 2 === 0 ? -1 : 1) : 1;
+      const c = fcol(f.color);
+      const L = 78 * (Number(f.len) || 1);
+      let x1,y1,x2,y2,lx,ly,anchor='start';
+      if(dir==='up'){ x1=cx+off;y1=oy; x2=x1; y2=Math.max(16, oy-L); anchor=side<0?'end':'start'; lx=x2+(side<0?-8:8); ly=Math.max(14, y2+5); }
+      else if(dir==='down'){ x1=cx+off;y1=oy2; x2=x1; y2=Math.min(474, oy2+L); anchor=side<0?'end':'start'; lx=x2+(side<0?-8:8); ly=y2-8; }
+      else if(dir==='left'){ x1=left;y1=cy+off; x2=Math.max(40, left-L); y2=y1; lx=x2-10; ly=y2-9; anchor='end'; }
+      else { x1=right;y1=cy+off; x2=Math.min(680, right+L); y2=y1; lx=x2+10; ly=y2-9; }
+      s += '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="3.5" stroke-linecap="round"/>'+
+           head(x1,y1,x2,y2,c)+
+           '<text x="'+lx+'" y="'+ly+'" text-anchor="'+anchor+'" font-size="13" font-weight="600" fill="'+c+'">'+esc(f.label)+'</text>';
+    });
+  });
+  return s + '</svg>';
+}
+
+function diagramBlock(b){
+  const d = el('div'); d.style.margin='0 0 16px';
+  d.innerHTML = forceFigureSVG(b, null);
+  if(b.caption){ const c = el('div'); c.className='faint tiny'; c.style.marginTop='6px'; c.textContent=b.caption; d.appendChild(c); }
+  return d;
+}
+
+/* 非力学示意图（声/光/热/电/磁）：数据驱动图元，点击图元看说明 */
+const ICOL = {ink:'#3d3d4d', accent:'#176451', muted:'#8a8d93',
+              g:'#e5484d', n:'#2f6f9f', p:'#2c7a58', gd:'#c78b1a', ng:'#6b7280'};
+function icol(c){ return ICOL[c] || ICOL.ink; }
+
+function head100(x1,y1,x2,y2,color){
+  const a = Math.atan2(y2-y1, x2-x1), L=3.2, W=1.7;
+  const bx = x2-L*Math.cos(a), by = y2-L*Math.sin(a);
+  const px = -Math.sin(a)*W, py = Math.cos(a)*W;
+  return '<polygon points="'+x2+','+y2+' '+(bx+px)+','+(by+py)+' '+(bx-px)+','+(by-py)+'" fill="'+color+'"/>';
+}
+
+function illustrationSVG(b, activeIdx){
+  const shapes = b.shapes||[];
+  let s = '<svg viewBox="-3 -3 106 106" style="width:100%;max-width:520px;display:block;margin:0 auto" role="img" aria-label="示意图">';
+  shapes.forEach((sh, i)=>{
+    const col = icol(sh.color), on = activeIdx===i;
+    const sw = on ? 1.2 : 0.7;
+    const fill = on ? '#f0e8fb' : '#f7f7fb';
+    const g0 = '<g data-shape="'+i+'" style="cursor:'+(sh.note?'pointer':'default')+'">';
+    if(sh.s==='box'){
+      s += g0+'<rect x="'+sh.x+'" y="'+sh.y+'" width="'+sh.w+'" height="'+sh.h+'" rx="1.5" fill="'+fill+'" stroke="'+col+'" stroke-width="'+sw+'"/>';
+      if(sh.label) s += '<text x="'+(sh.x+sh.w/2)+'" y="'+(sh.y+sh.h/2+1.2)+'" text-anchor="middle" font-size="3.4" font-weight="600" fill="'+col+'">'+esc(sh.label)+'</text>';
+      s += '</g>';
+    } else if(sh.s==='circle'){
+      s += g0+'<circle cx="'+sh.x+'" cy="'+sh.y+'" r="'+sh.r+'" fill="'+fill+'" stroke="'+col+'" stroke-width="'+sw+'"/>';
+      if(sh.label) s += '<text x="'+sh.x+'" y="'+(sh.y+sh.r+3.6)+'" text-anchor="middle" font-size="3.2" font-weight="600" fill="'+col+'">'+esc(sh.label)+'</text>';
+      s += '</g>';
+    } else if(sh.s==='arrow' || sh.s==='ray'){
+      const dash = sh.s==='ray' ? ' stroke-dasharray="2.6 1.6"' : '';
+      s += g0+'<line x1="'+sh.x1+'" y1="'+sh.y1+'" x2="'+sh.x2+'" y2="'+sh.y2+'" stroke="'+col+'" stroke-width="'+sw+'" stroke-linecap="round"'+dash+'/>'+head100(sh.x1,sh.y1,sh.x2,sh.y2,col);
+      if(sh.label) s += '<text x="'+((sh.x1+sh.x2)/2+1.4)+'" y="'+((sh.y1+sh.y2)/2-1.2)+'" font-size="3.2" fill="'+col+'">'+esc(sh.label)+'</text>';
+      s += '</g>';
+    } else if(sh.s==='wave'){
+      const A=3.0, cy=(sh.y1+sh.y2)/2, xa=Math.min(sh.x1,sh.x2), xb=Math.max(sh.x1,sh.x2);
+      const n=6, dx=(xb-xa)/n; let d='M '+xa+' '+cy;
+      for(let k=0;k<n;k++){ d += ' q '+(dx/4)+' '+((k%2)?A:-A)+' '+(dx/2)+' 0'; }
+      s += g0+'<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+sw+'" stroke-linecap="round"/>';
+      if(sh.label) s += '<text x="'+((sh.x1+sh.x2)/2)+'" y="'+(cy-5)+'" text-anchor="middle" font-size="3.2" fill="'+col+'">'+esc(sh.label)+'</text>';
+      s += '</g>';
+    } else if(sh.s==='text'){
+      s += g0+'<text x="'+sh.x+'" y="'+sh.y+'" text-anchor="middle" font-size="3.7" font-weight="600" fill="'+col+'">'+esc(sh.label)+'</text></g>';
+    }
+  });
+  return s+'</svg>';
+}
+
+function illustrationBlock(b){
+  const wrap = el('div'); wrap.className='activity';
+  const shapes = b.shapes||[];
+  let html = b.title ? '<div style="font-weight:640;margin-bottom:8px">'+esc(b.title)+'</div>' : '';
+  html += '<div class="canvas" id="illCanvas"></div>'+
+          '<div class="fb wait hidden" id="illNote" style="margin-top:10px"></div>';
+  if(b.caption) html += '<div class="faint tiny" style="margin-top:8px">'+esc(b.caption)+'</div>';
+  wrap.innerHTML = html;
+  const canvas = $('#illCanvas', wrap), noteEl = $('#illNote', wrap);
+  const draw = (active)=>{
+    canvas.innerHTML = illustrationSVG(b, active);
+    const sh = (active==null) ? null : shapes[active];
+    if(sh && sh.note){ noteEl.className='fb wait'; noteEl.textContent = (sh.label?sh.label+'：':'')+sh.note; }
+    else noteEl.className='fb wait hidden';
+    $$('[data-shape]', canvas).forEach(g=>{
+      const i = +g.dataset.shape;
+      if(shapes[i] && shapes[i].note) g.onclick = ()=> draw(active===i ? null : i);
+    });
+  };
+  draw(null);
+  return wrap;
+}
+
+function forceActivity(b, pageId, idx){
+  const wrap = el('div'); wrap.className='activity';
+  const key = 'act:'+(S.lessonId||'')+':'+pageId+':'+idx;
+  S.acts = S.acts || {};
+  const saved = (S.progress.notes||{})[key];
+  const st = S.acts[key] || (saved && typeof saved==='object'
+    ? {sel:Array.isArray(saved.sel)?saved.sel.slice():[], checked:!!saved.checked, ok:!!saved.ok,
+       extra:Number(saved.extra)||0, missing:Number(saved.missing)||0}
+    : {sel:[], checked:false, ok:false, extra:0, missing:0});
+  S.acts[key] = st;
+  const persist = ()=>{
+    S.progress.notes = S.progress.notes || {};
+    S.progress.notes[key] = {sel:st.sel.slice(), checked:st.checked, ok:st.ok, extra:st.extra, missing:st.missing};
+    saveProgress();
+  };
+  const draw = ()=>{
+    const forces = b.forces || [];
+    const correctIds = forces.filter(f=>f.correct).map(f=>f.id);
+    const shown = st.checked ? correctIds : st.sel;
+    let html = b.title ? '<div style="font-weight:640;margin-bottom:8px">'+esc(b.title)+'</div>' : '';
+    html += '<div class="canvas">'+forceFigureSVG(b, shown)+'</div>';
+    html += '<div class="faint tiny" style="margin:10px 0 6px">点一下，把作用在「'+esc(b.object||'物体')+'」上的力选进来：</div><div class="palette">';
+    forces.forEach(f=>{
+      const on = (st.checked ? f.correct : st.sel.indexOf(f.id)>=0);
+      html += '<button class="fbtn'+(on?' on':'')+'" data-f="'+esc(f.id)+'"><b><span class="dot" style="background:'+fcol(f.color)+'"></span>'+esc(f.label)+'</b><span>'+esc(f.from||'')+'</span></button>';
+    });
+    html += '</div><div class="row wrap" style="margin-top:11px"><button class="btn primary sm" id="checkAct">检查受力图</button>'+
+            '<button class="btn sm" id="resetAct">重置</button></div>';
+    html += st.checked
+      ? '<div class="fb '+(st.ok?'ok':'bad')+'">'+(st.ok
+          ? '✓ 正确：这些力确实都作用在它上面。'
+          : '✗ '+(esc(b.hint)||('再检查一下：多选了 '+st.extra+' 个、漏选了 '+st.missing+' 个。')))+'</div>'
+      : '<div class="fb hidden"></div>';
+    wrap.innerHTML = html;
+    $$('[data-f]', wrap).forEach(btn=> btn.onclick = ()=>{
+      if(st.checked) return;
+      const id = btn.dataset.f, i = st.sel.indexOf(id);
+      if(i>=0) st.sel.splice(i,1); else st.sel.push(id);
+      persist(); draw();
+    });
+    $('#checkAct', wrap).onclick = ()=>{
+      if(!st.sel.length){ toast('先选出你认为作用在它上面的力'); return; }
+      const extra = st.sel.filter(k=>correctIds.indexOf(k)<0);
+      const missing = correctIds.filter(k=>st.sel.indexOf(k)<0);
+      st.checked = true; st.ok = !extra.length && !missing.length;
+      st.extra = extra.length; st.missing = missing.length;
+      persist(); draw();
+    };
+    $('#resetAct', wrap).onclick = ()=>{
+      st.sel = []; st.checked = false; st.ok = false; st.extra = 0; st.missing = 0;
+      persist(); draw();
+    };
+  };
+  draw();
+  return wrap;
+}
+
+/* 受力图活动 */
+const FORCES = {
+  G_book:{label:'书的重力', from:'地球', on:'book', color:'var(--g)', dir:'down'},
+  N_book:{label:'桌面对书的支持力', from:'桌面', on:'book', color:'var(--n)', dir:'up'},
+  P_desk:{label:'书对桌面的压力', from:'书', on:'desk', color:'var(--p)', dir:'down'},
+  G_desk:{label:'桌面的重力', from:'地球', on:'desk', color:'var(--gd)', dir:'down'},
+  N_ground:{label:'地面对桌面的支持力', from:'地面', on:'desk', color:'var(--ng)', dir:'up'}
+};
+const EXPECT = {book:['G_book','N_book'], desk:['P_desk','G_desk','N_ground']};
+const OBJ_LABEL = {book:'书', desk:'桌面'};
+
+function sceneActivity(){
+  const wrap = el('div'); wrap.className='activity';
+  wrap.innerHTML =
+    '<div class="canvas" id="sceneCanvas"></div>'+
+    '<div class="row wrap" style="margin-top:11px"><span class="faint tiny">研究对象</span>'+
+      '<button class="btn sm'+(S.scene.object==='book'?' primary':'')+'" data-obj="book">书</button>'+
+      '<button class="btn sm'+(S.scene.object==='desk'?' primary':'')+'" data-obj="desk">桌面</button>'+
+      '<span class="faint tiny" id="objHint">'+(S.scene.object?'':'先选择研究对象')+'</span></div>'+
+    '<div class="palette" id="palette"></div>'+
+    '<div class="row wrap" style="margin-top:11px">'+
+      '<button class="btn primary sm" id="checkDiagram">检查受力图</button>'+
+      '<button class="btn sm" id="resetDiagram">重置</button>'+
+      '<span class="faint tiny" id="diagState"></span></div>'+
+    '<div id="diagFb" class="fb wait hidden"></div>';
+  setTimeout(()=>{
+    drawScene();
+    $$('[data-obj]', wrap).forEach(b=> b.onclick = ()=>{
+      S.scene.object = b.dataset.obj; S.scene.forces = [];
+      saveScene(); renderPage(); renderHelp();
+    });
+    const pal = $('#palette', wrap); pal.innerHTML='';
+    Object.keys(FORCES).forEach(k=>{
+      const f = FORCES[k];
+      const on = S.scene.forces.includes(k);
+      const btn = el('button'); btn.className='fbtn'+(on?' on':''); btn.dataset.force=k;
+      btn.innerHTML = '<b><span class="dot" style="background:'+f.color+'"></span>'+esc(f.label)+'</b><span>'+esc(f.from)+' → '+esc(OBJ_LABEL[f.on])+'</span>';
+      btn.onclick = ()=>{
+        if(!S.scene.object){ toast('先选择研究对象'); return; }
+        const i = S.scene.forces.indexOf(k);
+        if(i>=0) S.scene.forces.splice(i,1); else S.scene.forces.push(k);
+        saveScene(); renderPage();
+      };
+      pal.appendChild(btn);
+    });
+    $('#checkDiagram', wrap).onclick = ()=>{
+      if(!S.scene.object){ toast('先选择研究对象'); return; }
+      const expect = EXPECT[S.scene.object];
+      const extra = S.scene.forces.filter(k=>!expect.includes(k));
+      const missing = expect.filter(k=>!S.scene.forces.includes(k));
+      let ok=false, msg='';
+      if(extra.length){
+        const f = FORCES[extra[0]];
+        msg = '「'+f.label+'」的受力物体是'+OBJ_LABEL[f.on]+'，不是'+OBJ_LABEL[S.scene.object]+'。';
+      } else if(missing.length){
+        msg = S.scene.object==='desk' && missing.includes('G_desk')
+          ? '桌面受力图还不完整：桌面有质量，也受重力。'
+          : '还缺一个作用在'+OBJ_LABEL[S.scene.object]+'上的力。';
+      } else { ok=true; msg='正确：这些力都作用在你的研究对象上。'; }
+      const fb = $('#diagFb', wrap); fb.classList.remove('hidden'); fb.className='fb '+(ok?'ok':'bad'); fb.textContent=msg;
+      $('#diagState', wrap).textContent = ok ? '已通过' : '再试一次';
+      S.progress.notes = S.progress.notes||{};
+      S.progress.notes['p2.activity'] = Object.assign({}, S.scene, {ok:ok});
+      saveProgress();
+    };
+    $('#resetDiagram', wrap).onclick = ()=>{
+      S.scene = {object:null, forces:[]}; saveScene(); renderPage();
+    };
+  }, 0);
+  return wrap;
+}
+
+function drawScene(){
+  const host = $('#sceneCanvas'); if(!host) return;
+  const A = (id,x1,y1,x2,y2)=>{
+    const f = FORCES[id];
+    const on = S.helpRef===id;
+    return '<g data-force="'+id+'" role="button" tabindex="0" style="cursor:pointer">'+
+      '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+f.color+'" stroke-width="'+(on?5:3)+'" stroke-linecap="round"/>'+
+      head(x1,y1,x2,y2,f.color)+
+      '<text x="'+(x2+11)+'" y="'+(y2+4)+'" font-size="12.5" font-weight="600" fill="'+f.color+'">'+esc(f.label)+'</text></g>';
+  };
+  const has = k=> S.scene.forces.includes(k);
+  host.innerHTML = '<svg viewBox="0 0 720 400" role="img" aria-label="受力图活动">'+
+    '<rect x="60" y="326" width="600" height="8" rx="3" fill="#e9e7e1"/>'+
+    '<text x="70" y="352" font-size="11.5" fill="#8a8d93">地面</text>'+
+    '<rect x="120" y="296" width="480" height="16" rx="3" fill="#fff" stroke="#d3d0c7" stroke-width="1.5"/>'+
+    '<g data-obj="desk" style="cursor:pointer"><rect x="120" y="296" width="480" height="16" fill="transparent"/>'+
+      '<text x="130" y="290" font-size="12.5" font-weight="600" fill="'+(S.scene.object==='desk'?'#0f4a43':'#55585e')+'">桌面</text>'+
+      (S.scene.object==='desk'?'<rect x="120" y="296" width="480" height="16" fill="none" stroke="#175d55" stroke-width="2.5"/>':'')+'</g>'+
+    '<g data-obj="book" style="cursor:pointer">'+
+      '<rect x="285" y="254" width="150" height="42" rx="4" fill="'+(S.scene.object==='book'?'#e6f0ed':'#fff')+'" stroke="'+(S.scene.object==='book'?'#175d55':'#d3d0c7')+'" stroke-width="'+(S.scene.object==='book'?2.5:1.5)+'"/>'+
+      '<text x="360" y="280" text-anchor="middle" font-size="13" font-weight="600" fill="'+(S.scene.object==='book'?'#0f4a43':'#55585e')+'">书</text></g>'+
+    (has('G_book')?A('G_book',360,296,360,354):'')+
+    (has('N_book')?A('N_book',360,254,360,196):'')+
+    (has('P_desk')?A('P_desk',470,312,470,370):'')+
+    (has('G_desk')?A('G_desk',200,312,200,370):'')+
+    (has('N_ground')?A('N_ground',150,326,150,268):'')+
+    '<text x="22" y="26" font-size="12" fill="#8a8d93">选择研究对象，把作用在它上面的力加进来。点击箭头查看说明。</text>'+
+  '</svg>';
+  $$('[data-force]', host).forEach(g=>{
+    const act = ()=>{ S.helpRef = g.dataset.force; renderHelp(); drawScene(); };
+    g.onclick = act;
+    g.onkeydown = e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } };
+  });
+  $$('[data-obj]', host).forEach(g=>{
+    g.onclick = ()=>{ S.scene.object = g.dataset.obj; S.scene.forces = []; saveScene(); renderPage(); renderHelp(); };
+  });
+}
+function head(x1,y1,x2,y2,color){
+  const a = Math.atan2(y2-y1, x2-x1), L=11, W=6;
+  const bx = x2-L*Math.cos(a), by = y2-L*Math.sin(a);
+  const px = -Math.sin(a)*W, py = Math.cos(a)*W;
+  return '<polygon points="'+x2+','+y2+' '+(bx+px)+','+(by+py)+' '+(bx-px)+','+(by-py)+'" fill="'+color+'"/>';
+}
+function saveScene(){
+  S.progress.notes = S.progress.notes||{};
+  S.progress.notes['p2.activity'] = Object.assign({}, S.scene);
+  saveProgress();
+}
+function figureSVG(name){
+  if(name!=='balance_vs_interaction') return '';
+  return '<svg viewBox="0 0 720 360" style="width:100%;border:1px solid var(--line);border-radius:12px;background:#fff">'+
+    '<rect x="150" y="252" width="420" height="14" rx="3" fill="#fff" stroke="#d3d0c7" stroke-width="1.5"/>'+
+    '<rect x="280" y="214" width="150" height="38" rx="4" fill="#e6f0ed" stroke="#175d55" stroke-width="2"/>'+
+    '<text x="355" y="239" text-anchor="middle" font-size="12.5" fill="#0f4a43" font-weight="600">书</text>'+
+    '<line x1="200" y1="214" x2="200" y2="156" stroke="#2f6f9f" stroke-width="3.5"/><polygon points="200,150 194,162 206,162" fill="#2f6f9f"/>'+
+    '<line x1="200" y1="252" x2="200" y2="316" stroke="#a93b30" stroke-width="3.5"/><polygon points="200,322 194,310 206,310" fill="#a93b30"/>'+
+    '<text x="212" y="174" font-size="12.5" fill="#2f6f9f" font-weight="600">N 支持力（桌→书）</text>'+
+    '<text x="212" y="308" font-size="12.5" fill="#a93b30" font-weight="600">G 重力（地球→书）</text>'+
+    '<text x="120" y="352" font-size="12.5" fill="#191a1c" font-weight="700">① 都作用在「书」上 → 一对平衡力</text>'+
+    '<line x1="540" y1="214" x2="540" y2="156" stroke="#2f6f9f" stroke-width="3.5"/><polygon points="540,150 534,162 546,162" fill="#2f6f9f"/>'+
+    '<line x1="540" y1="266" x2="540" y2="330" stroke="#2c7a58" stroke-width="3.5"/><polygon points="540,336 534,324 546,324" fill="#2c7a58"/>'+
+    '<text x="400" y="174" font-size="12.5" fill="#2f6f9f" font-weight="600">N 桌对书（作用在书）</text>'+
+    '<text x="400" y="322" font-size="12.5" fill="#2c7a58" font-weight="600">P 书对桌（作用在桌面）</text>'+
+    '<text x="400" y="352" font-size="12.5" fill="#191a1c" font-weight="700">② 作用在两个物体上 → 相互作用力</text>'+
+  '</svg>';
+}
+
+/* 题目 */
+function questionBlock(b){
+  const d = el('div'); d.className='qbox';
+  d.innerHTML = '<div class="qstem">'+esc(b.stem)+'</div>';
+  const saved = (S.progress.answers||{})[b.id];
+  const sel = S.qsel[b.id] || (saved ? saved.answer : null);
+  const opts = el('div');
+  (b.options||[]).forEach(([k,txt])=>{
+    const btn = el('button'); btn.className='opt'+(sel===k?' sel':''); btn.textContent=k+'. '+txt;
+    if(saved){
+      btn.disabled = true;
+      if(k===saved.answer) btn.classList.add(saved.correct?'right':'wrong');
+    } else {
+      btn.onclick = ()=> submitAnswer(b, k, d);
+    }
+    opts.appendChild(btn);
+  });
+  d.appendChild(opts);
+  const res = el('div'); res.className='fb hidden';
+  if(saved){
+    res.className='fb '+(saved.correct?'ok':'bad');
+    res.textContent = saved.correct ? '这题已答对。' : '这题已作答。可以回到上面讲解再看一次。';
+  }
+  d.appendChild(res);
+  return d;
+}
+
+async function submitAnswer(b, k, blockEl){
+  if(S.qsel[b.id]) return;
+  S.qsel[b.id] = k;
+  const res = blockEl.querySelector('.fb');
+  res.className='fb wait'; res.textContent='判题中…';
+  $$('.opt', blockEl).forEach(x=>x.disabled=true);
+  try{
+    const r = await api('/api/learning/lesson/'+encodeURIComponent(S.lessonId)+'/answer',
+      {method:'POST', body:JSON.stringify({page_id:'', question_id:b.id, answer:k})});
+    if(r.ok){
+      S.progress.answers = (r.progress && r.progress.answers) || S.progress.answers;
+      res.className = 'fb '+(r.correct?'ok':'bad');
+      res.textContent = (r.correct?'✓ ':'✗ ')+(r.explain||'');
+      $$('.opt', blockEl).forEach(x=>{
+        const t = x.textContent.trim()[0];
+        if(t===r.answer && r.correct) x.classList.add('right');
+        if(t===k && !r.correct) x.classList.add('wrong');
+      });
+      if(!r.correct) delete S.qsel[b.id];
+      if(window.KTCoach) window.KTCoach.answered({
+        correct:!!r.correct, selected:k, answer:r.answer||'', explain:r.explain||'',
+        question:b.stem||'', options:(b.options||[]).map(x=>x[1]),
+        lesson_id:S.lessonId, page_index:S.page, page_title:(S.lesson.pages[S.page]||{}).title||''
+      });
+    } else {
+      res.className='fb bad'; res.textContent = r.msg || '判题失败，可以继续下一页。';
+      delete S.qsel[b.id];
+      $$('.opt', blockEl).forEach(x=>x.disabled=false);
+    }
+  }catch(e){
+    res.className='fb bad'; res.textContent = '判题服务暂时不可用（'+e.message+'），可以继续下一页。';
+    delete S.qsel[b.id];
+    $$('.opt', blockEl).forEach(x=>x.disabled=false);
+  }
+}
+
+let saveTimer = null;
+let pendingProgress = null;
+
+function saveProgress(){
+  if(!S.lessonId) return;
+  const state = $('#saveState');
+  if(state) state.textContent = '保存中…';
+  pendingProgress = {
+    lessonId: S.lessonId,
+    page: S.page,
+    notes: JSON.parse(JSON.stringify(S.progress.notes || {}))
+  };
+  if(saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{ flushProgress(); }, 400);
+}
+
+async function flushProgress(){
+  if(saveTimer){ clearTimeout(saveTimer); saveTimer = null; }
+  const p = pendingProgress;
+  if(!p) return;
+  pendingProgress = null;
+  try{
+    await api('/api/learning/lesson/'+encodeURIComponent(p.lessonId)+'/progress',
+      {method:'POST', body:JSON.stringify({page_index:p.page, notes:p.notes})});
+    const state = $('#saveState');
+    if(state) state.textContent = '已保存';
+    railLessons = null;
+    renderRailLessons(true);
+  }catch(_){
+    const state = $('#saveState');
+    if(state) state.textContent = '未保存（可重试）';
+    pendingProgress = pendingProgress || p;
+  }
+}
+
+window.addEventListener('beforeunload', ()=>{
+  if(!pendingProgress || !TOKEN) return;
+  try{
+    fetch('/api/learning/lesson/'+encodeURIComponent(pendingProgress.lessonId)+'/progress', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','X-Token':TOKEN},
+      body:JSON.stringify({page_index:pendingProgress.page, notes:pendingProgress.notes}),
+      keepalive:true
+    });
+  }catch(_){}
+});
+
+$('#prevBtn').onclick = ()=>{ if(S.page>0) goPage(S.page-1); };
+$('#nextBtn').onclick = ()=>{
+  if(S.page < S.lesson.pages.length-1) goPage(S.page+1);
+  else { saveProgress(); toast('本节已读到最后一页，可以去闯关检验。'); }
+};
+
+/* 帮助面板 */
+function closeHelp(){ $('#helpPanel').classList.add('hidden'); }
+$('#helpClose').onclick = closeHelp;
+function renderHelp(){
+  if(!S.lesson){ return; }
+  $('#helpPanel').classList.remove('hidden');
+  const box = $('#helpBody');
+  if(S.helpRef && FORCES[S.helpRef]){
+    const f = FORCES[S.helpRef];
+    box.innerHTML = guidedTutorPanel() +
+      '<div class="pill brand" style="margin-bottom:10px">已引用：'+esc(f.label)+'</div>'+
+      '<p class="small" style="margin:0 0 8px">'+esc(f.label)+'：'+esc(f.from)+' → '+esc(OBJ_LABEL[f.on])+'，方向'+(f.dir==='up'?'竖直向上':'竖直向下')+'。</p>'+
+      '<p class="small muted" style="margin:0 0 12px">判断它是否属于你的研究对象：看受力物体是谁。</p>'+
+      '<div class="divider"></div>'+
+      '<div class="faint tiny" style="margin-bottom:6px">继续问</div>'+
+      '<textarea id="helpAsk" rows="2" style="width:100%;padding:9px 11px;border:1px solid var(--line-2);border-radius:9px;font-size:13px" placeholder="针对这个力继续问…"></textarea>'+
+      '<button class="btn sm" id="helpAskBtn" style="margin-top:8px">提问</button>'+
+      '<div id="helpAskRes"></div>';
+    $('#helpAskBtn').onclick = async ()=>{
+      const q = ($('#helpAsk').value||'').trim();
+      if(!q){ toast('先写下你的问题'); return; }
+      const out = $('#helpAskRes');
+      out.innerHTML = '<div class="fb wait">正在想…</div>';
+      try{
+        const r = await api('/api/tutor/help',{method:'POST',timeout:25000,body:JSON.stringify({
+          lesson_id:S.lessonId, question:q, stuck_at:'想检查解法', work:f.label
+        })});
+        out.innerHTML = '<div class="fb '+(r.source==='local'?'warn':'ok')+'" style="white-space:pre-wrap">'+esc(r.guidance||'')+'</div>'+
+          (r.source==='local'?'<div class="faint tiny" style="margin-top:6px">当前为本地提示。</div>':'');
+        if(window.KTMath)KTMath.render(out);
+      }catch(e){ out.innerHTML = '<div class="fb bad">暂时无法回答，可继续学习。</div>'; }
+    };
+  } else {
+    box.innerHTML = guidedTutorPanel() +
+      '<p class="muted small" style="margin:0 0 12px">点击图中的力箭头或示意图元素，这里会显示与它相关的说明。也可以直接问一个问题。</p>'+
+      '<div class="divider"></div>'+
+      '<textarea id="helpAsk" rows="3" style="width:100%;padding:9px 11px;border:1px solid var(--line-2);border-radius:9px;font-size:13px" placeholder="例如：为什么支持力作用在书上？"></textarea>'+
+      '<button class="btn sm" id="helpAskBtn" style="margin-top:8px">提问</button>'+
+      '<div id="helpAskRes"></div>';
+    $('#helpAskBtn').onclick = async ()=>{
+      const q = ($('#helpAsk').value||'').trim();
+      if(!q){ toast('先写下你的问题'); return; }
+      const out = $('#helpAskRes');
+      out.innerHTML = '<div class="fb wait">正在想…</div>';
+      try{
+        const r = await api('/api/tutor/help',{method:'POST',timeout:25000,body:JSON.stringify({question:q, lesson_id:S.lessonId})});
+        out.innerHTML = '<div class="fb '+(r.source==='local'?'warn':'ok')+'" style="white-space:pre-wrap">'+esc(r.guidance||'')+'</div>';
+        if(window.KTMath)KTMath.render(out);
+      }catch(e){ out.innerHTML = '<div class="fb bad">暂时无法回答，可继续学习。</div>'; }
+    };
+  }
+  bindGuidedTutor();
+}
+
+function guidedTutorPanel(){
+  const g=S.guidedTutor;
+  if(!g){
+    const page=(S.lesson.pages||[])[S.page]||{};
+    const q=(page.blocks||[]).find(b=>b.type==='question');
+    return '<section class="card" style="padding:12px;margin-bottom:14px">'+
+      '<div style="font-weight:650">一起找到下一步</div>'+
+      '<p class="faint tiny" style="margin:5px 0 9px">先说说你的思路；我会逐步提示，再用新情境检查能否迁移。</p>'+
+      '<textarea id="guidedQuestion" rows="2" style="width:100%;padding:8px;border:1px solid var(--line-2);border-radius:8px" placeholder="你现在想解决什么？">'+esc(q?q.stem:(S.lesson.title||''))+'</textarea>'+
+      '<textarea id="guidedWork" rows="2" style="width:100%;padding:8px;border:1px solid var(--line-2);border-radius:8px;margin-top:6px" placeholder="你已经怎么想了？卡在哪一步？"></textarea>'+
+      '<button class="btn primary sm" id="guidedStart" style="margin-top:7px">开始引导</button><div id="guidedResult"></div></section>';
+  }
+  let body='';
+  if(g.phase==='diagnose'||g.phase==='hint1'||g.phase==='hint2'){
+    body='<div class="fb '+(g.phase==='diagnose'?'':'wait')+'" style="white-space:pre-wrap">'+esc(g.prompt||'')+'</div>'+
+      '<textarea id="guidedResponse" rows="3" style="width:100%;padding:8px;border:1px solid var(--line-2);border-radius:8px;margin-top:8px" placeholder="写下你的判断或下一步">'+esc(g.last_response||'')+'</textarea>'+
+      '<label class="faint tiny"><input type="checkbox" id="guidedStuck"> 我还是卡住了</label><br>'+
+      '<button class="btn primary sm" id="guidedRespond" style="margin-top:6px">继续</button>';
+  }else if(g.phase==='transfer'){
+    body='<div class="fb wait" style="white-space:pre-wrap">迁移检查：'+esc(g.transfer_prompt||g.prompt||'')+'</div>'+
+      '<textarea id="guidedTransferAnswer" rows="3" style="width:100%;padding:8px;border:1px solid var(--line-2);border-radius:8px;margin-top:8px" placeholder="独立写出答案和理由"></textarea>'+
+      '<button class="btn primary sm" id="guidedTransfer" style="margin-top:6px">提交迁移作答</button>';
+  }else{
+    body='<div class="fb '+(g.transfer_correct?'ok':'warn')+'" style="white-space:pre-wrap">'+esc(g.feedback||'本次练习已记录')+'</div>'+
+      '<p class="faint tiny">这次表现会作为一条练习证据，不会单独判定为已经掌握。</p>'+
+      '<textarea id="guidedReflection" rows="2" style="width:100%;padding:8px;border:1px solid var(--line-2);border-radius:8px" placeholder="你现在弄清楚了什么？（可选）"></textarea>'+
+      '<button class="btn sm" id="guidedComplete" style="margin-top:6px">结束本次辅导</button>';
+  }
+  const refs=(g.memory_citations||[]).length?'<div class="faint tiny" style="margin-top:6px">参考了 '+g.memory_citations.length+' 条学习记录</div>':'';
+  return '<section class="card" style="padding:12px;margin-bottom:14px"><div class="row between"><b>学习辅导 · '+
+    esc({diagnose:'先听听你的思路',hint1:'提示 1 / 2',hint2:'提示 2 / 2',transfer:'换个情境试试',complete:'本次已完成',needs_practice:'这一步再练练'}[g.phase]||'继续')+
+    '</b></div><div style="margin-top:9px">'+body+refs+'</div><div id="guidedResult"></div></section>';
+}
+
+function bindGuidedTutor(){
+  const start=$('#guidedStart'); if(start) start.onclick=async()=>{
+    const question=($('#guidedQuestion').value||'').trim();
+    const work=($('#guidedWork').value||'').trim();
+    if(!question){toast('先写下你想解决的问题');return;}
+    const out=$('#guidedResult'); out.innerHTML='<div class="fb wait">正在准备辅导…</div>';
+    const page=(S.lesson.pages||[])[S.page]||{};
+    const q=(page.blocks||[]).find(b=>b.type==='question');
+    try{
+      const r=await api('/api/tutor/learning/start',{method:'POST',body:JSON.stringify({
+        question,work,concept:S.lesson.concept||S.lesson.title||''})});
+      saveGuidedTutor({cycleId:r.cycle_id,phase:r.phase,prompt:r.prompt,memory_citations:r.memory_citations||[]});
+      renderHelp();
+    }catch(e){out.innerHTML='<div class="fb bad">辅导暂不可用，你的思路没有丢失。'+esc(e.message)+'</div>';}
+  };
+  const respond=$('#guidedRespond'); if(respond) respond.onclick=async()=>{
+    const response=($('#guidedResponse').value||'').trim(); if(!response){toast('先写下你的想法');return;}
+    const out=$('#guidedResult'); out.innerHTML='<div class="fb wait">正在根据你的思路准备提示…</div>';
+    try{
+      const r=await api('/api/tutor/learning/step',{method:'POST',body:JSON.stringify({
+        cycle_id:S.guidedTutor.cycleId,response,stuck:$('#guidedStuck').checked})});
+      saveGuidedTutor({...S.guidedTutor,...r,last_response:response}); renderHelp();
+    }catch(e){out.innerHTML='<div class="fb bad">刚才的想法已保存，模型暂不可用。可以稍后再试。'+esc(e.message)+'</div>';}
+  };
+  const transfer=$('#guidedTransfer'); if(transfer) transfer.onclick=async()=>{
+    const answer=($('#guidedTransferAnswer').value||'').trim(); if(!answer){toast('请写下答案和理由');return;}
+    const out=$('#guidedResult'); out.innerHTML='<div class="fb wait">正在核对你的迁移思路…</div>';
+    try{
+      const r=await api('/api/tutor/learning/transfer',{method:'POST',body:JSON.stringify({
+        cycle_id:S.guidedTutor.cycleId,prompt:S.guidedTutor.transfer_prompt,answer})});
+      saveGuidedTutor({...S.guidedTutor,...r}); renderHelp();
+    }catch(e){out.innerHTML='<div class="fb bad">作答已保留，暂时无法核对。'+esc(e.message)+'</div>';}
+  };
+  const done=$('#guidedComplete'); if(done) done.onclick=async()=>{
+    try{
+      await api('/api/tutor/learning/complete',{method:'POST',body:JSON.stringify({
+        cycle_id:S.guidedTutor.cycleId,reflection:($('#guidedReflection').value||'').trim()})});
+      S.guidedTutor=null; try{localStorage.removeItem(guidedTutorStorageKey());}catch(_){} renderHelp(); toast('本次辅导记录已保存');
+    }catch(e){toast('保存失败：'+e.message);}
+  };
+}
+$('#lessonNavBtn').onclick = ()=>{
+  const host = $('#modalHost');
+  host.innerHTML = '<div class="modal"><div class="card"><div class="row between"><h3 style="margin:0">本节目录</h3><button class="btn sm" id="mClose">关闭</button></div><div id="mList" style="margin-top:12px"></div></div></div>';
+  const list = $('#mList');
+  S.lesson.pages.forEach((p,i)=>{
+    const b = el('button'); b.className='lnav'+(i===S.page?' active':''); b.style.width='100%';
+    b.innerHTML = '<span class="num">'+(i+1)+'</span><span>'+esc(p.title)+'</span>';
+    b.onclick = ()=>{ host.innerHTML=''; goPage(i); };
+    list.appendChild(b);
+  });
+  $('#mClose').onclick = ()=> host.innerHTML='';
+};
+
+/* ───────── 闯关 ───────── */
+async function renderLevels(){
+  const host = $('#moduleList');
+  if(!S.kt){
+    host.innerHTML = '<div class="card"><div class="sk" style="width:50%"></div><div class="sk" style="width:88%"></div><div class="sk" style="width:72%"></div></div>';
+    try{ S.kt = await api('/api/kt/summary'); }
+    catch(e){ host.innerHTML = '<div class="fb bad">加载失败：'+esc(e.message)+'</div>'; return; }
+  }
+  const kt = S.kt;
+  $('#ktAttempted').textContent = '已练 '+kt.attempted+' / '+kt.total;
+  $('#ktXp').textContent = kt.xp+' XP';
+  renderTodayPlan();
+  const byModule = {};
+  (kt.concepts||[]).forEach(c=>{
+    (byModule[c.module] = byModule[c.module]||[]).push(c);
+  });
+  host.innerHTML = '';
+  Object.keys(byModule).forEach((mod, mi)=>{
+    const det = el('details'); det.className='module'; det.open = mi===0 || (S.quiz.concept && byModule[mod].some(c=>c.concept===S.quiz.concept));
+    const total = byModule[mod].length;
+    const done = byModule[mod].filter(c=>c.attempts>0).length;
+    det.innerHTML = '<summary><span class="mt">'+esc(mod)+'</span><span class="pill ghost">'+done+' / '+total+'</span></summary><div class="body"><div class="cgrid"></div></div>';
+    const grid = $('.cgrid', det);
+    byModule[mod].forEach(c=>{
+      const b = el('button'); b.className='cbtn'+(S.quiz.concept===c.concept?' sel':'');
+      const pct = Math.round((c.predicted_mastery||0)*100);
+      const lvl = levelForMastery(c.predicted_mastery, c.attempts);
+      b.innerHTML = '<div class="cn">'+esc(c.concept)+'</div>'+
+        '<div class="cm"><i style="width:'+(c.attempts?pct:0)+'%"></i></div>'+
+        '<div class="meta"><span>'+(c.attempts?('练习 '+c.attempts+' 题'):'未练习')+'</span><span>L'+lvl+' · '+(c.mastered?'已掌握':(c.attempts?pct+'%':'待练'))+'</span></div>';
+      b.onclick = ()=> startConcept(c.concept, mod, c);
+      grid.appendChild(b);
+    });
+    host.appendChild(det);
+  });
+  if(S.quiz.concept) renderQuizPanel();
+  else if(kt.next){
+    $('#quizPanel').innerHTML =
+      '<h3>建议从这里开始</h3>'+
+      '<p class="small muted" style="margin:0 0 14px">'+esc(kt.next.reason||'')+'</p>'+
+      '<div class="row between" style="padding:11px 0;border-top:1px solid var(--line)"><div><div style="font-weight:640">'+esc(kt.next.concept)+'</div><div class="faint tiny">'+esc(kt.next.module||'')+'</div></div>'+
+      '<button class="btn primary sm" id="startNext">开始练习</button></div>'+
+      '<div class="divider"></div><p class="faint tiny" style="margin:0">'+esc(kt.disclaimer||'')+'</p>';
+    const b = $('#startNext'); if(b) b.onclick = ()=> startConcept(kt.next.concept);
+  }
+  resumeGeneration();
+}
+
+function levelForMastery(m, attempts){
+  if(!attempts) return 1;
+  const v = Number(m)||0;
+  if(v < 0.35) return 1;
+  if(v < 0.60) return 2;
+  if(v < 0.80) return 3;
+  return 4;
+}
+
+function renderTodayPlan(){
+  const host = $('#todayPlanCard');
+  if(!host) return;
+  if(S.todayPlan){ paintTodayPlan(host); return; }
+  api('/api/study/plan?size=6', {timeout:30000}).then(r=>{
+    S.todayPlan = r;
+    paintTodayPlan(host);
+  }).catch(e=>{
+    host.innerHTML = '<div class="row between"><div><b>今日计划</b><div class="faint tiny">暂时取不到计划</div></div>'+
+      '<button class="btn sm" id="retryToday">重试</button></div>';
+    const b = $('#retryToday'); if(b) b.onclick = ()=>{ S.todayPlan=null; renderTodayPlan(); };
+  });
+}
+
+function paintTodayPlan(host){
+  const r = S.todayPlan || {};
+  const items = r.items || [];
+  const targets = (r.planner && r.planner.targets) || [];
+  const review = items.filter(x=>x.is_review).length;
+  const reasons = targets.slice(0,3).map(t=>t.reason).filter(Boolean);
+  host.innerHTML =
+    '<div class="row between wrap" style="gap:10px">'+
+      '<div><b>今日计划</b><div class="faint tiny">'+items.length+' 题 · 复习 '+review+' · 新练 '+(items.length-review)+'</div></div>'+
+      '<button class="btn primary sm" id="startToday"'+(items.length?'':' disabled')+'>开始今日计划</button>'+
+    '</div>'+
+    (reasons.length ? '<div class="faint tiny" style="margin-top:8px">'+reasons.map(esc).join('；')+'</div>' : '');
+  const b = $('#startToday'); if(b) b.onclick = startDaily;
+}
+
+function startDiagnostic(items){
+  S.quiz = {concept:'诊断', module:'', level:0, mode:'diagnostic',
+            info:null, items:(items||[]).slice(), idx:0, results:{}, busy:false};
+  renderLevels();
+  renderQuizPanel();
+}
+
+async function loadDiagnostic(){
+  const panel = $('#quizPanel');
+  panel.innerHTML = '<div class="fb wait" style="margin-bottom:10px">正在挑选诊断题…</div>';
+  try{
+    const r = await api('/api/kt/diagnostic?size=5', {timeout:30000});
+    S.quiz.items = r.items || [];
+    S.quiz.idx = 0; S.quiz.results = {};
+    if(!S.quiz.items.length){ panel.innerHTML = '<div class="empty">暂时没有诊断题。</div>'; return; }
+    renderQuizPanel();
+  }catch(e){
+    panel.innerHTML = '<div class="fb bad">诊断题加载失败：'+esc(e.message)+'</div>';
+  }
+}
+
+window.KTStartDiagnostic = startDiagnostic;
+
+function startDaily(){
+  const r = S.todayPlan;
+  if(!r || !(r.items||[]).length){ toast('今天暂时没有可安排的题'); return; }
+  S.quiz = {concept:'今日计划', module:'', level:0, mode:'daily',
+            info:null, items:(r.items||[]).slice(), idx:0, results:{}, busy:false};
+  renderLevels();
+  renderQuizPanel();
+}
+
+async function loadDaily(){
+  const panel = $('#quizPanel');
+  panel.innerHTML = '<div class="fb wait" style="margin-bottom:10px">正在准备今日计划…</div>';
+  try{
+    const r = await api('/api/study/plan?size=6', {timeout:30000});
+    S.todayPlan = r;
+    S.quiz.items = r.items || [];
+    S.quiz.idx = 0; S.quiz.results = {};
+    if(!S.quiz.items.length){
+      panel.innerHTML = '<div class="empty">今天没有可安排的题。可以去左侧选一个知识点。</div>';
+      return;
+    }
+    renderQuizPanel();
+  }catch(e){
+    panel.innerHTML = '<div class="fb bad">今日计划加载失败：'+esc(e.message)+'</div>'+
+      '<button class="btn sm" id="retryDaily" style="margin-top:10px">重试</button>';
+    const b = $('#retryDaily'); if(b) b.onclick = loadQuiz;
+  }
+}
+
+function renderMemory(attempt){
+  const mount = $('#memoryRoot');
+  if(!window.KTMemory){
+    if((attempt||0) < 20){ mount.innerHTML = '<div class="fb wait">记忆组件加载中…</div>'; setTimeout(()=>renderMemory((attempt||0)+1), 100); return; }
+    mount.innerHTML = '<div class="fb bad">记忆组件未加载，请刷新页面</div>'; return;
+  }
+  window.KTMemory.render({token:TOKEN, mount});
+}
+
+function renderMap(attempt){
+  const mount = $('#graphMap');
+  if(!window.KTGraphMap){
+    if((attempt||0) < 20){ mount.innerHTML = '<div class="fb wait">地图组件加载中…</div>'; setTimeout(()=>renderMap((attempt||0)+1), 100); return; }
+    mount.innerHTML = '<div class="fb bad">地图组件未加载，请刷新页面</div>'; return;
+  }
+  window.KTGraphMap.render({token:TOKEN, mount, onStart:(concept,module)=>startConcept(concept,module)});
+}
+
+async function startConcept(concept, module, info, level){
+  const lv = level || levelForMastery(info&&info.predicted_mastery, info&&info.attempts);
+  S.quiz = {concept:concept, module:module||'', level:lv, mode:'concept',
+            info:info||null, items:[], idx:0, results:{}, busy:false};
+  renderLevels();
+  await loadQuiz();
+}
+window.KTStartConcept = startConcept;
+
+async function loadQuiz(refresh){
+  if(S.quiz.mode === 'daily'){ return loadDaily(); }
+  if(S.quiz.mode === 'diagnostic'){ return loadDiagnostic(); }
+  const panel = $('#quizPanel');
+  panel.innerHTML =
+    '<div class="row wrap" style="gap:8px"><span class="pill brand">'+esc(S.quiz.concept)+'</span><span class="pill ghost">L'+S.quiz.level+'</span></div>'+
+    '<div class="fb wait" style="margin-top:14px">正在抽题…新题和做错过的题会优先出现。</div>'+
+    '<div class="sk" style="width:94%"></div><div class="sk" style="width:88%"></div><div class="sk" style="width:72%"></div>';
+  S.quiz.idx = 0; S.quiz.results = {};
+  try{
+    const r = await api('/api/study/plan?size=6&concept='+encodeURIComponent(S.quiz.concept)+
+      '&level='+S.quiz.level+'&module='+encodeURIComponent(S.quiz.module||'')+
+      (refresh?'&refresh=1':''), {timeout:60000});
+    S.quiz.items = r.items || [];
+  }catch(e){
+    panel.innerHTML = '<div class="fb bad">出题失败：'+esc(e.message)+'</div>'+
+      '<button class="btn sm" id="retryQuiz" style="margin-top:10px">重新出题</button>';
+    const rb = $('#retryQuiz'); if(rb) rb.onclick = loadQuiz;
+    return;
+  }
+  if(!S.quiz.items.length){
+    panel.innerHTML = '<h3>'+esc(S.quiz.concept)+' · L'+S.quiz.level+'</h3><div class="empty">这一难度暂时没有题目，可以先看这节讲解，或换个难度。</div>'+
+      '<div class="row wrap" style="gap:8px;margin-top:12px"><button class="btn sm" id="lvBack">回到建议难度</button>'+
+      '<button class="btn primary sm" id="learnBtn">学这节（讲解）</button></div>';
+    const lb = $('#learnBtn'); if(lb) lb.onclick = learnConcept;
+    const bk = $('#lvBack'); if(bk) bk.onclick = ()=> startConcept(S.quiz.concept, S.quiz.module, S.quiz.info);
+    return;
+  }
+  renderQuizPanel();
+}
+
+async function learnConcept(){
+  const concept = S.quiz && S.quiz.concept;
+  if(!concept) return;
+  const module = S.quiz.module || '';
+  const level = S.quiz.level || 0;
+  const panel = $('#quizPanel');
+  panel.innerHTML =
+    '<div class="row wrap" style="gap:8px"><span class="pill brand">'+esc(concept)+'</span><span class="pill ghost">L'+level+'</span></div>'+
+    '<div class="sk" style="width:46%;height:22px;margin:16px 0 10px"></div>'+
+    '<div class="sk" style="width:94%"></div><div class="sk" style="width:88%"></div><div class="sk" style="width:76%"></div>'+
+    '<div class="fb wait" style="margin-top:14px">正在检查这节讲解是否已经生成…</div>';
+  try{
+    const r = await api('/api/curriculum/by-concept?concept='+encodeURIComponent(concept)+'&module='+encodeURIComponent(module)+'&level='+level);
+    let lesson = r.lesson;
+    if(!lesson && ME) lesson = await generateLesson(concept, module, level, false);
+    if(!lesson) throw new Error('没有返回内容');
+    location.hash = '#/lesson/'+encodeURIComponent(lesson.id);
+  }catch(e){
+    panel.innerHTML =
+      '<div class="pill brand">'+esc(concept)+'</div>'+
+      '<div class="fb bad" style="margin-top:14px">这节暂时生成失败：'+esc(e.message)+'</div>'+
+      '<div class="row" style="gap:8px;margin-top:12px"><button class="btn primary sm" id="retryLearn">重试</button>'+
+      '<button class="btn sm" id="backQuiz">返回练习</button></div>';
+    const a=$('#retryLearn'), b=$('#backQuiz');
+    if(a) a.onclick = learnConcept;
+    if(b) b.onclick = ()=> startConcept(concept, module, S.quiz && S.quiz.info, S.quiz && S.quiz.level);
+  }
+}
+
+/* ── ReAct 生成：建任务 → 轮询步骤（生成/检查/重做）→ 返回课节 ── */
+const GEN_KEY = 'kt-active-generation';
+let GEN_PROMISES = new Map();
+let GEN_RESUMING = false;
+let GEN_LAST = null;
+let GEN_MINIMIZED = false;
+function generationDock(active,t){
+  if(active.owner&&(!ME||active.owner!==ME.username))return;
+  GEN_LAST={active,t};
+  if(['done','needs_review'].includes(t.status)){try{localStorage.setItem('kt-last-generated',JSON.stringify({active,t,owner:ME&&ME.username}));}catch(_){}}
+  let dock=$('#generationDock');
+  if(!dock){dock=el('div');dock.id='generationDock';dock.setAttribute('role','status');$('#content').before(dock);}
+  const done=['done','needs_review'].includes(t.status),failed=['failed','interrupted','paused','cancelled','budget_exceeded'].includes(t.status);
+  const labels={queued:'等待生成',planning:'规划课程',generating:'生成页面',checking:'审核内容',repairing:'修订内容',publishing:'保存课件'};
+  const stages={queued:3,planning:10,generating:45,checking:80,repairing:85,publishing:95};
+  const phase=t.phase||'queued',value=done?100:(stages[phase]||15);
+  const elapsed=Math.max(0,Math.floor((Date.now()-(active.started||Date.now()))/1000));
+  const label=active.concept||t.concept||'课件生成';
+  const state=done?(t.review_error?'已生成 · 待审核':'已生成'):failed?'任务已停止':(labels[phase]||'正在处理');
+  dock.innerHTML='<span class="gen-label" title="'+esc(label)+'">'+esc(label)+'</span><progress max="100" value="'+value+'" aria-label="生成阶段进度" title="按执行阶段显示"></progress><span title="'+esc(t.error||'')+'">'+esc(state)+(done?'':' · '+elapsed+'秒')+'</span><span class="gen-actions"><button data-gen-expand>详情</button>'+(done?'<a href="#/lesson/'+encodeURIComponent(t.lesson_id)+'" title="已保存至我的学习课程列表">打开课件</a><button data-gen-dismiss aria-label="关闭生成提示">×</button>':'')+'</span>';
+  dock.querySelector('[data-gen-expand]').onclick=()=>{const m=genModal(active);renderTaskTrace(m.body,m.sub,t);};
+  const dismiss=dock.querySelector('[data-gen-dismiss]');if(dismiss)dismiss.onclick=()=>{dock.remove();localStorage.removeItem('kt-last-generated');};
+}
+
+function genKey(concept, module, level){
+  return [concept, module||'', level||0].join('|');
+}
+
+function readGen(){
+  try{ const task=JSON.parse(localStorage.getItem(GEN_KEY) || 'null');return task&&ME&&task.owner===ME.username?task:null; }catch(_){ return null; }
+}
+
+function writeGen(g){
+  g.owner=ME&&ME.username;
+  try{ localStorage.setItem(GEN_KEY, JSON.stringify(g)); }catch(_){}
+}
+
+function clearGen(taskId){
+  const g = readGen();
+  if(!taskId || !g || g.taskId === taskId) localStorage.removeItem(GEN_KEY);
+}
+
+function genModal(active){
+  GEN_MINIMIZED=false;
+  const host = $('#modalHost');
+  host.innerHTML =
+    '<div class="modal"><div class="card" style="width:min(680px,95vw)">'+
+      '<div class="row between"><h3 style="margin:0">AI 生成中</h3><button class="btn sm" id="genClose">收起</button></div>'+
+      '<p class="faint tiny" id="genSub" style="margin:6px 0 14px">'+esc(active.concept)+' · L'+active.level+' · 正在创建任务…</p>'+
+      '<div class="trace" id="genTrace"></div>'+
+    '</div></div>';
+  const close = $('#genClose'); if(close) close.onclick = ()=>{GEN_MINIMIZED=true;host.innerHTML='';};
+  return {body:$('#genTrace'), sub:$('#genSub')};
+}
+
+function pollGeneration(active){
+  const id = active.taskId;
+  if(GEN_PROMISES.has(id)) return GEN_PROMISES.get(id);
+  const p = (async ()=>{
+    if(!GEN_MINIMIZED) genModal(active);
+    generationDock(active,{status:'queued',phase:'queued'});
+    let ticks = 0;
+    while(ticks < 2600 && Date.now() - (active.started || Date.now()) < 3600000){
+      if(active.owner&&(!ME||active.owner!==ME.username))throw new Error('账号已切换，已停止显示原账号任务');
+      ticks++;
+      await new Promise(res=>setTimeout(res, ticks===1?600:1400));
+      let t;
+      try{ t = (await api('/api/runtime/tasks/'+encodeURIComponent(id))).task; }
+      catch(e){ if(ticks>4) throw e; continue; }
+      if(!t) continue;
+      renderTaskTrace($('#genTrace'), $('#genSub'), t);
+      generationDock(active,t);
+      if(t.status==='done' || t.status==='needs_review'){
+        const lr = await api('/api/curriculum/lessons/'+encodeURIComponent(t.lesson_id));
+        if($('#genTrace')) $('#modalHost').innerHTML='';
+        clearGen(id);
+        if(lr.lesson && t.status==='needs_review'){
+          if(!lr.lesson.review || lr.lesson.review.status!=='unreviewed'){
+            lr.lesson.__notice = 'AI 评审还有 '+(t.issues||[]).filter(i=>i.severity==='error').length+' 个问题待处理，可在每块右上角单独重做';
+          }
+        }
+        return lr.lesson;
+      }
+      if(['failed','interrupted','paused','cancelled','budget_exceeded'].includes(t.status)){
+        clearGen(id);
+        const stateMessage = {paused:'任务已暂停', cancelled:'任务已取消', budget_exceeded:'任务已达到执行上限'};
+        throw new Error(t.error || stateMessage[t.status] || '生成失败');
+      }
+    }
+    clearGen(id);
+    throw new Error('生成超时，请稍后重试');
+  })().catch(error=>{generationDock(active,{status:'failed',phase:'failed',error:error.message});throw error;}).finally(()=> GEN_PROMISES.delete(id));
+  GEN_PROMISES.set(id, p);
+  return p;
+}
+
+async function generateLesson(concept, module, level, force){
+  if(!ME) throw new Error('请先登录再生成课程');
+  GEN_MINIMIZED=false;
+  const key = genKey(concept, module, level);
+  let active = readGen();
+  if(active && active.key === key && !force && active.taskId){
+    return pollGeneration(active);
+  }
+  const host = $('#modalHost');
+  host.innerHTML =
+    '<div class="modal"><div class="card" style="width:min(680px,95vw)">'+
+      '<div class="row between"><h3 style="margin:0">AI 生成中</h3><button class="btn sm" id="genClose">收起</button></div>'+
+      '<p class="faint tiny" id="genSub" style="margin:6px 0 14px">'+esc(concept)+' · L'+level+' · 正在创建任务…</p>'+
+      '<div class="trace" id="genTrace"></div>'+
+    '</div></div>';
+  generationDock({concept,started:Date.now()},{status:'queued',phase:'queued'});
+  const close = $('#genClose'); if(close) close.onclick = ()=>{GEN_MINIMIZED=true;host.innerHTML='';};
+  const body = $('#genTrace');
+  const sub = $('#genSub');
+  const r = await api('/api/runtime/lessons', {method:'POST', body:JSON.stringify({concept:concept, module:module||'', level:level||0, force:!!force})});
+  const taskId = r.task && r.task.id;
+  if(!taskId) throw new Error('任务创建失败');
+  active = {taskId:taskId, key:key, concept:concept, module:module||'', level:level||0, force:!!force, started:Date.now()};
+  writeGen(active);
+  return pollGeneration(active);
+}
+
+async function resumeGeneration(){
+  if(GEN_RESUMING) return;
+  if(ME&&!$('#generationDock')){try{const last=JSON.parse(localStorage.getItem('kt-last-generated')||'null');if(last&&last.owner===ME.username)generationDock(last.active,last.t);}catch(_){}}
+  const active = readGen();
+  if(!active || !active.taskId || !ME) return;
+  GEN_RESUMING = true;
+  try{
+    const lesson = await pollGeneration(active);
+    if(lesson){
+      if(location.hash.startsWith('#/levels')) location.hash = '#/lesson/'+encodeURIComponent(lesson.id);
+      else toast('课件生成完成：'+(lesson.title||active.concept));
+    }
+  }catch(e){
+    toast('上次生成任务已中断：'+(e.message||''));
+  }finally{
+    GEN_RESUMING = false;
+  }
+}
+
+function renderTaskTrace(body, sub, t){
+  if(!body) return;
+  const phaseName = {queued:'排队', planning:'规划', generating:'生成', checking:'检查', repairing:'重做', publishing:'发布', done:'完成', needs_review:'待处理', failed:'失败', interrupted:'中断', paused:'暂停', cancelled:'已取消', budget_exceeded:'达到执行上限'};
+  if(sub) sub.textContent = t.concept+' · L'+(t.level||0)+' · '+(phaseName[t.phase]||t.phase||'进行中');
+  const trace = t.trace || [];
+  const rows = trace.slice(-14).map(x=>{
+    const d = new Date((x.at||0)*1000);
+    const hh = String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');
+    return '<div class="tstep '+(x.phase||'')+'"><span class="dot"></span><div>'+esc(x.message||'')+'</div><span class="tm">'+hh+'</span></div>';
+  }).join('');
+  const errs = (t.issues||[]).filter(i=>i.severity==='error');
+  const warns = (t.issues||[]).filter(i=>i.severity!=='error');
+  let iss = '';
+  if(errs.length || warns.length){
+    iss = '<div class="tissue"><b>'+errs.length+' 个需修复</b> · '+warns.length+' 个提醒'+
+      errs.slice(0,4).map(i=>'<div>第 '+(i.page_index+1)+' 页：'+esc(i.reason||'')+'</div>').join('')+'</div>';
+  }
+  body.innerHTML = rows + iss;
+  body.scrollTop = body.scrollHeight;
+}
+
+function renderQuizPanel(){
+  const panel = $('#quizPanel');
+  const q = S.quiz.items[S.quiz.idx];
+  if(!q){ panel.innerHTML=''; return; }
+  const res = S.quiz.results[q.problem_id];
+  const n = S.quiz.items.length;
+  const daily = S.quiz.mode === 'daily';
+  const diagnostic = S.quiz.mode === 'diagnostic';
+  const special = daily || diagnostic;
+  const whyText = (q.planner_reason || '') + (q.p_correct !== null && q.p_correct !== undefined ? ' · KT 预测正确率 ' + Math.round(Number(q.p_correct) * 100) + '%' : '');
+  const levelRow = special ? '' : '<div class="row wrap" style="gap:6px;margin:2px 0 6px"><span class="faint tiny">难度</span>'+
+      [1,2,3,4].map(L=>'<button class="btn sm'+(L===S.quiz.level?' primary':'')+'" data-lv="'+L+'">L'+L+'</button>').join('')+
+      '<span class="faint tiny" id="lvHint"></span>'+
+      '<button class="btn sm" id="quizShuffle" style="margin-left:auto">换一组</button></div>';
+  panel.innerHTML =
+    '<div class="row between" style="margin-bottom:4px"><div class="row wrap" style="gap:8px">'+
+      (daily ? '<span class="pill brand">今日计划</span><span class="pill ghost">复习+新练</span>'
+             : diagnostic ? '<span class="pill brand">KT 诊断</span><span class="pill ghost">先认识你</span>'
+             : '<span class="pill brand">'+esc(S.quiz.concept)+'</span><button class="btn sm" id="learnBtn">学这节（讲解）</button>')+
+      '</div><span class="faint tiny">第 '+(S.quiz.idx+1)+' / '+n+' 题</span></div>'+
+    levelRow+
+    (whyText ? '<div class="faint tiny" style="margin:2px 0 6px">'+esc(whyText)+'</div>' : '')+
+    '<div class="qstem" style="margin-top:12px">'+esc(q.text)+'</div>'+
+    '<div id="quizOpts"></div>'+
+    '<div id="quizFb" class="fb hidden"></div>'+
+    '<div class="row between" style="margin-top:14px">'+
+      '<button class="btn sm" id="quizPrev"'+(S.quiz.idx<=0?' disabled':'')+'>上一题</button>'+
+      '<div class="row" style="gap:8px"><span class="faint tiny" id="quizScore"></span>'+
+      '<button class="btn primary sm" id="quizNext">'+(S.quiz.idx>=n-1?'完成':'下一题')+'</button></div>'+
+    '</div>';
+  const opts = $('#quizOpts');
+  (q.options||[]).forEach((txt, i)=>{
+    const key = 'ABCDEFGH'[i];
+    const b = el('button'); b.className='opt'; b.textContent = key+'. '+txt;
+    if(res){
+      b.disabled = true;
+      if(key===res.answer) b.classList.add('right');
+      if(key===res.sel && !res.correct) b.classList.add('wrong');
+    } else {
+      b.onclick = ()=> answerQuiz(q, key);
+    }
+    opts.appendChild(b);
+  });
+  if(res){
+    const fb = $('#quizFb'); fb.className='fb '+(res.correct?'ok':'bad'); fb.textContent = res.explain || (res.correct?'答对了。':'答错了。');
+  }
+  const done = Object.keys(S.quiz.results).length;
+  $('#quizScore').textContent = '已答 '+done+' 题';
+  const learnBtn = $('#learnBtn'); if(learnBtn) learnBtn.onclick = learnConcept;
+  const lvHintText = ()=>{
+    const rec = levelForMastery(S.quiz.info&&S.quiz.info.predicted_mastery, S.quiz.info&&S.quiz.info.attempts);
+    if(S.quiz.level > rec) return '高于当前建议，偏挑战';
+    if(S.quiz.level < rec) return '低于当前建议，先打基础';
+    return '当前建议难度';
+  };
+  const lh = $('#lvHint'); if(lh) lh.textContent = lvHintText();
+  $$('[data-lv]', panel).forEach(b=>{
+    b.onclick = ()=>{
+      const L = +b.dataset.lv;
+      if(L===S.quiz.level) return;
+      S.quiz.level = L;
+      loadQuiz();
+    };
+  });
+  const sh = $('#quizShuffle'); if(sh) sh.onclick = ()=> loadQuiz(true);
+  $('#quizPrev').onclick = ()=>{ if(S.quiz.idx>0){ S.quiz.idx--; renderQuizPanel(); } };
+  $('#quizNext').onclick = ()=>{
+    if(S.quiz.idx < n-1){ S.quiz.idx++; renderQuizPanel(); }
+    else if(daily){ S.quiz.concept=null; S.quiz.mode='concept'; S.kt=null; S.todayPlan=null; renderLevels(); toast('今日计划完成'); }
+    else if(diagnostic){ S.quiz.concept=null; S.quiz.mode='concept'; S.kt=null; renderLevels(); toast('诊断完成，记忆已更新'); }
+    else { S.quiz.concept=null; S.kt=null; renderLevels(); toast('本组完成，已更新掌握估计'); }
+  };
+  if(!res && window.KTCoach) window.KTCoach.questionChanged({text:q.text||'', options:q.options||[]});
+}
+
+function letterOfAnswer(q, ans){
+  const a = String(ans||'').trim();
+  if(!a) return '';
+  if(a.length===1 && 'ABCDEFGH'.includes(a.toUpperCase())) return a.toUpperCase();
+  const i = (q.options||[]).findIndex(x=>String(x).trim()===a);
+  return i>=0 ? 'ABCDEFGH'[i] : '';
+}
+
+async function answerQuiz(q, key){
+  if(S.quiz.busy) return;
+  S.quiz.busy = true;
+  const fb = $('#quizFb');
+  fb.className='fb wait'; fb.textContent='判题中…';
+  try{
+    const r = await api('/api/study/answer',{method:'POST',body:JSON.stringify({problem_id:q.problem_id, selected:key})});
+    if(r.ok){
+      S.quiz.results[q.problem_id] = {
+        sel:key, correct:r.correct, answer:letterOfAnswer(q, r.answer) || key,
+        explain:r.feedback || ''
+      };
+      S.kt = null;
+      S.todayPlan = null;
+      if(r.reward && r.reward.xp_gain) toast('+'+r.reward.xp_gain+' XP');
+      renderQuizPanel();
+      if(window.KTCoach) window.KTCoach.answered({
+        correct:!!r.correct, selected:key, answer:r.answer||'', explain:r.feedback||'',
+        question:q.text||'', options:q.options||[], view:'levels'
+      });
+    } else {
+      fb.className='fb bad'; fb.textContent = r.msg||'判题失败，可以换一题。';
+      S.quiz.busy=false;
+    }
+  }catch(e){
+    fb.className='fb bad'; fb.textContent='暂时无法判题：'+e.message;
+    S.quiz.busy=false;
+  }
+  S.quiz.busy = false;
+}
+
+/* ───────── 智能辅导 ───────── */
+function renderTutor(){
+  if(!S.chat.sessionId){
+    $('#msgs').innerHTML =
+      '<div class="msg"><div class="bubble" style="background:var(--surface)">'+
+      '<div style="font-weight:640;margin-bottom:6px">我是你的物理辅导老师</div>'+
+      '<div class="small muted">可以问概念、贴一道题，或者拍下题目。我会先给下一步，不直接替你写完整答案；需要时也可以让我完整讲一遍。</div>'+
+      '</div></div>';
+  }
+  loadSessions();
+  $('#chatSend').onclick = sendChat;
+  $('#chatInput').onkeydown = e=>{
+    if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendChat(); }
+  };
+  $$('#quickPrompts .qp').forEach(b=> b.onclick = ()=>{ $('#chatInput').value = b.dataset.q; sendChat(); });
+  $('#chatPhoto').onclick = ()=> openPhotoModal(true);
+  $('#newSession').onclick = async ()=>{
+    if(S.chat.streaming){ toast('请先等待当前回复完成'); return; }
+    try{
+      const r = await api('/api/tutor/sessions',{method:'POST',body:JSON.stringify({title:''})});
+      S.chat.sessionId = r.session_id;
+      S.chat.msgs = [];
+      $('#msgs').innerHTML='';
+      loadSessions();
+    }catch(e){ toast('创建会话失败：'+e.message); }
+  };
+  if(S.chat.pending){
+    $('#chatInput').value=S.chat.pending;
+    S.chat.pending='';
+    sendChat();
+  }
+}
+
+async function loadSessions(){
+  const box = $('#sessionList'); if(!box) return;
+  try{
+    const r = await api('/api/tutor/sessions');
+    const list = r.sessions || [];
+    box.innerHTML = '';
+    if(!list.length){ box.innerHTML='<div class="faint tiny" style="padding:10px">还没有历史对话。</div>'; return; }
+    list.forEach(s=>{
+      const b = el('button'); b.className='sitem'+(S.chat.sessionId===s.session_id?' active':'');
+      b.textContent = (s.title||'新对话').slice(0,24);
+      b.onclick = ()=> openSession(s.session_id);
+      box.appendChild(b);
+    });
+  }catch(_){ box.innerHTML=''; }
+}
+
+async function openSession(id){
+  if(S.chat.streaming){ toast('请先等待当前回复完成'); return; }
+  try{
+    const s = await api('/api/tutor/sessions/'+encodeURIComponent(id));
+    S.chat.sessionId = id;
+    const box = $('#msgs'); box.innerHTML='';
+    (s.turns||[]).forEach(t=> addMsg(t.role==='user'?'user':'assistant', t.content));
+    loadSessions();
+  }catch(e){ toast('会话加载失败'); }
+}
+
+function addMsg(role, text){
+  const box = $('#msgs');
+  const d = el('div'); d.className='msg '+(role==='user'?'user':(role==='sys'?'sys':''));
+  d.innerHTML = '<div class="who">'+(role==='user'?'我':(role==='sys'?'状态':'老师'))+'</div><div class="bubble"></div>';
+  const bb = $('.bubble', d);
+  if(role==='assistant'){ bb.innerHTML = text ? mdToHtml(text) : ''; } else { bb.textContent = text; }
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  return $('.bubble', d);
+}
+
+async function ensureSession(){
+  if(S.chat.sessionId) return S.chat.sessionId;
+  const r = await api('/api/tutor/sessions',{method:'POST',body:JSON.stringify({title:''})});
+  S.chat.sessionId = r.session_id;
+  loadSessions();
+  return S.chat.sessionId;
+}
+
+async function sendChat(){
+  if(S.chat.streaming) return;
+  const input = $('#chatInput');
+  const text = (input.value||'').trim();
+  if(!text) return;
+  input.value='';
+  addMsg('user', text);
+  const bubble = addMsg('assistant', '');
+  bubble.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+  S.chat.streaming = true;
+  $('#chatSend').disabled = true;
+  $('#chatState').textContent = '正在思考…';
+  let acc = '';
+  let hasQuiz = false, hasError = false;
+  const controller = new AbortController();
+  let idleTimer;
+  const resetIdle = ()=>{clearTimeout(idleTimer);idleTimer=setTimeout(()=>controller.abort(),45000);};
+  const totalTimer=setTimeout(()=>controller.abort(),90000);
+  resetIdle();
+  try{
+    const sid = await ensureSession();
+    const resp = await fetch('/api/tutor/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','X-Token':TOKEN},
+      signal:controller.signal,
+      body: JSON.stringify({question:text, session_id:sid})
+    });
+    if(!resp.ok){ throw new Error('HTTP '+resp.status); }
+    const reader = resp.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+    let first = true;
+    while(true){
+      const {done, value} = await reader.read();
+      if(done) break;
+      resetIdle();
+      buf += dec.decode(value, {stream:true});
+      let i;
+      while((i = buf.indexOf('\n\n')) >= 0){
+        const chunk = buf.slice(0,i); buf = buf.slice(i+2);
+        chunk.split('\n').forEach(line=>{
+          if(!line.startsWith('data:')) return;
+          const raw = line.slice(5).trim();
+          if(!raw) return;
+          let ev; try{ ev = JSON.parse(raw); }catch(_){ return; }
+          if(ev.type==='delta'){
+            if(first){ bubble.innerHTML=''; first=false; }
+            acc += ev.text||'';
+            bubble.innerHTML = mdToHtml(acc);
+            $('#msgs').scrollTop = $('#msgs').scrollHeight;
+          } else if(ev.type==='thinking'){
+            $('#chatState').textContent = '正在推理…';
+          } else if(ev.type==='tool'){
+            $('#chatState').textContent = (ev.status==='start' ? '正在查询学习资料…' : '正在组织回答…');
+          } else if(ev.type==='quiz'){
+            hasQuiz = (ev.questions||[]).length>0;
+            bubble.innerHTML = mdToHtml(acc || '已为你准备了一组练习。');
+            renderQuizCards(ev.questions||[]);
+          } else if(ev.type==='error'){
+            hasError = true;
+            bubble.innerHTML = mdToHtml(acc || ('对话失败：'+(ev.text||'未知错误')));
+          }
+        });
+      }
+    }
+    if(!acc.trim() && !hasQuiz && !hasError){
+      bubble.textContent = '这次没有得到回复。可以重试，或把问题拆小一点再问。';
+    }
+  }catch(e){
+    if(!acc.trim() && !hasQuiz) bubble.textContent = e.name==='AbortError'
+      ? '回复等待超时，请重试。你的问题已保留在对话中。'
+      : '连接中断：'+e.message+'。可以重试。';
+  }finally{
+    clearTimeout(idleTimer);clearTimeout(totalTimer);
+    S.chat.streaming = false;
+    $('#chatSend').disabled = false;
+    $('#chatState').textContent = '';
+    loadSessions();
+  }
+}
+
+function renderQuizCards(qs){
+  if(!qs.length) return;
+  const d = el('div'); d.className='qcards'; d.style.marginTop='12px';
+  qs.forEach((q,i)=>{
+    const card = el('div'); card.className='qbox'; card.style.background='var(--sunken)';
+    card.innerHTML = '<div class="qstem">'+esc(q.text||'')+'</div>';
+    (q.options||[]).forEach((o,j)=>{
+      const b = el('button'); b.className='opt'; b.textContent = 'ABCDEFGH'[j]+'. '+o;
+      b.onclick = ()=>{
+        const correct = String(q.answer||'') === String(o);
+        b.classList.add(correct?'right':'wrong');
+        $$('.opt', card).forEach(x=>x.disabled=true);
+        toast(correct?'答对了':'再想想：先看作用在几个物体上');
+      };
+      card.appendChild(b);
+    });
+    d.appendChild(card);
+  });
+  $('#msgs').appendChild(d);
+  $('#msgs').scrollTop = $('#msgs').scrollHeight;
+}
+
+/* ───────── 拍照解题 ───────── */
+function openPhotoModal(fromTutor){
+  const host = $('#modalHost');
+  host.innerHTML =
+    '<div class="modal"><div class="card">'+
+      '<div class="row between"><h3 style="margin:0">拍照解题</h3><button class="btn sm" id="pClose">关闭</button></div>'+
+      '<p class="muted small" style="margin:8px 0 14px">上传题目照片，模型会先识别题干，再分步骤讲解。图片模糊或缺条件时会明确说明。</p>'+
+      '<label class="drop" id="pDrop" for="pFile" style="display:block">'+
+        '<div id="pDropText">点击选择图片，或拖到这里</div>'+
+        '<div class="faint tiny" style="margin-top:6px">PNG / JPG / WEBP，最大 8MB</div>'+
+      '</label>'+
+      '<input id="pFile" type="file" accept="image/*" class="hidden">'+
+      '<div style="margin-top:12px"><label class="faint tiny">补充说明（可选）</label>'+
+      '<textarea id="pNote" rows="2" style="width:100%;padding:9px 11px;border:1px solid var(--line-2);border-radius:9px;font-size:13.5px;margin-top:5px" placeholder="例如：第 3 题不会做；或者指出你卡在哪一步"></textarea></div>'+
+      '<div class="row" style="margin-top:12px"><button class="btn primary" id="pGo">开始识别</button><span class="faint tiny" id="pState"></span></div>'+
+      '<div id="pResult" style="margin-top:14px"></div>'+
+    '</div></div>';
+  const fileInput = $('#pFile');
+  let file = null;
+  fileInput.onchange = ()=>{
+    file = fileInput.files && fileInput.files[0];
+    if(file){ $('#pDropText').textContent = file.name + ' · ' + Math.round(file.size/1024) + ' KB'; }
+  };
+  const drop = $('#pDrop');
+  drop.ondragover = e=>{ e.preventDefault(); drop.style.borderColor='var(--brand)'; };
+  drop.ondragleave = ()=>{ drop.style.borderColor=''; };
+  drop.ondrop = e=>{
+    e.preventDefault(); drop.style.borderColor='';
+    if(e.dataTransfer.files && e.dataTransfer.files[0]){ file = e.dataTransfer.files[0]; $('#pDropText').textContent = file.name; }
+  };
+  $('#pClose').onclick = ()=> host.innerHTML='';
+  $('#pGo').onclick = async ()=>{
+    if(!file){ toast('先选择一张图片'); return; }
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('filename', file.name || 'photo.jpg');
+    fd.append('note', $('#pNote').value||'');
+    $('#pState').textContent = '正在识别，可能需要十几秒…';
+    $('#pResult').innerHTML = '<div class="fb wait">正在识别题目…</div>';
+    try{
+      const r = await api('/api/solve/photo',{method:'POST',body:fd,timeout:95000});
+      if(r.ok){
+        $('#pResult').innerHTML = '<div class="fb ok" style="white-space:pre-wrap;font-size:14px">'+esc(r.text)+'</div>'+
+          '<div class="faint tiny" style="margin-top:6px">模型：'+esc(r.model||'')+'</div>';
+        if(fromTutor){ addMsg('user','[拍照] '+(file.name||'题目照片')); addMsg('assistant', r.text); }
+      } else {
+        $('#pResult').innerHTML = '<div class="fb bad">'+esc(r.msg||'识别失败')+'</div>'+
+          '<div class="faint tiny" style="margin-top:6px">可以改用文字描述题目，或稍后重试。</div>';
+      }
+    }catch(e){
+      $('#pResult').innerHTML = '<div class="fb bad">识别失败：'+esc(e.message)+'</div>';
+    }
+    $('#pState').textContent = '';
+  };
+}
+$('#photoBtn').onclick = ()=> openPhotoModal(false);
+
+/* ───────── 我的学习 ───────── */
+async function renderMine(){
+  let kt;
+  try{ kt = await api('/api/kt/summary'); S.kt = kt; }
+  catch(e){ $('#mineKt').innerHTML = '<div class="fb bad">加载失败：'+esc(e.message)+'</div>'; return; }
+  const tried = (kt.concepts||[]).filter(c=>c.attempts>0);
+  $('#statTried').textContent = tried.length;
+  $('#statXp').textContent = kt.xp||0;
+  $('#statStreak').textContent = '连续 '+(kt.streak||0)+' 天';
+  let reviewCount = 0;
+  try{ const rv = await api('/api/learning/reviews'); reviewCount = (rv.due||[]).length; }catch(_){}
+  $('#statReview').textContent = reviewCount;
+
+  const box = $('#mineKt');
+  if(!tried.length){
+    box.innerHTML = '<div class="empty">还没有练习记录。<br>去闯关做几道题，这里会出现按知识点的估计。</div>';
+  } else {
+    box.innerHTML = tried.sort((a,b)=>b.predicted_mastery-a.predicted_mastery).map(c=>{
+      const pct = Math.round(c.predicted_mastery*100);
+      return '<div class="krow"><div class="kn">'+esc(c.concept)+'<div class="faint tiny">'+esc(c.module||'')+' · 练习 '+c.attempts+' 题</div></div>'+
+        '<div class="kbar"><i style="width:'+pct+'%"></i></div><span class="faint tiny" style="width:34px;text-align:right">'+pct+'%</span></div>';
+    }).join('') + '<p class="faint tiny" style="margin:12px 0 0">'+esc(kt.disclaimer||'')+'</p>';
+  }
+
+  const evBox = $('#mineEvidence');
+  try{
+    const rv = await api('/api/learning/reviews');
+    const due = rv.due||[];
+    const ev = kt.evidence||{};
+    const keys = Object.keys(ev);
+    const parts = [];
+    keys.forEach(k=>{
+      const e = ev[k];
+      parts.push('<div class="krow"><div class="kn">'+esc(e.title||k)+'<div class="faint tiny">'+
+        esc({independent:'独立完成',assisted:'提示下完成',attempted:'尝试过'}[e.status]||e.status||'')+
+        (e.hints_used?(' · 用了 '+e.hints_used+' 次提示'):'')+'</div></div></div>');
+    });
+    if(due.length) parts.push('<div class="divider"></div>'+due.map(d=>'<div class="krow"><div class="kn">'+esc(d.title)+'<div class="faint tiny">逾期 '+esc(d.overdue_days)+' 天</div></div><span class="pill warn">待回顾</span></div>').join(''));
+    evBox.innerHTML = parts.length ? parts.join('') : '完成课堂中的受力图和自测后，这里会出现记录。';
+  }catch(_){ evBox.textContent='完成课堂中的受力图和自测后，这里会出现记录。'; }
+
+  await loadManagedLessons();
+}
+
+/* ── 课程管理：新增 / 重做 / 删除（生成课） ── */
+async function loadManagedLessons(){
+  const box=$('#mineCourses'); if(!box) return;
+  if(!ME){ box.innerHTML=''; return; }
+  try{ const r=await api('/api/curriculum/managed',{timeout:60000}); renderManagedLessons(r.lessons||[]); }
+  catch(e){ box.innerHTML='<div class="fb bad">课程列表加载失败：'+esc(e.message)+'</div>'; }
+}
+
+function renderManagedLessons(ls){
+  S.managed = ls;
+  const box=$('#mineCourses'); if(!box) return;
+  if(!ls.length){ box.innerHTML='<div class="empty">还没有课程。上面输入知识点即可新增。</div>'; return; }
+  box.innerHTML = ls.map(l=>{
+    const issues=(l.review&&l.review.issues)||[];
+    const errs=issues.filter(i=>i.severity==='error').length;
+    let badge='';
+    if(l.source==='builtin') badge='<span class="pill ghost">内置</span>';
+    else if(errs) badge='<span class="pill warn">待修复 '+errs+'</span>';
+    else if(l.review&&l.review.status==='ok') badge='<span class="pill ok">已评审</span>';
+    else if(l.review&&l.review.status==='unreviewed') badge='<span class="pill warn">未评审</span>';
+    else badge='<span class="pill ghost">生成</span>';
+    const meta = l.source==='builtin'
+      ? '内置 · '+l.pages+' 页'
+      : 'AI 生成 · r'+(l.revision||0)+' · '+l.pages+' 页'+(l.level?(' · L'+l.level):'');
+    const canDelete = !!ME;
+    return '<div class="mrow"><div class="minfo"><div class="mt">'+esc(l.title)+badge+'</div>'+
+      '<div class="faint tiny">'+esc(meta)+'</div></div><div class="row" style="gap:6px">'+
+      '<button class="btn sm" data-open="'+esc(l.id)+'">打开</button>'+
+      (l.source==='generated'
+        ? '<button class="btn sm" data-redo="'+esc(l.id)+'">重做</button>'+
+          (canDelete?'<button class="btn sm" data-del="'+esc(l.id)+'">删除</button>':'')
+        : '')+
+      '</div></div>';
+  }).join('');
+  box.querySelectorAll('[data-open]').forEach(b=>{ b.onclick=()=>{ location.hash='#/lesson/'+encodeURIComponent(b.dataset.open); }; });
+  box.querySelectorAll('[data-redo]').forEach(b=>{ b.onclick=()=>redoManagedLesson(b.dataset.redo); });
+  box.querySelectorAll('[data-del]').forEach(b=>{ b.onclick=()=>deleteManagedLesson(b.dataset.del); });
+}
+
+async function createManagedLesson(){
+  const concept=($('#newConcept').value||'').trim();
+  if(!concept){ toast('先输入知识点'); return; }
+  const module=($('#newModule').value||'').trim();
+  const level=parseInt($('#newLevel').value||'0',10)||0;
+  const btn=$('#newLessonBtn');
+  if(btn){ btn.disabled=true; btn.textContent='生成中…'; }
+  try{
+    const lesson=await generateLesson(concept, module, level, false);
+    toast('已生成：'+((lesson&&lesson.title)||concept));
+    $('#newConcept').value='';
+    await loadManagedLessons();
+  }catch(e){ toast('生成失败：'+e.message); }
+  finally{ if(btn){ btn.disabled=false; btn.textContent='新增课程'; } }
+}
+
+async function redoManagedLesson(id){
+  const l=(S.managed||[]).find(x=>x.id===id);
+  if(!l){ toast('找不到课程'); return; }
+  if(!confirm('重做「'+l.title+'」？会重新生成整课，旧版本保留快照。')) return;
+  try{
+    const lesson=await generateLesson(l.concept||l.title, l.module||'', l.level||0, true);
+    toast('已重做：'+((lesson&&lesson.title)||l.title));
+    await loadManagedLessons();
+  }catch(e){ toast('重做失败：'+e.message); }
+}
+
+async function deleteManagedLesson(id){
+  const l=(S.managed||[]).find(x=>x.id===id);
+  if(!confirm('删除「'+(l?l.title:id)+'」？只删除 AI 生成课，不可恢复。')) return;
+  try{
+    await api('/api/curriculum/lessons/'+encodeURIComponent(id), {method:'DELETE'});
+    toast('已删除');
+    railLessons = null;
+    await Promise.all([loadManagedLessons(), renderRailLessons(true)]);
+    if(S.lessonId === id){ S.lessonId = ''; location.hash = '#/home'; }
+  }catch(e){ toast('删除失败：'+e.message); }
+}
+
+const newLessonBtn=$('#newLessonBtn');
+if(newLessonBtn) newLessonBtn.onclick = createManagedLesson;
+
+/* ───────── 启动 ───────── */
+(async function boot(){
+  if(!TOKEN){ showLogin(); return; }
+  try{
+    const me = await api('/api/auth/me');
+    if(!me || !me.ok){ logout(false); return; }
+    ME = {username:me.user.username, role:me.user.role, name:me.user.name};
+    enterApp();
+  }catch(_){ logout(false); }
+})();
+
+})();
+</script>
+<script src="/coach.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{
+  "id": "incline-block",
+  "title": "斜面物块：接触约束与受力",
+  "description": "物块沿斜面角度旋转，并由斜面表面参数自动定位。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "ground",
+      "type": "ground",
+      "length": 850,
+      "placement": {
+        "region": "bottom",
+        "margin": 38
+      }
+    },
+    {
+      "id": "ramp",
+      "type": "incline",
+      "length": 490,
+      "angle": 29,
+      "thickness": 26,
+      "placement": {
+        "region": "bottom",
+        "align": "center",
+        "margin": 70
+      }
+    },
+    {
+      "id": "A",
+      "type": "block",
+      "mass": 3,
+      "width": 70,
+      "height": 48,
+      "restingOn": {
+        "node": "ramp",
+        "at": 0.54
+      }
+    },
+    {
+      "id": "theta",
+      "type": "angle-arc",
+      "radius": 58,
+      "startAngle": 0,
+      "endAngle": 29,
+      "label": "29°",
+      "placement": {
+        "relativeTo": "ramp",
+        "relation": "leftOf",
+        "gap": 0,
+        "align": "axis"
+      }
+    }
+  ],
+  "forces": [
+    {
+      "on": "A",
+      "type": "gravity",
+      "anchor": "center",
+      "label": "G",
+      "length": 66
+    },
+    {
+      "on": "A",
+      "type": "normal",
+      "relativeTo": "ramp",
+      "anchor": "center",
+      "label": "N",
+      "length": 62
+    },
+    {
+      "on": "A",
+      "type": "friction",
+      "direction": -1,
+      "anchor": "center",
+      "label": "f",
+      "length": 45
+    }
+  ],
+  "annotations": [
+    {
+      "text": "斜面接触由 restingOn 约束计算",
+      "fontSize": 16,
+      "place": "top"
+    }
+  ],
+  "category": "力学与运动"
+}

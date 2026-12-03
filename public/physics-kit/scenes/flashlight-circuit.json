@@ -1,0 +1,57 @@
+{
+  "id": "flashlight-circuit",
+  "title": "手电筒内部电路",
+  "category": "电与磁",
+  "description": "电池、开关和灯泡构成简单闭合回路。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "battery",
+      "type": "battery",
+      "placement": {
+        "region": "left"
+      },
+      "orientation": "vertical"
+    },
+    {
+      "id": "switch2",
+      "type": "switch",
+      "placement": {
+        "region": "top"
+      },
+      "orientation": "horizontal"
+    },
+    {
+      "id": "lamp3",
+      "type": "lamp",
+      "placement": {
+        "region": "right"
+      },
+      "orientation": "horizontal"
+    }
+  ],
+  "annotations": [
+    {
+      "text": "手电筒内部电路",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ],
+  "connections": [
+    {
+      "from": "battery.top",
+      "to": "switch2.terminal1"
+    },
+    {
+      "from": "switch2.terminal2",
+      "to": "lamp3.terminal1"
+    },
+    {
+      "from": "lamp3.terminal2",
+      "to": "battery.bottom"
+    }
+  ]
+}

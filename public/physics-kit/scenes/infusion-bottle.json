@@ -1,0 +1,46 @@
+{
+  "id": "infusion-bottle",
+  "title": "吊瓶输液",
+  "category": "力学与运动",
+  "description": "液面高度提供静液压，滴速受管路与调节夹影响。",
+  "canvas": {
+    "width": 1000,
+    "height": 600
+  },
+  "nodes": [
+    {
+      "id": "vessel",
+      "type": "vessel",
+      "placement": {
+        "region": "center"
+      }
+    },
+    {
+      "id": "pipe2",
+      "type": "pipe",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "leftOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    },
+    {
+      "id": "valve3",
+      "type": "valve",
+      "placement": {
+        "relativeTo": "vessel",
+        "relation": "rightOf",
+        "gap": 235,
+        "align": "axis"
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "text": "吊瓶输液",
+      "fontSize": 17,
+      "place": "top"
+    }
+  ]
+}

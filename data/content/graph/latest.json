@@ -1,0 +1,30 @@
+{
+ "file": "kg-20261026.json",
+ "version": "kg-v1",
+ "hash": "00677bc9bfb6f8167ae3e28b4154d9f0626eb456",
+ "generated_at": 1793008492,
+ "stats": {
+  "nodes": 456,
+  "edges": 597,
+  "node_types": {
+   "concept": 81,
+   "question": 375
+  },
+  "edge_rels": {
+   "related_to": 78,
+   "prereq_of": 49,
+   "assesses": 470
+  },
+  "concepts": 81,
+  "course_concepts": 70,
+  "bank_only_concepts": 11,
+  "roots": 32,
+  "course_roots": 21,
+  "modules": 22,
+  "questions": 375,
+  "mapped_questions": 375,
+  "mapping_rate": 1.0,
+  "cross_chapter_edges": 65,
+  "issues": 0
+ }
+}
