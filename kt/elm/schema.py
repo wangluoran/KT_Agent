@@ -24,6 +24,7 @@ EVENT_TYPES = {
     "tutor_turn",
     "coach_speak",
     "teacher_note",
+    "world_fact",
     "self_report",
     "system",
     "evidence_retract",

@@ -1,0 +1,9 @@
+﻿log_level: INFO
+telemetry_disabled: true
+storage:
+  storage_path: "D:/KT-Agent/qdrant_eval_storage"
+  snapshots_path: "D:/KT-Agent/qdrant_eval_snapshots"
+service:
+  host: 127.0.0.1
+  http_port: 6333
+  grpc_port: 6334

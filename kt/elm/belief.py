@@ -48,6 +48,7 @@ def empty(kind: str, subject: str) -> dict:
         "retain": 0,
         "consecutive_fail": 0,
         "consecutive_correct": 0,
+        "consecutive_independent": 0,
         "status": "unseen",
         "omega": 0.5,
         "items": [],
@@ -134,6 +135,13 @@ def _apply_answer(b: dict, event: dict) -> None:
         b["mu"] = mastery_of(b)
         b["consecutive_fail"] = 0
         b["consecutive_correct"] = int(b.get("consecutive_correct", 0)) + 1
+        if kind in ("independent", "transfer") and hints_used == 0 and not seen_answer:
+            b["consecutive_independent"] = int(b.get("consecutive_independent", 0)) + 1
+        else:
+            # A hinted/supported success or a review answer breaks the strict
+            # "consecutive independent correct" streak while still counting as
+            # a correct attempt for mastery/mu.
+            b["consecutive_independent"] = 0
 
         if b["status"] == "unstable":
             b["status"] = "attempted"
@@ -165,6 +173,7 @@ def _apply_answer(b: dict, event: dict) -> None:
         b["mu"] = mastery_of(b)
         b["consecutive_fail"] += 1
         b["consecutive_correct"] = 0
+        b["consecutive_independent"] = 0
         if before_status in ("independent", "transferred", "retained") and b["consecutive_fail"] >= 2:
             b["status"] = "unstable"
         else:
@@ -227,11 +236,10 @@ def apply_event(b: dict, event: dict) -> dict:
         _touch(b, event)
     elif t == "self_report":
         belief = str(p.get("belief") or "")
-        b["self_reports"].append({"belief": belief, "at": int(event["ts"])})
-        if belief in ("know", "confident"):
-            b["success"] = round(b["success"] + SUCCESS_WEIGHT["self_report"], 4)
-        b["omega"] = omega_of(b)
-        b["mu"] = mastery_of(b)
+        b["self_reports"].append({"belief": belief, "text": str(p.get("text") or "")[:160],
+                                  "at": int(event["ts"]), "event_id": event["id"]})
+        b["self_reports"] = b["self_reports"][-20:]
+        # Confidence is a learner assertion, not a scored success observation.
         _touch(b, event)
     elif t == "teacher_note":
         status = str(p.get("status") or "")
@@ -251,6 +259,20 @@ def subjects_of(event: dict) -> list[tuple[str, str]]:
         concepts = [concepts]
     if isinstance(concepts, list):
         out.extend(("concept", str(c).strip()) for c in concepts if str(c).strip())
+    # Skill-level state is kept separately from broad concept state. Content
+    # must provide authored skill identifiers; ELM never guesses a subskill from
+    # free-form chat text.
+    subskills = p.get("subskills") or p.get("skill_ids") or []
+    if isinstance(subskills, (str, dict)):
+        subskills = [subskills]
+    if isinstance(subskills, list):
+        for skill in subskills:
+            if isinstance(skill, dict):
+                sid = str(skill.get("id") or skill.get("name") or "").strip()
+            else:
+                sid = str(skill).strip()
+            if sid:
+                out.append(("skill", sid))
     for key in ("concept", "subject"):
         val = p.get(key)
         if isinstance(val, str) and val.strip():

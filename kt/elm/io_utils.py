@@ -77,6 +77,25 @@ def append_jsonl(path: str | Path, obj: Any) -> None:
             os.fsync(f.fileno())
 
 
+def append_jsonl_many(path: str | Path, objs: list[Any]) -> None:
+    """批量追加 JSONL：一次打开、一次 fsync，语义与逐条 append_jsonl 相同。"""
+    if not objs:
+        return
+    p = Path(path)
+    from kt.storage import mysql_enabled, MySQLDocuments, state_key
+    if mysql_enabled(p):
+        for obj in objs:
+            MySQLDocuments().append(state_key(p), obj)
+        return
+    p.parent.mkdir(parents=True, exist_ok=True)
+    lines = "".join(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n" for obj in objs)
+    with lock_for(p):
+        with p.open("a", encoding="utf-8", newline="\n") as f:
+            f.write(lines)
+            f.flush()
+            os.fsync(f.fileno())
+
+
 def read_jsonl(path: str | Path, limit: int | None = None) -> list[dict]:
     p = Path(path)
     if not p.exists():

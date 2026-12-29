@@ -90,6 +90,38 @@ class EventStore:
             self._ids[sid].add(event["id"])
             return event
 
+    def append_many(self, sid: str, events: list[dict]) -> list[dict]:
+        """在同一把锁内按序追加一批事件，保持哈希链/幂等语义，只做一次批量落盘。"""
+        sid = safe_sid(sid)
+        if not events:
+            return []
+        path = self.events_path(sid)
+        with io_utils.lock_for(path):
+            rows = io_utils.read_jsonl(path)
+            by_id = {row.get("id", ""): row for row in rows}
+            last = rows[-1] if rows else None
+            out: list[dict] = []
+            pending: list[dict] = []
+            for raw in events:
+                event = dict(raw)
+                event["sid"] = sid
+                validate_event(event)
+                if event["id"] in by_id:
+                    out.append(by_id[event["id"]])
+                    continue
+                event["seq"] = int(last["seq"]) + 1 if last else 1
+                event["prev"] = last["hash"] if last else ""
+                event["hash"] = event_hash(event)
+                by_id[event["id"]] = event
+                last = event
+                out.append(event)
+                pending.append(event)
+            if pending:
+                io_utils.append_jsonl_many(path, pending)
+                self._last[sid] = last
+                self._ids[sid] = set(by_id)
+            return out
+
     # ── 校验 ──
     def verify_chain(self, sid: str) -> dict:
         rows = self.read(sid)

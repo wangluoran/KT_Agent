@@ -58,6 +58,9 @@ class ModelConfig:
     emb_api_key: str = ""
     emb_model: str = "BAAI/bge-m3"
     emb_enabled: bool = False
+    rerank_url: str = ""
+    rerank_api_key: str = field(default="", repr=False)
+    rerank_model: str = "Qwen/Qwen3-Reranker-0.6B"
 
 
 class ConfigStore:
@@ -82,10 +85,9 @@ class ConfigStore:
         .env 是应用自己的本地配置，承载对话/嵌入的 base_url、model 与 api_key。
         不把 key 写入 model_config.json（那里的 key 字段仍走运行时 set_key/set_emb_key）。
         """
-        if not ENV_PATH.exists():
-            return
         env: dict[str, str] = {}
-        for line in ENV_PATH.read_text("utf-8", errors="ignore").splitlines():
+        lines = ENV_PATH.read_text("utf-8", errors="ignore").splitlines() if ENV_PATH.exists() else []
+        for line in lines:
             line = line.strip()
             if not line or line.startswith("#") or "=" not in line:
                 continue
@@ -106,6 +108,22 @@ class ConfigStore:
         chat_key = env.get("API_KEY") or env.get("CHAT_API_KEY") or env.get("OPENAI_API_KEY")
         if chat_key:
             self.data.api_key = os.environ.get("API_KEY") or chat_key
+        rerank_url = os.environ.get("ELM_RERANK_URL", env.get("ELM_RERANK_URL"))
+        if rerank_url is None:
+            self.data.rerank_url = self.data.rerank_url or (
+                "https://api.siliconflow.cn/v1/rerank" if env.get("SILICONFLOW_API_KEY")
+                or os.environ.get("SILICONFLOW_API_KEY") else ""
+            )
+        else:
+            self.data.rerank_url = rerank_url
+        self.data.rerank_api_key = os.environ.get("ELM_RERANK_API_KEY", env.get("ELM_RERANK_API_KEY", ""))
+        if self.data.rerank_url.rstrip("/") == "https://api.siliconflow.cn/v1/rerank":
+            self.data.rerank_api_key = self.data.rerank_api_key or (
+                os.environ.get("SILICONFLOW_API_KEY") or env.get("SILICONFLOW_API_KEY", "")
+            )
+        self.data.rerank_model = os.environ.get(
+            "ELM_RERANK_MODEL", env.get("ELM_RERANK_MODEL", self.data.rerank_model)
+        )
 
     def save(self, cfg: dict) -> ModelConfig:
         for k, v in cfg.items():

@@ -19,14 +19,16 @@ from kt.elm import io_utils
 from kt.elm.schema import safe_sid
 from kt.paths import STUDENTS_DIR
 
-FACT_KINDS = ("misconception", "preference", "strategy", "goal", "constraint")
+FACT_KINDS = ("misconception", "preference", "strategy", "goal", "constraint", "self_assessment", "world_fact")
 STATUSES = ("candidate", "confirmed", "dormant", "retired")
 TTL_DAYS = {
+    "world_fact": 3650,
     "misconception": 90,
     "preference": 180,
     "strategy": 120,
     "goal": 60,
     "constraint": 365,
+    "self_assessment": 30,
 }
 SIM_THRESHOLD = 0.82
 MAX_ACTIVE = 80
@@ -61,6 +63,9 @@ def make_fact(
     source: dict | None = None,
     misconception_id: str = "",
     ttl_days: int | None = None,
+    relation: str = "",
+    obj: str = "",
+    version: int = 0,
 ) -> dict:
     if kind not in FACT_KINDS:
         raise ValueError(f"未知事实类型: {kind}")
@@ -80,6 +85,9 @@ def make_fact(
         "provenance": list(provenance or [])[-20:],
         "source": source or {"kind": "rule"},
         "misconception_id": misconception_id,
+        "relation": relation,
+        "object": obj,
+        "version": int(version or 0),
     }
 
 
@@ -98,9 +106,33 @@ def merge(facts: list[dict], candidate: dict, *, now: int | None = None) -> tupl
     facts = [dict(f) for f in facts]
     now = int(now if now is not None else candidate.get("last_confirmed") or time.time())
 
+    # 世界事实：同一 subject+relation 的新版本覆盖旧版本（版本号/时间较大者胜），
+    # 旧事实保留为 retired 以便审计，但不进入活跃召回。
+    if candidate.get("kind") == "world_fact":
+        key = (candidate.get("subject"), candidate.get("relation") or candidate.get("subject"))
+        old = [f for f in facts if f.get("kind") == "world_fact" and
+               (f.get("subject"), f.get("relation") or f.get("subject")) == key]
+        cand_ver = (int(candidate.get("version") or 0), int(candidate.get("last_confirmed") or 0), candidate.get("text", ""))
+        if old:
+            newest = max(old, key=lambda f: (int(f.get("version") or 0), int(f.get("last_confirmed") or 0), f.get("text", "")))
+            if cand_ver == (int(newest.get("version") or 0), int(newest.get("last_confirmed") or 0), newest.get("text", "")) or cand_ver < (int(newest.get("version") or 0), int(newest.get("last_confirmed") or 0), newest.get("text", "")):
+                if candidate.get("text") == newest.get("text"):
+                    return facts, "ignored"
+                return facts, "ignored"
+            for f in old:
+                if f.get("status") != "retired":
+                    f["status"] = "retired"
+                    f["superseded_by"] = candidate.get("id")
+        candidate["status"] = "confirmed"
+        facts.append(candidate)
+        return facts, "added"
+
     target = None
     for f in facts:
         if f.get("kind") != candidate["kind"] or f.get("subject") != candidate["subject"]:
+            continue
+        if (f.get("kind") == "misconception" and f.get("misconception_id") and
+                candidate.get("misconception_id") and f["misconception_id"] != candidate["misconception_id"]):
             continue
         if f.get("status") in ("retired", "dormant"):
             continue
@@ -126,6 +158,9 @@ def merge(facts: list[dict], candidate: dict, *, now: int | None = None) -> tupl
     target["omega"] = round(float(target["omega"]) + MOMENTUM * (1.0 - float(target["omega"])), 4)
     target["last_confirmed"] = now
     target["provenance"] = _merge_provenance(target.get("provenance") or [], candidate.get("provenance") or [])
+    from kt.elm.schema import SCOPE_RANK
+    target["scope"] = min((target.get("scope", "private"), candidate.get("scope", "private")),
+                          key=lambda s: SCOPE_RANK.get(s, 0))
     if candidate.get("misconception_id") and not target.get("misconception_id"):
         target["misconception_id"] = candidate["misconception_id"]
     if target["count"] >= 2 and target.get("status") == "candidate":
@@ -134,7 +169,7 @@ def merge(facts: list[dict], candidate: dict, *, now: int | None = None) -> tupl
 
 
 def _enforce_cap(facts: list[dict], now: int) -> list[dict]:
-    active = [f for f in facts if f.get("status") != "retired"]
+    active = [f for f in facts if f.get("status") != "retired" and f.get("kind") != "world_fact"]
     if len(active) <= MAX_ACTIVE:
         return facts
     # 超出上限：把置信度最低、最久未确认的转 retired

@@ -77,15 +77,59 @@ def forget(sid: str, item_id: str, actor: str = "student", mode: str = "tombston
                 break
         if not hit:
             return {"ok": False, "msg": "未找到该事实"}
+        mid = str(hit.get("misconception_id") or "")
+        raw_text = str(hit.get("text") or "")
+        body = raw_text.split("反复出现：", 1)[-1].strip() if raw_text else ""
+        if body and len(body) >= 4:
+            # 情节摘要是由事件派生的记录，不能比被遗忘的事实活得更久：
+            # 把情节摘要/摘录里对该错因原文的引用一并抹掉，但保留情节本身。
+            ep_store = EpisodeStore(root)
+            eps = ep_store.load(sid)
+            ep_changed = False
+            placeholder = "[已遗忘的错因]"
+            def _scrub(v):
+                if isinstance(v, str):
+                    return v.replace(body, placeholder) if body in v else v
+                if isinstance(v, list):
+                    return [_scrub(x) for x in v]
+                if isinstance(v, dict):
+                    return {k: _scrub(x) for k, x in v.items()}
+                return v
+            for ep in eps:
+                for key in ("summary", "excerpts", "pending_task"):
+                    if key in ep:
+                        new_v = _scrub(ep[key])
+                        if new_v != ep[key]:
+                            ep[key] = new_v
+                            ep_changed = True
+            if ep_changed:
+                ep_store.save(sid, eps)
         rules = load_tombstones(sid, root)
         rules["facts"] = [r for r in rules["facts"] if r.get("id") != fid]
-        rules["facts"].append({"id": fid, "forgotten_at": hit["forgotten_at"]})
+        rule_entry = {"id": fid, "forgotten_at": hit["forgotten_at"]}
+        if mid:
+            rule_entry["misconception_id"] = mid
+        rules["facts"].append(rule_entry)
         _save_tombstones(sid, rules, root)
         # The suppression rule stores only a digest; scrub the retired fact body.
         hit["text"] = ""
         hit["provenance"] = []
         hit["misconception_id"] = ""
         store.save(sid, facts)
+        if mid:
+            # 遗忘同一错因时，信念快照里派生出的错因描述也要一起下线，
+            # 否则召回包里的信念文本仍会把被遗忘的错因内容带给模型。
+            belief_store = BeliefStore(root)
+            bdoc = belief_store.load(sid)
+            changed = False
+            for belief in (bdoc.get("beliefs") or {}).values():
+                mcs = belief.get("misconceptions") or {}
+                if mid in mcs:
+                    mcs.pop(mid, None)
+                    belief["misconceptions"] = mcs
+                    changed = True
+            if changed:
+                belief_store.save(sid, bdoc)
         audit(sid, actor, "forget_fact", fid, root=root)
         return {"ok": True, "mode": mode, "item": fid}
 

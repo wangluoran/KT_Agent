@@ -20,6 +20,7 @@ from kt.elm.store import EventStore
 from kt.paths import STUDENTS_DIR
 
 MAX_PROCESSED = 400
+MEMORY_VERSION = 2
 
 
 class Consolidator:
@@ -56,6 +57,8 @@ class Consolidator:
             return report
 
         meta = self.load_meta(sid)
+        if not _rebuilding and meta.get("memory_version", 1) < MEMORY_VERSION:
+            return self.rebuild(sid, trigger="memory_v2_upgrade", now=now)
         consolidated = int(meta.get("consolidated_seq") or 0)
         pending_raw = [e for e in raw_events if int(e.get("seq", 0)) > consolidated]
         report["last_seq"] = int(raw_events[-1]["seq"])
@@ -133,12 +136,64 @@ class Consolidator:
             processed.add(session)
             report["sessions"] += 1
 
+        # Explicit error evidence is aggregated across the complete effective
+        # history rather than requiring repeats in one session.
+        facts = [f for f in facts if not (f.get("kind") == "misconception" and
+                 (f.get("source") or {}).get("kind") == "rule")]
+        for fact in extract.cross_session_misconceptions(events):
+            if not governance.fact_forgotten(fact, forgotten):
+                facts.append(fact)
+        # 世界事实事件：直接进入 world_fact 层，同 subject+relation 新版本覆盖旧版本。
+        # 用字典索引做 O(1) 冲突定位，避免 262k 行（数万条陈述）下 O(N^2) 扫描。
+        wf_latest = {}
+        wf_groups = {}
+        for f in facts:
+            if f.get("kind") == "world_fact":
+                key = (f.get("subject"), f.get("relation") or f.get("subject"))
+                wf_groups.setdefault(key, []).append(f)
+                if f.get("status") != "retired":
+                    cur = wf_latest.get(key)
+                    if cur is None or (int(f.get("version") or 0), int(f.get("last_confirmed") or 0), f.get("text", "")) > (
+                            int(cur.get("version") or 0), int(cur.get("last_confirmed") or 0), cur.get("text", "")):
+                        wf_latest[key] = f
+        for ev in events:
+            if ev.get("type") != "world_fact":
+                continue
+            p = ev.get("payload") or {}
+            if governance.fact_forgotten({"kind": "world_fact", "subject": str(p.get("subject") or ""),
+                                          "text": str(p.get("text") or ""), "id": ""}, forgotten):
+                continue
+            cand = facts_mod.make_fact(
+                "world_fact", str(p.get("subject") or ""), str(p.get("text") or ""),
+                scope=ev.get("scope", "teacher"), status="confirmed", omega=0.95,
+                ts=int(ev.get("ts") or 0), provenance=[ev.get("id", "")],
+                source={"kind": "world_fact_event", "rule": "statement_ingest"},
+                relation=str(p.get("relation") or p.get("subject") or ""),
+                obj=str(p.get("object") or ""), version=int(p.get("version") or 0),
+                ttl_days=3650)
+            key = (cand.get("subject"), cand.get("relation") or cand.get("subject"))
+            cur = wf_latest.get(key)
+            cver = (int(cand.get("version") or 0), int(cand.get("last_confirmed") or 0), cand.get("text", ""))
+            if cur is not None:
+                curver = (int(cur.get("version") or 0), int(cur.get("last_confirmed") or 0), cur.get("text", ""))
+                if cver <= curver:
+                    continue
+                for old in wf_groups.get(key, []):
+                    if old.get("status") != "retired":
+                        old["status"] = "retired"
+                        old["superseded_by"] = cand.get("id")
+            facts.append(cand)
+            wf_groups.setdefault(key, []).append(cand)
+            wf_latest[key] = cand
+            report["facts_added"] += 1
         belief_map = (self.beliefs.load(sid).get("beliefs") or {})
         for concept in {c for ep in all_episodes.values() for c in (ep.get("concepts") or [])}:
             b = belief_map.get(f"concept::{concept}")
             if b:
-                facts = facts_mod.retire_misconceptions(
-                    facts, concept, float(b.get("mu", 0)), str(b.get("status", "")),
+                cross = [f for f in facts if (f.get("source") or {}).get("rule") == "cross_session_explicit_misconception"]
+                facts = cross + facts_mod.retire_misconceptions(
+                    [f for f in facts if (f.get("source") or {}).get("rule") != "cross_session_explicit_misconception"],
+                    concept, float(b.get("mu", 0)), str(b.get("status", "")),
                     int(b.get("consecutive_correct", 0)))
         report["facts_retired"] = sum(1 for f in facts if f.get("status") == "retired")
         self.facts.save(sid, facts)
@@ -154,6 +209,7 @@ class Consolidator:
         meta = dict(meta)
         meta.update({
             "schema": 1,
+            "memory_version": MEMORY_VERSION,
             "consolidated_seq": int(raw_events[-1]["seq"]),
             "processed_sessions": sorted(processed)[-MAX_PROCESSED:],
             "last_run": int(now if now is not None else raw_events[-1]["ts"]),
@@ -167,7 +223,7 @@ class Consolidator:
         """Rebuild event-derived state while preserving manual facts and forget rules."""
         retained_facts = [f for f in self.facts.load(sid)
                           if (f.get("source") or {}).get("kind") not in
-                          ("rule", "llm_extract", "self_report") and not f.get("forgotten")]
+                          ("rule", "llm_extract", "self_report", "teacher_note") and not f.get("forgotten")]
         retained_episodes = [ep for ep in self.episodes.load(sid) if ep.get("redacted")]
         self.facts.save(sid, retained_facts)
         self.episodes.save(sid, retained_episodes)

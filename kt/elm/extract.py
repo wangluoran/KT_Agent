@@ -90,23 +90,80 @@ def candidates_from_episode(ep: dict, events: list[dict], now: int | None = None
             f"遇到「{c}」时，第 {max_hint} 层提示后能自行完成",
             ts=now, omega=RULE_OMEGA, provenance=[e["id"] for e in hints][-10:],
             source={"kind": "rule", "rule": "hint_level_effective"},
+            scope=ep.get("scope", "private"),
         ))
 
     # 3) 学生自述
     for e in events:
-        if e.get("type") != "self_report":
+        if e.get("type") not in ("self_report", "teacher_note"):
             continue
         p = e.get("payload") or {}
         text = str(p.get("text") or "").strip()
         subject = str(p.get("concept") or p.get("subject") or (concepts[0] if concepts else ""))
         if not text or not subject:
             continue
-        kind = "goal" if p.get("kind") == "goal" else "preference"
+        if e.get("type") == "teacher_note":
+            # Teacher-authored changes are versioned evidence, not a student trait.
+            # Keep them as a strategy candidate and retain the event citation.
+            kind = "strategy"
+        else:
+            kind = ("goal" if p.get("kind") == "goal" else "preference" if p.get("kind") == "preference"
+                    else "self_assessment")
         add(facts_mod.make_fact(
             kind, subject, text[:120], ts=int(e["ts"]), omega=0.6,
-            provenance=[e["id"]], source={"kind": "self_report"},
+            scope=e.get("scope", "private"),
+            provenance=[e["id"]], source={"kind": "teacher_note" if e.get("type") == "teacher_note" else "self_report"},
         ))
     return out
+
+
+def cross_session_misconceptions(events: list[dict]) -> list[dict]:
+    """Re-derive explicit error facts from effective events, never option letters.
+
+    Re-computation avoids accumulating counts on replay and naturally removes
+    retracted evidence. Later independent successes are counterevidence, not proof
+    of permanent mastery of every error family under the same concept.
+    """
+    from kt.elm.schema import SCOPE_RANK
+    grouped = {}
+    for e in events:
+        p = e.get("payload") or {}
+        if e.get("type") not in ("answer", "review") or p.get("correct"):
+            continue
+        mid, text = p.get("misconception_id"), p.get("misconception_text")
+        if not mid or not text or is_banned(text) or not p.get("item") or not p.get("item_version"):
+            continue
+        labels = p.get("concepts") or p.get("concept") or []
+        labels = [labels] if isinstance(labels, str) else labels
+        for c in labels:
+            grouped.setdefault((str(c), str(mid)), []).append(e)
+    output = []
+    for (concept, mid), supports in grouped.items():
+        # Revising one item or repeating it does not become independent evidence.
+        if len({e["payload"]["item"] for e in supports}) < 2:
+            continue
+        last = max(supports, key=lambda e: (e["ts"], e.get("seq", 0)))
+        later = [e for e in events if e.get("seq", 0) > last.get("seq", 0)
+                 and e.get("type") in ("answer", "review")
+                 and concept in ((e.get("payload") or {}).get("concepts") or
+                                 [(e.get("payload") or {}).get("concept")])]
+        successes = [e for e in later if e["payload"].get("correct")
+                     and not e["payload"].get("hints_used") and not e["payload"].get("seen_answer")]
+        improved = len({e["payload"].get("item") for e in successes if e["payload"].get("item")}) >= 3
+        scope = min((e.get("scope", "private") for e in supports + successes), key=lambda s: SCOPE_RANK.get(s, 0))
+        f = facts_mod.make_fact("misconception", concept,
+            f"在「{concept}」上反复出现：{last['payload']['misconception_text'][:100]}",
+            ts=last["ts"], scope=scope, status="dormant" if improved else "confirmed",
+            omega=RULE_OMEGA, provenance=[e["id"] for e in supports],
+            source={"kind": "rule", "rule": "cross_session_explicit_misconception"}, misconception_id=mid)
+        f.update(count=len({e["payload"]["item"] for e in supports}),
+                 evidence_state="improving" if improved else "needs_check",
+                 counterevidence=[e["id"] for e in successes][-20:],
+                 support_sessions=list(dict.fromkeys(e.get("session", "") for e in supports)))
+        if improved:
+            f["dormant_reason"] = "later_independent_successes_not_permanent_mastery"
+        output.append(f)
+    return output
 
 
 def candidates_from_llm(items: list[dict], allowed_subjects: set[str], now: int | None = None) -> list[dict]:

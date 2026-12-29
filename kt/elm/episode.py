@@ -8,6 +8,7 @@ from pathlib import Path
 from kt.elm import io_utils
 from kt.elm.schema import safe_sid
 from kt.paths import STUDENTS_DIR
+from kt.elm import teaching
 
 
 def _episode_id(session: str, date: str) -> str:
@@ -34,13 +35,13 @@ def build(sid: str, session: str, events: list[dict]) -> dict | None:
 
     concepts: list[str] = []
     failed: dict[str, int] = {}
-    for e in answers:
+    for e in events:
         p = e.get("payload") or {}
         for c in p.get("concepts") or ([p["concept"]] if p.get("concept") else []):
             c = str(c)
             if c not in concepts:
                 concepts.append(c)
-            if not p.get("correct"):
+            if e.get("type") in ("answer", "review") and not p.get("correct"):
                 failed[c] = failed.get(c, 0) + 1
 
     lesson = ""
@@ -52,6 +53,11 @@ def build(sid: str, session: str, events: list[dict]) -> dict | None:
 
     date = time.strftime("%Y%m%d", time.localtime(started))
     summary = _summary(answers, correct, independent, hints, helps, max_hint, failed, concepts)
+    summary, excerpts, pending, pending_ids = teaching.summary(events, summary)
+    # A derived record may never become more visible than its source events.
+    scopes = [e.get("scope", "private") for e in events]
+    from kt.elm.schema import SCOPE_RANK
+    scope = min(scopes, key=lambda s: SCOPE_RANK.get(s, 0))
     signals: list[str] = []
     if max_hint >= 2:
         signals.append(f"hint_level_{max_hint}")
@@ -69,6 +75,10 @@ def build(sid: str, session: str, events: list[dict]) -> dict | None:
         "started": started,
         "ended": ended,
         "summary": summary,
+        "schema": 2,
+        "excerpts": excerpts,
+        "pending_task": pending,
+        "pending_provenance": pending_ids,
         "signals": signals,
         "outcome": {
             "answers": len(answers),
@@ -79,7 +89,7 @@ def build(sid: str, session: str, events: list[dict]) -> dict | None:
             "max_hint": max_hint,
         },
         "concepts": concepts[:12],
-        "scope": "private",
+        "scope": scope,
         "provenance": [e["id"] for e in events][-30:],
         "created": ended,
     }

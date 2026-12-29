@@ -119,3 +119,21 @@ def test_transfer_wrong_is_recorded_for_practice_but_not_claimed_mastery(tmp_pat
     assert event["payload"]["hints_used"] == 2
     assert event["payload"].get("misconception_id", "").startswith("tutor_single_judgment:")
     assert event["payload"].get("misconception_id") != "The ray direction in air was reversed."
+
+
+def test_each_guided_turn_retrieves_with_the_current_problem_and_response(tmp_path):
+    flow, elm, _ = tutor(tmp_path)
+    seen = []
+    original_bundle = elm.bundle
+
+    def capture_bundle(sid, context, *args, **kwargs):
+        seen.append(context.get("query", ""))
+        return original_bundle(sid, context, *args, **kwargs)
+
+    elm.bundle = capture_bundle
+    question = "倾斜界面的法线方向如何判断"
+    response = "我觉得还是按纸面竖直方向判断"
+    cycle = flow.start("stu", question, CONCEPT, now=TS + 20)["cycle_id"]
+    flow.respond("stu", cycle, response, now=TS + 21)
+    assert question in seen[0]
+    assert question in seen[1] and response in seen[1]

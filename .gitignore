@@ -22,6 +22,7 @@ data/experiment-sessions/
 data/experiment-artifacts/
 data/content/generated/
 data/content/history/
+data/benchmarks/
 data/figures_cache/
 data/physics_kit_cache/
 data/emb_cache.json
@@ -70,3 +71,10 @@ _*.py
 tmp-*/
 # Local papers and software-registration materials (keep on disk)
 paper/
+
+# Local experiment artifacts and large evaluation datasets (kept on disk, not tracked)
+.reme_deps/
+data/evaluation/
+data/external/
+reports/elm/*/
+reports/v4_memory_protocol/

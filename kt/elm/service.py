@@ -1,7 +1,7 @@
 """ELM 门面：业务层唯一入口。
 
 设计约束：
-- bundle() 同步、无网络；LLM 只在离线巩固/候选抽取时可选；
+- bundle() 同步；混合召回启用时调用嵌入与Qdrant，不调用生成模型；
 - 所有写操作 best-effort，失败不阻断学习（调用方负责 try/except）；
 - 时间可注入（now），便于重放与测试。
 """
@@ -14,12 +14,15 @@ from pathlib import Path
 
 from kt.elm import belief as belief_mod
 from kt.elm import governance
+from kt.elm import learning_summary
 from kt.elm import replay as replay_mod
 from kt.elm import retrieve
 from kt.elm.belief_store import BeliefStore
 from kt.elm.schema import safe_sid
 from kt.elm.consolidate import Consolidator
 from kt.elm.episode import EpisodeStore
+from kt.elm.experience import ExperienceStore
+from kt.elm.procedure import ProcedureMemory
 from kt.elm.facts import FactStore, active as active_facts
 from kt.elm.schema import make_event
 from kt.elm import io_utils
@@ -64,6 +67,16 @@ def answer_evidence(item: dict, selected: str) -> dict:
     result = {"item_version": fingerprint(item), "item_status": str(item.get("status") or "legacy"),
               "item_reviewed": approved(item), "selected_option_id": selected_id,
               "selected_option_text": selected_text}
+    subskills = item.get("subskills") or item.get("skill_ids") or []
+    if isinstance(subskills, (str, dict)):
+        subskills = [subskills]
+    normalized_skills = []
+    for skill in subskills if isinstance(subskills, list) else []:
+        value = (skill.get("id") or skill.get("name")) if isinstance(skill, dict) else skill
+        if str(value or "").strip():
+            normalized_skills.append(str(value).strip()[:120])
+    if normalized_skills:
+        result["subskills"] = list(dict.fromkeys(normalized_skills))[:12]
     mappings = item.get("option_misconceptions") or item.get("misconceptions_by_option") or {}
     signal = mappings.get(selected_id) if isinstance(mappings, dict) and selected_id else None
     if isinstance(signal, dict) and signal.get("id") and signal.get("text"):
@@ -73,14 +86,23 @@ def answer_evidence(item: dict, selected: str) -> dict:
 
 
 class ELMService:
-    def __init__(self, root: str | Path | None = None, enabled: bool | None = None):
+    def __init__(self, root: str | Path | None = None, enabled: bool | None = None,
+                 hybrid_retriever=None):
         self.root = Path(root) if root is not None else STUDENTS_DIR
         self.enabled = (os.environ.get("ELM_ENABLED", "1") != "0") if enabled is None else bool(enabled)
         self.store = EventStore(self.root)
         self.belief_store = BeliefStore(self.root)
         self.fact_store = FactStore(self.root)
         self.episode_store = EpisodeStore(self.root)
+        self.experience_store = ExperienceStore(self.root)
+        self.procedure_memory = ProcedureMemory(self.root)
         self.consolidator = Consolidator(self.root)
+        self.hybrid_retriever = hybrid_retriever
+        # Normal application instances use configured embeddings. Explicit isolated
+        # roots (tests/evaluations) must opt in, avoiding accidental external calls.
+        if hybrid_retriever is None and (root is None or self.root.resolve() == STUDENTS_DIR.resolve()):
+            from kt.elm.hybrid import configured_retriever
+            self.hybrid_retriever = configured_retriever(self.root)
 
     # ── 写入 ──
     def write(
@@ -115,12 +137,12 @@ class ELMService:
             return 0
         written = []
         with io_utils.lock_for(self.store.events_path(sid)):
-            for event in events:
-                try:
-                    written.append(self.store.append(sid, event))
-                except Exception as exc:
+            try:
+                written = self.store.append_many(sid, events)
+            except Exception as exc:
+                for event in events:
                     self._record_write_failure(sid, event, "append", exc)
-                    raise
+                raise
             if written:
                 try:
                     self.belief_store.update(sid, written, self.store)
@@ -226,14 +248,190 @@ class ELMService:
     def bundle(self, sid: str, context: dict, consumer: str = "tutor",
                viewer: str = "student", now: int | None = None,
                ablation: str = "full") -> dict:
-        return retrieve.bundle(sid, context, consumer=consumer, viewer=viewer,
-                               now=now, root=self.root, ablation=ablation)
+        if self.enabled:
+            # Local replay upgrades old derived files; it does not rewrite events.
+            self.consolidator.run(sid, trigger="before_recall", now=now)
+        result = retrieve.bundle(sid, context, consumer=consumer, viewer=viewer,
+                                 now=now, root=self.root, ablation=ablation)
+        result["procedures"] = []
+        if self.enabled and ablation == "full" and consumer in ("tutor", "lesson_gen"):
+            concepts = result["context"]["concepts"]
+            subskills = result["context"].get("subskills", [])
+            result["procedures"] = self.procedure_memory.retrieve(sid, str(context.get("query") or " ".join(concepts)),
+                concept=concepts[0] if len(concepts) == 1 else "", viewer=viewer, now=now,
+                include_failure_only=consumer in ("tutor", "lesson_gen"),
+                subskill=(str(context.get("procedure_subskill") or
+                              (subskills[0] if len(subskills) == 1 else ""))),
+                context_key=context.get("procedure_context"))
+        result["procedure_char_estimate"] = sum(len(str(p)) for p in result["procedures"])
+        result['retrieved_evidence'] = []
+        result['retrieval'] = {'mode': 'legacy_rules', 'dense_status': 'not_configured'}
+        use_hybrid = self.enabled and ablation == 'full' and self.hybrid_retriever is not None
+        if not use_hybrid:
+            result['learning_state'] = self._learning_state(sid, result, context, viewer=viewer, now=now)
+        if use_hybrid:
+            query = str(context.get('query') or ' '.join(result['context']['concepts']))
+            evidence, diagnostics = self.hybrid_retriever.search(sid, query, viewer=viewer, now=now)
+            result['retrieved_evidence'] = evidence
+            result['retrieval'] = diagnostics
+            # Dense retrieval returns bounded source excerpts. Never expand one
+            # matching event back into its full session episode: that defeats the
+            # retrieval budget and reintroduces unrelated conversation turns.
+            legacy_episodes = result.get('episodes', [])
+            result['episodes'] = []
+            result['retrieval']['episode_expansion'] = {
+                'policy': 'disabled_when_hybrid_evidence_present',
+                'legacy_episode_candidates_dropped': len(legacy_episodes),
+                'reason': 'source excerpts are already present; full-session summaries would duplicate and broaden context',
+            }
+            # Structured state is independent from lexical/vector hits. If no
+            # scored evidence exists, say so instead of dressing raw dialogue up
+            # as a learner model.
+            result['learning_state'] = self._learning_state(sid, result, context, viewer=viewer, now=now)
+        return result
+
+    def _learning_state(self, sid: str, bundle: dict, context: dict | None = None,
+                        viewer: str = "student", now: int | None = None) -> dict:
+        """Expose evidence-backed learner state selected for this request."""
+        context = context or {}
+        raw_beliefs = BeliefStore(self.root).load(sid).get('beliefs') or {}
+        concepts = context.get('concepts') or context.get('concept') or []
+        if isinstance(concepts, str):
+            concepts = [concepts]
+        concepts = {str(x).strip() for x in concepts if str(x).strip()}
+        subskills = context.get('subskills') or context.get('skill_ids') or []
+        if isinstance(subskills, str):
+            subskills = [subskills]
+        subskills = {str(x.get('id') or x.get('name') or '').strip() if isinstance(x, dict)
+                     else str(x).strip() for x in subskills}
+        subskills.discard('')
+        # Open-ended queries often carry no explicit concept/subskill. In that case
+        # do not dump the whole learner state into the bundle; only expose items
+        # directly cited by retrieved evidence (or nothing if there is no evidence).
+        if not concepts and not subskills:
+            # Aggregate route: no explicit concept was supplied, but this is a
+            # teaching question about the learner. Rebuild the intent-ranked
+            # learner overview from the ELM ledger instead of returning only
+            # beliefs cited by lexical hits.
+            events = EventStore(self.root).effective_events(sid)
+            overview = learning_summary.build_learning_overview(
+                raw_beliefs.values(), events, str(context.get('query') or ''),
+                viewer=viewer, now=now, max_items=14)
+            if overview['beliefs']:
+                return {
+                    'status': 'evidence_backed_estimate',
+                    'route': 'aggregate_learning_state',
+                    'intents': overview['intents'],
+                    'concepts': [], 'subskills': [],
+                    'total_concepts': overview['total_concepts'],
+                    'mastered_concepts': overview['mastered_concepts'],
+                    'early_window': overview['early_window'],
+                    'recent_window': overview['recent_window'],
+                    'beliefs': overview['beliefs'], 'facts': [], 'interventions': [],
+                    'message': learning_summary.render_overview_header(overview),
+                }
+            cited = set(bundle.get('citations') or [])
+            for ev in bundle.get('retrieved_evidence') or []:
+                cited.update(ev.get('provenance') or [])
+                if ev.get('event_id'):
+                    cited.add(ev['event_id'])
+            cited.discard('')
+            beliefs = [b for b in bundle.get('beliefs', [])
+                       if cited and set(b.get('provenance') or []) & cited]
+            facts = [f for f in bundle.get('facts', [])
+                     if cited and set(f.get('provenance') or []) & cited]
+            procedures = [p for p in bundle.get('procedures', [])
+                          if cited and set(p.get('provenance') or p.get('evidence_ids') or []) & cited]
+        else:
+            def compact(b: dict) -> dict:
+                return {
+                    'subject': b.get('subject', ''), 'kind': b.get('kind', 'concept'),
+                    'status': b.get('status', 'unseen'), 'mu': b.get('mu'),
+                    'omega': b.get('omega'), 'attempts': int(b.get('attempts') or 0),
+                    'success': b.get('success', 0.0), 'failure': b.get('failure', 0.0),
+                    'independent': int(b.get('independent') or 0),
+                    'transfer': int(b.get('transfer') or 0),
+                    'hints': int(b.get('hints') or 0),
+                    'consecutive_fail': int(b.get('consecutive_fail') or 0),
+                    'consecutive_correct': int(b.get('consecutive_correct') or 0),
+                    'consecutive_independent': int(b.get('consecutive_independent') or 0),
+                    'misconceptions': sorted(
+                        ({'text': str(m.get('text') or m.get('id') or ''),
+                          'count': int(m.get('count') or 0),
+                          'last_seen': int(m.get('last_seen') or 0)}
+                         for m in (b.get('misconceptions') or {}).values()),
+                        key=lambda x: (-x['count'], -x['last_seen']))[:3],
+                    'ts': int(b.get('updated') or 0),
+                    'provenance': list(b.get('provenance') or [])[-10:],
+                }
+            selected = [b for b in raw_beliefs.values()
+                        if (b.get('kind') == 'concept' and b.get('subject') in concepts) or
+                        (b.get('kind') == 'skill' and b.get('subject') in subskills)]
+            beliefs = [compact(b) for b in selected]
+            facts = [f for f in bundle.get('facts', [])
+                     if f.get('subject') in concepts]
+            procedures = [p for p in bundle.get('procedures', [])
+                          if (not concepts or p.get('concept') in concepts) and
+                          (not subskills or p.get('subskill', '') in subskills)]
+        if not beliefs and not facts and not procedures:
+            return {
+                'status': 'insufficient_structured_evidence',
+                'concepts': sorted(concepts), 'subskills': sorted(subskills),
+                'message': '当前没有与本题匹配的结构化作答/掌握状态；原始对话证据不能单独证明掌握或错因。',
+                'beliefs': [], 'facts': [], 'interventions': [],
+            }
+        return {
+            'status': 'evidence_backed_estimate',
+            'route': 'explicit_concept_state',
+            'concepts': sorted(concepts), 'subskills': sorted(subskills),
+            'beliefs': beliefs,
+            'facts': [{k: f.get(k) for k in (
+                'kind', 'subject', 'text', 'status', 'evidence_state', 'omega', 'count', 'ts', 'provenance',
+                'epistemic_type')}
+                for f in facts],
+            'interventions': [{k: p.get(k) for k in (
+                'id', 'concept', 'trigger', 'steps', 'conditions', 'failure_boundaries',
+                'context_statistics', 'successes', 'failures', 'evidence_strength',
+                'evidence_type', 'provenance', 'status')}
+                for p in procedures],
+            'message': '状态是带来源的历史估计；需结合当前作答核查，不等同于永久能力标签。',
+        }
 
     def consolidate(self, sid: str, trigger: str = "manual", now: int | None = None) -> dict:
         return self.consolidator.run(sid, trigger=trigger, now=now)
 
+    def record_teaching_attempt(self, sid: str, **kwargs) -> dict | None:
+        return self.procedure_memory.record(self, sid, **kwargs)
+
+    def reflect_teaching(self, sid: str, *, llm=None, now=None) -> dict:
+        return self.procedure_memory.reflect(self, sid, llm=llm, now=now)
+
+    def teaching_procedures(self, sid: str) -> list[dict]:
+        return self.procedure_memory.rebuild(sid)
+
+    # ── ReMe 风格经验层 ──
+    def learn_experience(self, sid: str, **kwargs) -> dict:
+        """记录一条经客观结果标注的程序性经验。"""
+        return self.experience_store.learn(sid, **kwargs)
+
+    def experience_feedback(self, sid: str, experience_id: str, *, success: bool,
+                            evidence: list[str] | None = None,
+                            ts: int | None = None) -> dict | None:
+        return self.experience_store.feedback(sid, experience_id, success=success,
+                                              evidence=evidence or [], ts=ts)
+
+    def retrieve_experiences(self, sid: str, query: str, *, k: int = 5,
+                             min_utility: float = 0.0,
+                             now: int | None = None) -> list[dict]:
+        return self.experience_store.retrieve(sid, query, k=k,
+                                              min_utility=min_utility, now=now)
+
     # ── 治理 ──
     def forget(self, sid: str, item_id: str, actor: str = "student", mode: str = "tombstone") -> dict:
+        if item_id.startswith("proc_"):
+            result = self.procedure_memory.forget(self, sid, item_id)
+            governance.audit(sid, actor, "forget_procedure", item_id, root=self.root)
+            return result
         return governance.forget(sid, item_id, actor=actor, mode=mode, root=self.root)
 
     def export(self, sid: str) -> dict:

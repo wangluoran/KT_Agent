@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import urllib.request
 import uuid
@@ -93,6 +94,46 @@ class QdrantStore:
         except HTTPError as exc:
             if exc.code != 404:
                 raise
+
+
+class InMemoryVectorStore:
+    """Process-local cosine store with the same API as QdrantStore.
+
+    Used for offline evaluation / tests when a Qdrant service is unavailable.
+    Select with ELM_VECTOR_STORE=memory.
+    """
+    _collections: dict[str, dict] = {}
+
+    def __init__(self, collection: str, url: str | None = None):
+        self.url = url
+        self.collection = collection
+        self._points = InMemoryVectorStore._collections.setdefault(collection, {})
+
+    def replace(self, chunks, vectors):
+        available = [c for c in chunks if c["id"] in vectors]
+        if not available:
+            raise ValueError("尚未生成向量，请配置嵌入模型后重新索引")
+        dim = len(vectors[available[0]["id"]])
+        if any(len(vectors[c["id"]]) != dim for c in available):
+            raise ValueError("向量维度不一致，请重新嵌入")
+        points = {c["id"]: (list(map(float, vectors[c["id"]])), dict(c)) for c in available}
+        InMemoryVectorStore._collections[self.collection] = points
+        self._points = points
+
+    def search(self, vector, limit):
+        query = [float(x) for x in vector]
+        q_norm = math.sqrt(sum(x * x for x in query)) or 1.0
+        scored = []
+        for point_id, (values, payload) in self._points.items():
+            dot = sum(a * b for a, b in zip(query, values))
+            v_norm = math.sqrt(sum(x * x for x in values)) or 1.0
+            scored.append((dot / (q_norm * v_norm), point_id, payload))
+        scored.sort(key=lambda item: (-item[0], item[1]))
+        return [dict(payload, _score=score) for score, _pid, payload in scored[:limit]]
+
+    def delete(self):
+        self._points.clear()
+        InMemoryVectorStore._collections.pop(self.collection, None)
 
 
 def configured_store(document_id: str) -> VectorStore | None:
